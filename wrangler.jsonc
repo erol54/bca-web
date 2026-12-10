@@ -1,9 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bca-web",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/", "/index*", "/hakkimizda*", "/hizmetler*", "/paketler*", "/iletisim*", "/api/*", "/media/*"]
+  },
+  // Veritabanı ilk yayında otomatik oluşturulur
+  "d1_databases": [{ "binding": "DB", "database_name": "bca-web-db" }],
+  "triggers": { "crons": ["17 */6 * * *"] },
+  "observability": { "enabled": true }
 }

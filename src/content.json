@@ -1,0 +1,694 @@
+{
+ "texts": {
+  "index.h11": {
+   "p": "Ana sayfa",
+   "l": "h1",
+   "v": "Aradığınız [['Siz']] burada!",
+   "rich": true
+  },
+  "index.p2": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Markanızın yüzünü birlikte tasarlıyoruz. Kurumsal kimlikten sosyal medyaya, web sitesinden baskıya; 'siz'i sektörün öne çıkanlarından yapıyoruz.",
+   "rich": false
+  },
+  "index.h23": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Neler yapıyoruz?",
+   "rich": false
+  },
+  "index.h24": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Sosyal medyada markaların sesi oluyoruz",
+   "rich": false
+  },
+  "index.p5": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Her markanın kendine ait bir sesi var. Biz o sesi buluyor, doğru içerikle doğru kitleye ulaştırıyoruz.",
+   "rich": false
+  },
+  "index.a6": {
+   "p": "Ana sayfa",
+   "l": "a",
+   "v": "Sosyal medya yönetimi",
+   "rich": false
+  },
+  "index.h27": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Biz kimiz?",
+   "rich": false
+  },
+  "index.p8": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Biz, \"Siz kimsiniz?\" sorusunun yanıtını verebilmek için yola çıkan güçlü bir ekibiz. Bizim için bizden çok, 'siz'in kim olduğunuz önemli. Çünkü siz, gücünüzü fark ettiğinizde 'siz' olacaksınız.",
+   "rich": false
+  },
+  "index.p9": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Size güçlü bir kurumsal kimlik oluşturmak, etkin bir sosyal medya çalışması yapmak ve uygun bir bütçeyle doğru sonuçlar almanızı sağlamak için buradayız.",
+   "rich": false
+  },
+  "index.a10": {
+   "p": "Ana sayfa",
+   "l": "a",
+   "v": "Bizi tanıyın",
+   "rich": false
+  },
+  "index.h211": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Nasıl yapıyoruz?",
+   "rich": false
+  },
+  "index.p12": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Rakiplerinize kıyasla nerede durduğunuzu bilmeden adım atmıyoruz.",
+   "rich": false
+  },
+  "index.b13": {
+   "p": "Ana sayfa",
+   "l": "b",
+   "v": "Anlıyoruz",
+   "rich": false
+  },
+  "index.h314": {
+   "p": "Ana sayfa",
+   "l": "h3",
+   "v": "Markanızı ve ihtiyaçlarınızı dinliyoruz",
+   "rich": false
+  },
+  "index.p15": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "SWOT analiziyle güçlü ve zayıf yönlerinizi, fırsat ve tehditlerinizi masaya yatırıyoruz.",
+   "rich": false
+  },
+  "index.b16": {
+   "p": "Ana sayfa",
+   "l": "b",
+   "v": "Planlıyoruz",
+   "rich": false
+  },
+  "index.h317": {
+   "p": "Ana sayfa",
+   "l": "h3",
+   "v": "Yol haritasını adım adım çiziyoruz",
+   "rich": false
+  },
+  "index.p18": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Hedeflerinize göre içerik, tasarım, reklam ve yayın planını birlikte kuruyoruz.",
+   "rich": false
+  },
+  "index.b19": {
+   "p": "Ana sayfa",
+   "l": "b",
+   "v": "Harekete geçiyoruz",
+   "rich": false
+  },
+  "index.h320": {
+   "p": "Ana sayfa",
+   "l": "h3",
+   "v": "Hızlı üretiyor, sonuçları takip ediyoruz",
+   "rich": false
+  },
+  "index.p21": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Tasarlıyor, çekiyor, kodluyor ve yayına alıyoruz; işe yarayanı büyütüyoruz.",
+   "rich": false
+  },
+  "index.h222": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Instagram'da biz",
+   "rich": false
+  },
+  "index.p23": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Son paylaşımlarımızdan bir seçki.",
+   "rich": false
+  },
+  "index.a24": {
+   "p": "Ana sayfa",
+   "l": "a",
+   "v": "Instagram'da takip et",
+   "rich": false
+  },
+  "index.h225": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Son videolarımız",
+   "rich": false
+  },
+  "index.p26": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "YouTube kanalımızdan en yeni çalışmalar.",
+   "rich": false
+  },
+  "index.a27": {
+   "p": "Ana sayfa",
+   "l": "a",
+   "v": "YouTube kanalı",
+   "rich": false
+  },
+  "index.h228": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "Referanslarımız",
+   "rich": false
+  },
+  "index.p29": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Farklı sektörlerden markalarla, markalarının yüzünü birlikte tasarlıyoruz.",
+   "rich": false
+  },
+  "index.h330": {
+   "p": "Ana sayfa",
+   "l": "h3",
+   "v": "Size özel bir paket mi istiyorsunuz?",
+   "rich": false
+  },
+  "index.p31": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Haftalık post, Reels, çekim, reklam, web ve baskı işlerini seçin; paketinizi kendiniz oluşturun.",
+   "rich": false
+  },
+  "index.a32": {
+   "p": "Ana sayfa",
+   "l": "a",
+   "v": "Kendi paketini oluştur",
+   "rich": false
+  },
+  "index.h233": {
+   "p": "Ana sayfa",
+   "l": "h2",
+   "v": "'Siz'in için en iyisini yapalım!",
+   "rich": false
+  },
+  "index.p34": {
+   "p": "Ana sayfa",
+   "l": "p",
+   "v": "Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Bilgilerinizi bırakın, size ulaşalım.",
+   "rich": false
+  },
+  "index.button35": {
+   "p": "Ana sayfa",
+   "l": "button",
+   "v": "Gönder",
+   "rich": false
+  },
+  "footer.p1": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "p",
+   "v": "Blue Creative Agency, 2022 yılında Kocaeli'de kurulmuş kreatif bir reklam ajansıdır. Kurumsal kimlikten sosyal medyaya, markanızın yüzünü birlikte tasarlıyoruz.",
+   "rich": false
+  },
+  "footer.h32": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "h3",
+   "v": "Kurumsal",
+   "rich": false
+  },
+  "footer.h33": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "h3",
+   "v": "Hizmetler",
+   "rich": false
+  },
+  "footer.h34": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "h3",
+   "v": "İletişim",
+   "rich": false
+  },
+  "footer.span5": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "span",
+   "v": "© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır",
+   "rich": false
+  },
+  "footer.span6": {
+   "p": "Alt bilgi (tüm sayfalar)",
+   "l": "span",
+   "v": "Aradığınız 'Siz' burada!",
+   "rich": false
+  },
+  "hakkimizda.h11": {
+   "p": "Biz kimiz",
+   "l": "h1",
+   "v": "Bizim için bizden çok [['siz']] önemli.",
+   "rich": true
+  },
+  "hakkimizda.p2": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Blue Creative Agency, 2022 yılında Kocaeli/İzmit'te kurulmuş kreatif bir reklam ajansıdır.",
+   "rich": false
+  },
+  "hakkimizda.h23": {
+   "p": "Biz kimiz",
+   "l": "h2",
+   "v": "Biz kimiz?",
+   "rich": false
+  },
+  "hakkimizda.p4": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Biz, \"Siz kimsiniz?\" sorusunun yanıtını verebilmek için yola çıkan güçlü bir ekibiz. Bizim için bizden çok, 'siz'in kim olduğunuz önemli. Çünkü siz, gücünüzü fark ettiğinizde 'siz' olacaksınız.",
+   "rich": false
+  },
+  "hakkimizda.p5": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Blue Creative Agency, 2022 yılında Kocaeli/İzmit'te kurulmuş kreatif bir reklam ajansıdır. Size güçlü bir kurumsal kimlik oluşturmak, etkin bir sosyal medya çalışması yapmak ve uygun bir bütçeyle doğru sonuçlar almanızı sağlamak için kurulduk. Attığınız her adımı birlikte planlıyoruz.",
+   "rich": false
+  },
+  "hakkimizda.a6": {
+   "p": "Biz kimiz",
+   "l": "a",
+   "v": "Bizimle tanışın",
+   "rich": false
+  },
+  "hakkimizda.blockquote7": {
+   "p": "Biz kimiz",
+   "l": "blockquote",
+   "v": "Sizlere ve markalarınıza zirveyi taahhüt ediyoruz.",
+   "rich": false
+  },
+  "hakkimizda.p8": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Sizi dinliyor, markanızı en iyi şekilde anlıyor ve hedeflerinize göre stratejiler geliştiriyoruz. Her kampanyaya yaratıcı fikirlerle dolu, benzersiz tasarımlarla hizmet ediyoruz.",
+   "rich": false
+  },
+  "hakkimizda.span9": {
+   "p": "Biz kimiz",
+   "l": "span",
+   "v": "Blue Creative ekibi",
+   "rich": false
+  },
+  "hakkimizda.h210": {
+   "p": "Biz kimiz",
+   "l": "h2",
+   "v": "Müşterilerimize, çalışanlarımıza ve topluma değer katıyoruz.",
+   "rich": false
+  },
+  "hakkimizda.p11": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Sürdürülebilir değer sağlama taahhüdümüzü daima koruyoruz. Sosyal medya yönetimi, video oluşturma, reklam hizmetleri, metin yazarlığı, SEO, web site tasarımı, kurumsal kimlik ve afiş-tabela tasarımı başta olmak üzere 'siz'i güçlü kılacak hizmetleri hayata geçiriyoruz.",
+   "rich": false
+  },
+  "hakkimizda.h212": {
+   "p": "Biz kimiz",
+   "l": "h2",
+   "v": "Nasıl çalışıyoruz?",
+   "rich": false
+  },
+  "hakkimizda.p13": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Rakiplerinize kıyasla nerede durduğunuzu bilmeden adım atmıyoruz. Her işi aynı net süreçle yürütüyoruz.",
+   "rich": false
+  },
+  "hakkimizda.b14": {
+   "p": "Biz kimiz",
+   "l": "b",
+   "v": "SWOT analizi",
+   "rich": false
+  },
+  "hakkimizda.h315": {
+   "p": "Biz kimiz",
+   "l": "h3",
+   "v": "Sizi dinliyoruz",
+   "rich": false
+  },
+  "hakkimizda.p16": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Güçlü ve zayıf yönlerinizi, fırsat ve tehditlerinizi rakiplerinizle birlikte masaya yatırıyoruz.",
+   "rich": false
+  },
+  "hakkimizda.b17": {
+   "p": "Biz kimiz",
+   "l": "b",
+   "v": "Planlama",
+   "rich": false
+  },
+  "hakkimizda.h318": {
+   "p": "Biz kimiz",
+   "l": "h3",
+   "v": "Stratejiyi kuruyoruz",
+   "rich": false
+  },
+  "hakkimizda.p19": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Analizden çıkan sonuçlarla ihtiyacınıza göre içerik, tasarım ve yayın planı hazırlıyoruz.",
+   "rich": false
+  },
+  "hakkimizda.b20": {
+   "p": "Biz kimiz",
+   "l": "b",
+   "v": "Tasarım ve üretim",
+   "rich": false
+  },
+  "hakkimizda.h321": {
+   "p": "Biz kimiz",
+   "l": "h3",
+   "v": "'Siz'e özel üretiyoruz",
+   "rich": false
+  },
+  "hakkimizda.p22": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Onayınızla tasarlıyor, çekiyor, kodluyor ve güçlü metinlerle markanızı farklı kılıyoruz.",
+   "rich": false
+  },
+  "hakkimizda.b23": {
+   "p": "Biz kimiz",
+   "l": "b",
+   "v": "Yayın ve takip",
+   "rich": false
+  },
+  "hakkimizda.h324": {
+   "p": "Biz kimiz",
+   "l": "h3",
+   "v": "Birlikte büyüyoruz",
+   "rich": false
+  },
+  "hakkimizda.p25": {
+   "p": "Biz kimiz",
+   "l": "p",
+   "v": "Yayına alıyor, sonuçları takip ediyor, işe yarayanı büyütüyoruz.",
+   "rich": false
+  },
+  "hizmetler.h11": {
+   "p": "Hizmetler",
+   "l": "h1",
+   "v": "Markanızın ihtiyacı olan her şey, [[tek çatı]] altında.",
+   "rich": true
+  },
+  "hizmetler.p2": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Kurumsal kimlikten sosyal medyaya, web sitesinden tabelaya; her işi aynı ekip, aynı özenle üretiyor.",
+   "rich": false
+  },
+  "hizmetler.h33": {
+   "p": "Hizmetler",
+   "l": "h3",
+   "v": "Hazır paketler size tam uymuyor mu?",
+   "rich": false
+  },
+  "hizmetler.p4": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Post, Reels, çekim, reklam, web ve tasarım işlerini adet adet seçin; kendi paketinizi oluşturun.",
+   "rich": false
+  },
+  "hizmetler.a5": {
+   "p": "Hizmetler",
+   "l": "a",
+   "v": "Kendi paketini oluştur",
+   "rich": false
+  },
+  "hizmetler.h26": {
+   "p": "Hizmetler",
+   "l": "h2",
+   "v": "Nasıl çalışıyoruz?",
+   "rich": false
+  },
+  "hizmetler.p7": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Rakiplerinize kıyasla nerede durduğunuzu bilmeden adım atmıyoruz. Her işi aynı net süreçle yürütüyoruz.",
+   "rich": false
+  },
+  "hizmetler.b8": {
+   "p": "Hizmetler",
+   "l": "b",
+   "v": "SWOT analizi",
+   "rich": false
+  },
+  "hizmetler.h39": {
+   "p": "Hizmetler",
+   "l": "h3",
+   "v": "Sizi dinliyoruz",
+   "rich": false
+  },
+  "hizmetler.p10": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Güçlü ve zayıf yönlerinizi, fırsat ve tehditlerinizi rakiplerinizle birlikte masaya yatırıyoruz.",
+   "rich": false
+  },
+  "hizmetler.b11": {
+   "p": "Hizmetler",
+   "l": "b",
+   "v": "Planlama",
+   "rich": false
+  },
+  "hizmetler.h312": {
+   "p": "Hizmetler",
+   "l": "h3",
+   "v": "Stratejiyi kuruyoruz",
+   "rich": false
+  },
+  "hizmetler.p13": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Analizden çıkan sonuçlarla ihtiyacınıza göre içerik, tasarım ve yayın planı hazırlıyoruz.",
+   "rich": false
+  },
+  "hizmetler.b14": {
+   "p": "Hizmetler",
+   "l": "b",
+   "v": "Tasarım ve üretim",
+   "rich": false
+  },
+  "hizmetler.h315": {
+   "p": "Hizmetler",
+   "l": "h3",
+   "v": "'Siz'e özel üretiyoruz",
+   "rich": false
+  },
+  "hizmetler.p16": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Onayınızla tasarlıyor, çekiyor, kodluyor ve güçlü metinlerle markanızı farklı kılıyoruz.",
+   "rich": false
+  },
+  "hizmetler.b17": {
+   "p": "Hizmetler",
+   "l": "b",
+   "v": "Yayın ve takip",
+   "rich": false
+  },
+  "hizmetler.h318": {
+   "p": "Hizmetler",
+   "l": "h3",
+   "v": "Birlikte büyüyoruz",
+   "rich": false
+  },
+  "hizmetler.p19": {
+   "p": "Hizmetler",
+   "l": "p",
+   "v": "Yayına alıyor, sonuçları takip ediyor, işe yarayanı büyütüyoruz.",
+   "rich": false
+  },
+  "paketler.h11": {
+   "p": "Paketler",
+   "l": "h1",
+   "v": "'Siz'e uygun [[paketi]] seçin.",
+   "rich": true
+  },
+  "paketler.p2": {
+   "p": "Paketler",
+   "l": "p",
+   "v": "İşinizin ölçeğine göre hazırladığımız paketleri inceleyin; uymuyorsa hemen altta kendi paketinizi oluşturun.",
+   "rich": false
+  },
+  "paketler.p3": {
+   "p": "Paketler",
+   "l": "p",
+   "v": "Paket içerikleri ihtiyacınıza göre özelleştirilebilir. Fiyat bilgisi için teklif alın; paket dışı ek çalışmalar ayrıca fiyatlandırılır.",
+   "rich": false
+  },
+  "paketler.h24": {
+   "p": "Paketler",
+   "l": "h2",
+   "v": "Kendi paketinizi oluşturun",
+   "rich": false
+  },
+  "paketler.p5": {
+   "p": "Paketler",
+   "l": "p",
+   "v": "Hazır paketler tam uymuyorsa ihtiyacınız olan hizmetleri seçin, haftalık adetleri belirleyin. Oluşan paketi tek tıkla bize gönderin, size özel teklifimizi hazırlayalım.",
+   "rich": false
+  },
+  "paketler.h36": {
+   "p": "Paketler",
+   "l": "h3",
+   "v": "Paketiniz",
+   "rich": false
+  },
+  "paketler.button7": {
+   "p": "Paketler",
+   "l": "button",
+   "v": "Paketi gönder",
+   "rich": false
+  },
+  "paketler.a8": {
+   "p": "Paketler",
+   "l": "a",
+   "v": "WhatsApp'tan gönder",
+   "rich": false
+  },
+  "iletisim.h11": {
+   "p": "İletişim",
+   "l": "h1",
+   "v": "[['Siz']]in için en iyisini yapalım!",
+   "rich": true
+  },
+  "iletisim.p2": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Neye ihtiyacınız olduğunu seçin, mesajınızı biz hazırlayalım.",
+   "rich": false
+  },
+  "iletisim.h23": {
+   "p": "İletişim",
+   "l": "h2",
+   "v": "Size ulaşalım",
+   "rich": false
+  },
+  "iletisim.p4": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Formu doldurun, talebiniz doğrudan bize ulaşsın. Dilerseniz aynı mesajı WhatsApp'tan da gönderebilirsiniz.",
+   "rich": false
+  },
+  "iletisim.b5": {
+   "p": "İletişim",
+   "l": "b",
+   "v": "Telefon ve WhatsApp",
+   "rich": false
+  },
+  "iletisim.b6": {
+   "p": "İletişim",
+   "l": "b",
+   "v": "E-posta",
+   "rich": false
+  },
+  "iletisim.b7": {
+   "p": "İletişim",
+   "l": "b",
+   "v": "Adres",
+   "rich": false
+  },
+  "iletisim.legend8": {
+   "p": "İletişim",
+   "l": "legend",
+   "v": "Hangi hizmetler ilginizi çekiyor?",
+   "rich": false
+  },
+  "iletisim.legend9": {
+   "p": "İletişim",
+   "l": "legend",
+   "v": "Sektörünüz",
+   "rich": false
+  },
+  "iletisim.legend10": {
+   "p": "İletişim",
+   "l": "legend",
+   "v": "Ne zaman başlamak istersiniz?",
+   "rich": false
+  },
+  "iletisim.button11": {
+   "p": "İletişim",
+   "l": "button",
+   "v": "Gönder",
+   "rich": false
+  },
+  "iletisim.a12": {
+   "p": "İletişim",
+   "l": "a",
+   "v": "WhatsApp'tan gönder",
+   "rich": false
+  },
+  "iletisim.h213": {
+   "p": "İletişim",
+   "l": "h2",
+   "v": "Online görüşme randevusu",
+   "rich": false
+  },
+  "iletisim.p14": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Size uygun gün ve saati seçin; ücretsiz ön görüşmede markanızı ve hedeflerinizi konuşalım.",
+   "rich": false
+  },
+  "iletisim.h215": {
+   "p": "İletişim",
+   "l": "h2",
+   "v": "Sık sorulan sorular",
+   "rich": false
+  }
+ },
+ "imgs": {
+  "logo-header": {
+   "p": "Tüm sayfalar",
+   "l": "Blue Creative Agency",
+   "v": "/img/logo-w.png"
+  },
+  "index.img1": {
+   "p": "Ana sayfa",
+   "l": "index.img1",
+   "v": "/img/mark-w.png"
+  },
+  "index.img2": {
+   "p": "Ana sayfa",
+   "l": "Blue Creative'in markalar için hazırladığı Instagram paylaşımlarından örnekler",
+   "v": "/img/sosyal-medya.jpg"
+  },
+  "logo-footer": {
+   "p": "Tüm sayfalar",
+   "l": "Blue Creative Agency",
+   "v": "/img/logo-w.png"
+  },
+  "hakkimizda.img1": {
+   "p": "Biz kimiz",
+   "l": "hakkimizda.img1",
+   "v": "/img/mark-w.png"
+  },
+  "hizmetler.img1": {
+   "p": "Hizmetler",
+   "l": "hizmetler.img1",
+   "v": "/img/mark-w.png"
+  },
+  "paketler.img1": {
+   "p": "Paketler",
+   "l": "paketler.img1",
+   "v": "/img/mark-w.png"
+  },
+  "iletisim.img1": {
+   "p": "İletişim",
+   "l": "iletisim.img1",
+   "v": "/img/mark-w.png"
+  }
+ }
+}

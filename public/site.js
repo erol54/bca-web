@@ -1,5 +1,8 @@
 {
-const WA='905323991341', MAIL='info@kiyireklamcilik.com';
+const BC=window.BC||null;
+let WA=((BC&&BC.settings.whatsapp)||'905323991341').replace(/\D/g,''),MAIL=(BC&&BC.settings.email)||'info@kiyireklamcilik.com';
+const PHONE=(BC&&BC.settings.phone)||'0532 399 13 41';
+const post=async(url,data)=>{const r=await fetch(url,{method:'POST',headers:{'content-type':'application/json','x-bc':'1'},body:JSON.stringify(data)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gönderilemedi, lütfen tekrar deneyin.');return j};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -48,6 +51,11 @@ const DT=[
  ['Logolu ürünlerle markanızı müşterilerinizin günlük hayatına taşıyoruz.',['Logolu tişört, polo ve şapka','Kupa, termos ve matara','Defter, kalem ve ajanda','Anahtarlık ve rozet','Bez çanta ve hediye setleri'],['Giyim','Ofis','Hediye'],'Proje bazlı',''],
  ['Doğru kitleye, uygun bütçeyle ulaşan reklam kampanyaları kuruyor ve sonuçları ölçerek optimize ediyoruz.',['Meta (Instagram ve Facebook) reklamları','Google Ads arama ve görüntülü reklamlar','Hedef kitle ve rakip analizi','Reklam görselleri ve metinleri','Pixel ve GA4 kurulumu','Haftalık takip ve aylık rapor'],['Meta','Google','TikTok'],'Aylık','3'],
  ['\'Siz\'i güçlü kılacak, iddialı ve akılda kalıcı metinler yazıyoruz.',['Web sitesi metinleri','Sosyal medya gönderi metinleri','Slogan ve marka sesi','Katalog ve broşür metinleri','SEO uyumlu blog yazıları'],['Web','Sosyal medya','Slogan'],'Proje bazlı','']];
+if(BC&&BC.services&&BC.services.length){Object.assign(ico,BC.icons||{});S.length=0;DT.length=0;BC.services.forEach(s=>{S.push([s.icon,s.title,s.short||'']);DT.push([s.long||'',s.items||[],s.tags||[],s.duration||'',s.pkg_tab==null||s.pkg_tab===''?'':String(s.pkg_tab),s.image||''])})}
+/* home tiles from services */
+const tl=$('tiles');
+if(tl&&BC&&BC.services){const L=BC.services.map((s,i)=>({s,i})).filter(x=>x.s.featured).sort((a,b)=>(a.s.tile_sort??99)-(b.s.tile_sort??99));
+ if(L.length)tl.innerHTML=L.map(({s,i})=>`<a href="hizmetler.html#d${i}"><i><svg viewBox="0 0 24 24">${ico[s.icon]||''}</svg></i><b>${esc(s.tile_title||s.title)}</b><span>${esc(s.tile_text||s.short||'')}</span></a>`).join('')}
 const svEl=$('sv');
 if(svEl){const n=+(svEl.dataset.n||S.length),full=!svEl.dataset.n;
  svEl.innerHTML=S.slice(0,n).map(([k,t,d],i)=>`<article${full?` class="cl" tabindex="0" role="button" data-i="${i}" aria-label="${t} detayları"`:''}><div class="ic"><svg viewBox="0 0 24 24">${ico[k]}</svg></div><h3>${t}</h3><p>${d}</p>${full?'<span class="go">Detayları gör →</span>':`<a class="go" href="iletisim.html#s${i}">Teklif al →</a>`}</article>`).join('');
@@ -55,7 +63,7 @@ if(svEl){const n=+(svEl.dataset.n||S.length),full=!svEl.dataset.n;
   const dl=document.createElement('div');dl.className='md';dl.hidden=true;dl.innerHTML='<div class="mdb" data-x></div><div class="mdc" role="dialog" aria-modal="true" aria-labelledby="mdt"><button class="mdx" type="button" data-x aria-label="Kapat">×</button><div id="mdi"></div></div>';document.body.appendChild(dl);
   let last=null;
   const open=i=>{const [k,t]=S[i],[long,items,tags,dur,pk]=DT[i];last=document.activeElement;
-   $('mdi').innerHTML=`<div class="mh"><i><svg viewBox="0 0 24 24">${ico[k]}</svg></i><div><h3 id="mdt">${t}</h3><div class="mtg">${tags.map(x=>`<span>${x}</span>`).join('')}<span class="du">${dur}</span></div></div></div>${i===0?'<div class="mimg"><img src="img/sosyal-medya.jpg" alt="Sosyal medya paylaşım örnekleri"></div>':''}<p>${long}</p><h4>Neler dahil?</h4><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ma"><a class="btn" href="iletisim.html#s${i}">Bu hizmet için teklif al</a>${pk!==''?`<a class="btn ghost" href="paketler.html#t${pk}">Paketleri incele</a>`:`<a class="btn ghost" href="paketler.html#olustur">Kendi paketini oluştur</a>`}</div>`;
+   $('mdi').innerHTML=`<div class="mh"><i><svg viewBox="0 0 24 24">${ico[k]}</svg></i><div><h3 id="mdt">${t}</h3><div class="mtg">${tags.map(x=>`<span>${x}</span>`).join('')}<span class="du">${dur}</span></div></div></div>${DT[i][5]||(!BC&&i===0&&'img/sosyal-medya.jpg')?`<div class="mimg"><img src="${esc(DT[i][5]||'img/sosyal-medya.jpg')}" alt=""></div>`:''}<p>${long}</p><h4>Neler dahil?</h4><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="ma"><a class="btn" href="iletisim.html#s${i}">Bu hizmet için teklif al</a>${pk!==''?`<a class="btn ghost" href="paketler.html#t${pk}">Paketleri incele</a>`:`<a class="btn ghost" href="paketler.html#olustur">Kendi paketini oluştur</a>`}</div>`;
    dl.hidden=false;document.body.style.overflow='hidden';dl.querySelector('.mdx').focus();history.replaceState(null,'','#d'+i)};
   const close=()=>{dl.hidden=true;document.body.style.overflow='';history.replaceState(null,'',location.pathname);last&&last.focus()};
   svEl.addEventListener('click',e=>{const a=e.target.closest('[data-i]');if(a)open(+a.dataset.i)});
@@ -66,6 +74,7 @@ if(svEl){const n=+(svEl.dataset.n||S.length),full=!svEl.dataset.n;
 
 /* hero slider */
 const tr=$('track');
+if(tr&&BC&&BC.slides&&BC.slides.length)tr.innerHTML=BC.slides.map(s=>`<figure><img src="${esc(s.img)}" alt="${esc(s.title)}" width="1600" height="900"><figcaption><b>${esc(s.title)}</b>${esc(s.text)}</figcaption></figure>`).join('');
 if(tr){const n=tr.children.length;let i=0,t;
  const to=k=>{i=(k+n)%n;tr.scrollTo({left:tr.clientWidth*i,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
  $('prv').addEventListener('click',()=>{to(i-1);stop()});$('nxt').addEventListener('click',()=>{to(i+1);stop()});
@@ -76,11 +85,12 @@ if(tr){const n=tr.children.length;let i=0,t;
 
 /* quick form */
 const qq=$('qq');
-if(qq){$('qsv').innerHTML+=S.map(s=>`<option>${s[1]}</option>`).join('');
- const u=()=>{const L=['Merhaba Blue Creative, bilgi almak istiyorum.'];const a=$('qad').value.trim(),p=$('qtel').value.trim(),s=$('qsv').value;
-  if(a)L.push(`Ad / firma: ${a}`);if(s)L.push(`İlgilendiğim hizmet: ${s}`);if(p)L.push(`Telefon: ${p}`);
-  $('qwa').href=`https://wa.me/${WA}?text=${encodeURIComponent(L.join('\n'))}`};
- qq.addEventListener('input',u);qq.addEventListener('change',u);qq.addEventListener('submit',e=>e.preventDefault());u()}
+if(qq){$('qsv').innerHTML+=S.map(s=>`<option>${esc(s[1])}</option>`).join('');
+ qq.addEventListener('submit',async e=>{e.preventDefault();const m=$('qmsg'),b=$('qsend');const a=$('qad').value.trim(),p=$('qtel').value.trim(),s=$('qsv').value;
+  if(!p){m.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('qtel').focus();return}
+  b.disabled=true;m.textContent='Gönderiliyor…';
+  try{await post('/api/lead',{type:'hizli',name:a,phone:p,summary:s?`İlgilendiği hizmet: ${s}`:'Hızlı iletişim formu',data:{service:s}});qq.reset();m.textContent='Teşekkürler! En kısa sürede sizi arayacağız.'}
+  catch(err){m.textContent=err.message}finally{b.disabled=false}})}
 
 /* packages */
 const P=[
@@ -101,6 +111,7 @@ const P=[
  ['Reklam yönetimi','Reklam hizmetleri',[
   ['Standart','Reklama yeni başlayan işletmeler için',['Meta reklam kurulumu','Hedef kitle ve rakip analizi','Reklam görselleri tasarımı','Aylık optimizasyon ve rapor'],['Aylık','En az 3 ay']],
   ['Pro','Satış ve müşteri odaklı markalar için',['Meta ve Google Ads yönetimi','Meta Pixel ve GA4 kurulumu','Yeniden pazarlama kampanyaları','Haftalık takip','Aylık detaylı performans raporu'],['Aylık','En az 3 ay']]]]];
+if(BC&&BC.groups&&BC.groups.length){P.length=0;BC.groups.forEach(g=>P.push([g.name,g.service,g.packages.map(p=>[p.name,p.audience||'',p.items||[],p.tags||[]])]))}
 const tabs=$('tabs'),pk=$('pk');
 if(pk){let tab=+(location.hash.match(/^#t(\d)$/)||[])[1]||0;if(!P[tab])tab=0;
  const drawP=()=>{tabs.innerHTML=P.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-i="${i}">${g[0]}</button>`).join('');
@@ -115,16 +126,14 @@ const F=[
  ['Sosyal medya yönetimi neleri kapsıyor?','İçerik planı, post ve video tasarımı, paylaşımlar ve hedef kitlenize uygun strateji. Sosyal medya yönetimi sadece paylaşım yapmak değildir; doğru kitleye doğru içeriği ulaştırmaktır.'],
  ['Web sitesi süreci nasıl ilerliyor?','SWOT analizi, planlama, alan adı, tasarım, kodlama ve metin yazarlığı adımlarıyla ilerliyoruz. Tasarımı beğenmeden kodlamaya geçmiyoruz.'],
  ['Tek seferlik iş de yapıyor musunuz?','Evet. Logo, katalog, menü, tanıtım videosu, ambalaj veya web sitesi gibi tek seferlik projeler de alıyoruz.']];
+if(BC&&BC.faq&&BC.faq.length){F.length=0;BC.faq.forEach(f=>F.push([esc(f.q),esc(f.a)]))}
 if($('fq'))$('fq').innerHTML=F.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
 /* send helpers */
-const wire=(text,wa,ml,cp,msg)=>{
+const wire=(text,wa,msg)=>{
  wa.href=`https://wa.me/${WA}?text=${encodeURIComponent(text())}`;
- ml.href=`mailto:${MAIL}?subject=${encodeURIComponent('Teklif talebi')}&body=${encodeURIComponent(text())}`;
  if(wa.dataset.w)return;wa.dataset.w=1;
- wa.addEventListener('click',()=>{msg.textContent='WhatsApp yeni pencerede açılıyor. Açılmazsa mesajı kopyalayıp 0532 399 13 41 numarasına gönderebilirsiniz.'});
- ml.addEventListener('click',()=>{msg.textContent=`E-posta uygulamanız açılmazsa mesajı kopyalayıp ${MAIL} adresine gönderebilirsiniz.`});
- cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text());msg.textContent='Mesaj kopyalandı.'}catch(e){msg.textContent='Kopyalanamadı; metni seçip kopyalayabilirsiniz.'}})};
+ wa.addEventListener('click',()=>{msg.textContent=`WhatsApp yeni pencerede açılıyor. Açılmazsa ${PHONE} numarasına yazabilirsiniz.`})};
 const grp=(el,name,arr,type)=>el.innerHTML=arr.map(v=>`<label><input type="${type}" name="${name}" value="${esc(v)}"><span>${esc(v)}</span></label>`).join('');
 
 /* contact form */
@@ -141,10 +150,16 @@ if(qf){let pkg='';
   const L=['Merhaba Blue Creative,'];if(ad)L.push(`Ben ${ad}.`);if(pkg)L.push(`İlgilendiğim paket: ${pkg}.`);
   if(sv.length)L.push(`İlgilendiğim hizmetler: ${sv.join(', ')}.`);if(val('sk')[0])L.push(`Sektör: ${val('sk')[0]}.`);
   if(val('zm')[0])L.push(`Başlangıç: ${val('zm')[0]}.`);if(nt)L.push(nt);if(tel)L.push(`Telefonum: ${tel}`);return L.join('\n')};
- const upd=()=>{const t=text();$('sum').textContent=t.includes('\n')?t:'Seçim yaptıkça mesajınız burada oluşacak.';wire(text,$('wa'),$('ml'),$('cp'),$('msg'));
+ const upd=()=>{const t=text();$('sum').textContent=t.includes('\n')?t:'Seçim yaptıkça mesajınız burada oluşacak.';wire(text,$('wa'),$('msg'));
   store.set('bc-draft',{ad:qf.ad.value,tel:qf.tel.value,nt:qf.not.value})};
  const d=store.get('bc-draft',{});qf.ad.value=d.ad||'';qf.tel.value=d.tel||'';qf.not.value=d.nt||'';
- qf.addEventListener('input',upd);qf.addEventListener('submit',e=>e.preventDefault());
+ qf.addEventListener('input',upd);
+ qf.addEventListener('submit',async e=>{e.preventDefault();const msg=$('msg'),b=$('send');
+  if(!qf.tel.value.trim()){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';qf.tel.focus();return}
+  b.disabled=true;msg.textContent='Gönderiliyor…';
+  try{await post('/api/lead',{type:'teklif',name:qf.ad.value.trim(),phone:qf.tel.value.trim(),summary:text(),data:{services:val('sv'),sector:val('sk')[0]||'',start:val('zm')[0]||'',package:pkg,note:qf.not.value.trim()}});
+   msg.textContent='Teşekkürler! Talebiniz bize ulaştı, en kısa sürede dönüş yapacağız.';store.set('bc-draft',{})}
+  catch(err){msg.textContent=err.message}finally{b.disabled=false}});
  pick();upd();window.addEventListener('hashchange',()=>{pick();upd()})}
 
 /* package builder */
@@ -205,7 +220,13 @@ if(bb){
   $('cnt').textContent=n?`${n} kalem seçildi`:'Henüz seçim yapmadınız';
   $('cl').innerHTML=n?L.map(([t,it])=>`<li style="background:none;padding:6px 0 0;font-weight:600">${t}</li>`+it.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')).join(''):'<li class="empty">Soldan hizmet seçtikçe paketiniz burada oluşacak.</li>';
   $('mt').innerHTML=st.sure?`<span>${esc(st.sure)}</span>`:'';
-  wire(text,$('bwa'),$('bml'),$('bcp'),$('bmsg'));store.set('bc-build2',st)};
+  wire(text,$('bwa'),$('bmsg'));store.set('bc-build2',st)};
+ $('bsend').addEventListener('click',async()=>{const msg=$('bmsg'),b=$('bsend');
+  if(!lines().length){msg.textContent='Önce paketinize en az bir hizmet ekleyin.';return}
+  if(!st.tel.trim()){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('btel').focus();return}
+  b.disabled=true;msg.textContent='Gönderiliyor…';
+  try{await post('/api/lead',{type:'paket',name:st.ad.trim(),phone:st.tel.trim(),summary:text(),data:{lines:lines(),sure:st.sure,note:st.nt}});msg.textContent='Teşekkürler! Paketiniz bize ulaştı, size özel teklifimizi hazırlayıp döneceğiz.'}
+  catch(err){msg.textContent=err.message}finally{b.disabled=false}});
  bb.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d,mx=+(b.dataset.m||1e9)||999;
   const g=G.flatMap(g=>g.n||[]).find(x=>x[0]===k);const v=Math.max(0,Math.min(g[3],(st.n[k]||0)+d));st.n[k]=v;$('o-'+k).textContent=v;cart()});
  bb.addEventListener('change',e=>{const i=e.target;if(!i.name)return;
@@ -219,4 +240,51 @@ if(bb){
   st=Object.assign(blank(),{ad:st.ad,tel:st.tel,nt:st.nt},JSON.parse(JSON.stringify(p)));drawB();go($('bb'))});
  $('clr').addEventListener('click',()=>{st=Object.assign(blank(),{ad:st.ad,tel:st.tel,nt:st.nt});drawB()});
  drawB()}
+
+/* references */
+const lg=$('logos');
+if(lg&&BC&&BC.refs&&BC.refs.length)lg.innerHTML=BC.refs.map(r=>`<div><img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy"></div>`).join('');
+
+/* social links in footer */
+const SOC={instagram_url:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'],facebook_url:['Facebook','<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],linkedin_url:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'],tiktok_url:['TikTok','<path d="M14 3v11a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.5 4.5 5 4.5"/>'],youtube_url:['YouTube','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>']};
+const so=$('soc');
+if(so&&BC){so.innerHTML=Object.entries(SOC).filter(([k])=>BC.settings[k]).map(([k,[n,p]])=>`<a href="${esc(BC.settings[k])}" target="_blank" rel="noopener" aria-label="${n}"><svg viewBox="0 0 24 24">${p}</svg></a>`).join('')}
+
+/* instagram */
+const ig=$('ig');
+if(ig&&BC&&BC.instagram&&BC.instagram.length){ig.hidden=false;
+ $('igg').innerHTML=BC.instagram.slice(0,8).map(p=>`<a href="${esc(p.url)}" target="_blank" rel="noopener"><img src="${esc(p.img)}" alt="${esc(p.caption||'Instagram gönderisi')}" loading="lazy">${p.video?'<i aria-hidden="true">▶</i>':''}</a>`).join('');
+ if(BC.settings.instagram_url)$('igl').href=BC.settings.instagram_url;else $('igl').remove()}
+
+/* youtube */
+const yt=$('yt');
+if(yt&&BC&&BC.youtube&&BC.youtube.length){yt.hidden=false;
+ $('ytg').innerHTML=BC.youtube.map(v=>`<a href="https://www.youtube.com/watch?v=${encodeURIComponent(v.id)}" target="_blank" rel="noopener"><span class="th"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy"><i aria-hidden="true">▶</i></span><b>${esc(v.title)}</b></a>`).join('');
+ if(BC.settings.youtube_url)$('ytl').href=BC.settings.youtube_url;else $('ytl').remove()}
+
+/* appointments */
+const rv=$('randevu');
+if(rv&&BC&&BC.settings.appt_enabled==='1'){
+ const rb=$('rbox');const TR_D=['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'],TR_M=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'];
+ let day='',time='';
+ const fmt=d=>{const x=new Date(d+'T12:00:00');return [TR_D[x.getDay()],x.getDate(),TR_M[x.getMonth()]]};
+ fetch('/api/days').then(r=>r.json()).then(({days})=>{if(!days||!days.length)return;rv.hidden=false;
+  rb.innerHTML=`<div class="rd"><b class="rl">Gün seçin</b><div class="days" id="rdays">${days.map(d=>{const [a,b,c]=fmt(d);return `<button type="button" data-d="${d}"><small>${a}</small><b>${b}</b><small>${c}</small></button>`}).join('')}</div>
+  <b class="rl">Saat seçin</b><div class="times" id="rtimes"><p class="rh">Önce bir gün seçin.</p></div></div>
+  <form class="rf" id="rform" novalidate><b class="rl">Bilgileriniz</b><p class="rsel" id="rsel">Henüz gün ve saat seçmediniz.</p>
+  <input type="text" id="rname" placeholder="Adınız ve firmanız" autocomplete="name"><input type="tel" id="rtel" placeholder="Telefon numaranız" autocomplete="tel"><input type="email" id="rmail" placeholder="E-posta (isteğe bağlı)" autocomplete="email"><textarea id="rnote" placeholder="Görüşmek istediğiniz konu (isteğe bağlı)"></textarea>
+  <button type="submit" class="btn" id="rsend">Randevuyu oluştur</button><p class="msg" id="rmsg" aria-live="polite"></p></form>`;
+  const sel=()=>{$('rsel').textContent=day&&time?(()=>{const [a,b,c]=fmt(day);return `${b} ${c} ${a}, saat ${time}`})():(day?'Şimdi bir saat seçin.':'Henüz gün ve saat seçmediniz.')};
+  $('rdays').addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b)return;day=b.dataset.d;time='';
+   [...$('rdays').children].forEach(x=>x.setAttribute('aria-pressed',x===b));sel();$('rtimes').innerHTML='<p class="rh">Yükleniyor…</p>';
+   const {slots}=await fetch('/api/slots?day='+day).then(r=>r.json());
+   $('rtimes').innerHTML=slots.length?slots.map(t=>`<button type="button" data-t="${t}">${t}</button>`).join(''):'<p class="rh">Bu gün için boş saat kalmadı.</p>'});
+  $('rtimes').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;time=b.dataset.t;[...$('rtimes').children].forEach(x=>x.setAttribute('aria-pressed',x===b));sel()});
+  $('rform').addEventListener('submit',async e=>{e.preventDefault();const m=$('rmsg'),b=$('rsend');
+   if(!day||!time){m.textContent='Lütfen gün ve saat seçin.';return}
+   if(!$('rname').value.trim()||!$('rtel').value.trim()){m.textContent='Lütfen adınızı ve telefonunuzu yazın.';return}
+   b.disabled=true;m.textContent='Gönderiliyor…';
+   try{await post('/api/appointment',{day,time,name:$('rname').value.trim(),phone:$('rtel').value.trim(),email:$('rmail').value.trim(),note:$('rnote').value.trim()});
+    const [a,d,c]=fmt(day);rb.innerHTML=`<div class="rok"><b>Randevunuz alındı.</b><p>${d} ${c} ${a}, saat ${time} için görüşme talebiniz bize ulaştı. Onay için sizi arayacağız.</p></div>`}
+   catch(err){m.textContent=err.message;b.disabled=false}})}).catch(()=>{})}
 }

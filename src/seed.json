@@ -1,0 +1,625 @@
+{
+ "services": [
+  {
+   "icon": "sm",
+   "title": "Sosyal medya yönetimi",
+   "short": "Platformların algoritmasına göre içerik üretiyor, sizi hedef kitlenizin gözünde farklılaştırıyoruz.",
+   "long": "Sosyal medyada markanızın sesini biz oluşturuyoruz. Platformların algoritmasına uygun içerik planlıyor, tasarlıyor ve paylaşıyor; topluluğunuzu yönetiyoruz.",
+   "items": [
+    "Aylık içerik takvimi ve strateji",
+    "Post, carousel ve story tasarımları",
+    "Reels kurgusu ve altyazı",
+    "Yorum ve mesaj takibi",
+    "Hashtag ve paylaşım saati planlaması",
+    "Aylık performans raporu"
+   ],
+   "tags": [
+    "Instagram",
+    "Facebook",
+    "TikTok",
+    "LinkedIn",
+    "YouTube"
+   ],
+   "duration": "Aylık",
+   "pkg_tab": 0,
+   "featured": true,
+   "tile_title": "Sosyal medya yönetimi",
+   "tile_text": "İçerik, Reels ve topluluk yönetimi",
+   "tile_sort": 0,
+   "image": "/img/sosyal-medya.jpg"
+  },
+  {
+   "icon": "vd",
+   "title": "Video oluşturma",
+   "short": "Reels, tanıtım filmleri ve görsel efektlerle markanızı rakiplerinizden ayrıştırıyoruz.",
+   "long": "Kısa ve etkili videolarla markanızı rakiplerinizden ayırıyoruz. Senaryodan çekime, kurgudan müziğe kadar tüm süreci üstleniyoruz.",
+   "items": [
+    "Reels ve TikTok videoları",
+    "Tanıtım ve lansman filmleri",
+    "Senaryo ve çekim planı",
+    "Kurgu, renk düzenleme ve müzik",
+    "Altyazı ve görsel efektler",
+    "Dikey ve yatay formatlarda teslim"
+   ],
+   "tags": [
+    "Reels",
+    "Tanıtım filmi",
+    "Lansman"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": 0,
+   "featured": true,
+   "tile_title": "Video ve drone çekimi",
+   "tile_text": "Tanıtım filmi, Reels, fotoğraf",
+   "tile_sort": 6
+  },
+  {
+   "icon": "dr",
+   "title": "Fotoğraf ve drone çekimi",
+   "short": "Mekânlarınızı, ürünlerinizi ve endüstriyel sahnelerinizi profesyonelce görüntülüyoruz.",
+   "long": "Ürünlerinizi, mekânlarınızı ve projelerinizi profesyonel ekipmanla görüntülüyoruz. Drone ile havadan çekim yaparak projelerinizi farklı bir açıdan gösteriyoruz.",
+   "items": [
+    "Ürün ve katalog fotoğrafı",
+    "Mekân ve iç mimari çekimi",
+    "Ekip ve portre çekimi",
+    "Drone ile havadan fotoğraf ve video",
+    "İnşaat ilerleme çekimleri",
+    "Rötuşlu teslim"
+   ],
+   "tags": [
+    "Ürün",
+    "Mekân",
+    "Drone",
+    "Endüstriyel"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": 0,
+   "featured": false,
+   "tile_title": "",
+   "tile_text": "",
+   "tile_sort": 99
+  },
+  {
+   "icon": "wb",
+   "title": "Web site tasarımı ve SEO",
+   "short": "Alan adından kodlamaya, 'siz'e özel web ve mobil siteler; Google'da öne çıkaran SEO.",
+   "long": "Alan adından kodlamaya, 'siz'e özel, hızlı ve mobil uyumlu web siteleri tasarlıyoruz. SEO çalışmasıyla sitenizin Google'da bulunmasını sağlıyoruz.",
+   "items": [
+    "SWOT analizi ve site planı",
+    "Özel tasarım, mobil uyumlu arayüz",
+    "Kurumsal site veya e-ticaret altyapısı",
+    "Metin yazarlığı ve içerik girişi",
+    "SEO, hız optimizasyonu ve Google Analytics",
+    "Alan adı, hosting ve kurumsal e-posta"
+   ],
+   "tags": [
+    "Kurumsal site",
+    "E-ticaret",
+    "Landing page",
+    "SEO"
+   ],
+   "duration": "Tek seferlik + bakım",
+   "pkg_tab": 1,
+   "featured": true,
+   "tile_title": "Web site tasarımı",
+   "tile_text": "Kurumsal site, e-ticaret ve SEO",
+   "tile_sort": 1
+  },
+  {
+   "icon": "lg",
+   "title": "Logo ve kurumsal kimlik",
+   "short": "Logo, kartvizit, antetli kağıt ve sunum dosyasıyla markanızın kimliğini kuruyoruz.",
+   "long": "Markanızın kimliğini logodan başlayarak bütün temas noktalarına taşıyoruz. Tutarlı bir kurumsal kimlik, markanızı akılda kalıcı yapar.",
+   "items": [
+    "Logo tasarımı (farklı taslaklarla)",
+    "Renk paleti ve yazı tipi seçimi",
+    "Kartvizit, antetli kağıt ve zarf",
+    "E-posta imzası",
+    "Sunum dosyası",
+    "Kurumsal kimlik kılavuzu"
+   ],
+   "tags": [
+    "Logo",
+    "Kartvizit",
+    "Kurumsal kimlik"
+   ],
+   "duration": "Tek seferlik",
+   "pkg_tab": 2,
+   "featured": true,
+   "tile_title": "Kurumsal kimlik",
+   "tile_text": "Logo ve marka kimliği",
+   "tile_sort": 4
+  },
+  {
+   "icon": "pr",
+   "title": "Katalog, broşür ve menü",
+   "short": "Tanıtım kataloğu, broşür ve restoran menüleriyle markanızı vitrine taşıyoruz.",
+   "long": "Basılı materyallerinizi markanıza yakışır şekilde tasarlıyor, baskıya hazır teslim ediyoruz.",
+   "items": [
+    "Tanıtım kataloğu",
+    "Broşür ve el ilanı",
+    "Restoran ve kafe menüsü",
+    "Afiş ve poster",
+    "Davetiye ve etkinlik materyalleri",
+    "Baskı takibi"
+   ],
+   "tags": [
+    "Katalog",
+    "Broşür",
+    "Menü",
+    "Afiş"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": true,
+   "tile_title": "Baskı işleri",
+   "tile_text": "Katalog, broşür, kartvizit, menü",
+   "tile_sort": 2
+  },
+  {
+   "icon": "tb",
+   "title": "Tabela ve afiş",
+   "short": "Modern, minimalist ya da özgün tabelalarla dış mekân görünürlüğünüzü artırıyoruz.",
+   "long": "Dış mekânda markanızı görünür kılan, modern ve okunaklı tabelalar tasarlıyoruz.",
+   "items": [
+    "Işıklı ve ışıksız tabela tasarımı",
+    "Kutu harf ve cephe tabelası",
+    "Totem ve yönlendirme tabelaları",
+    "Billboard ve afiş tasarımı",
+    "Üretim ve montaj takibi"
+   ],
+   "tags": [
+    "Tabela",
+    "Billboard",
+    "Totem"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": true,
+   "tile_title": "Tabela ve giydirme",
+   "tile_text": "Tabela, araç, cephe ve cam",
+   "tile_sort": 5
+  },
+  {
+   "icon": "gy",
+   "title": "Araç, bina ve cephe giydirme",
+   "short": "Aracınızı dolaşan bir reklam panosuna, dükkânınızı davetkâr bir vitrine dönüştürüyoruz.",
+   "long": "Aracınızı dolaşan bir reklam panosuna, mağazanızı davetkâr bir vitrine dönüştürüyoruz.",
+   "items": [
+    "Araç giydirme tasarımı",
+    "Cam ve vitrin giydirme",
+    "Cephe ve bina giydirme",
+    "İç mekân duvar grafikleri",
+    "Bayrak ve branda tasarımı",
+    "Uygulama takibi"
+   ],
+   "tags": [
+    "Araç",
+    "Cam",
+    "Cephe",
+    "İç mekân"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": false,
+   "tile_title": "",
+   "tile_text": "",
+   "tile_sort": 99
+  },
+  {
+   "icon": "am",
+   "title": "Ambalaj tasarımı",
+   "short": "Ürününüzün ilk izlenimini güçlendiren, satışı artıran ambalajlar tasarlıyoruz.",
+   "long": "Ürününüzün rafta fark edilmesini sağlayan, markanızı yansıtan ambalajlar tasarlıyoruz.",
+   "items": [
+    "Kutu ve etiket tasarımı",
+    "Kağıt çanta ve poşet",
+    "Ürün etiketi ve sticker",
+    "Baskıya hazır dosya ve mockup"
+   ],
+   "tags": [
+    "Kutu",
+    "Etiket",
+    "Çanta"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": false,
+   "tile_title": "",
+   "tile_text": "",
+   "tile_sort": 99
+  },
+  {
+   "icon": "pm",
+   "title": "Promosyon ürünleri",
+   "short": "Logolu giyimden ofis malzemelerine, akılda kalıcı promosyon ürünleri hazırlıyoruz.",
+   "long": "Logolu ürünlerle markanızı müşterilerinizin günlük hayatına taşıyoruz.",
+   "items": [
+    "Logolu tişört, polo ve şapka",
+    "Kupa, termos ve matara",
+    "Defter, kalem ve ajanda",
+    "Anahtarlık ve rozet",
+    "Bez çanta ve hediye setleri"
+   ],
+   "tags": [
+    "Giyim",
+    "Ofis",
+    "Hediye"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": true,
+   "tile_title": "Promosyon ürünleri",
+   "tile_text": "Logolu giyim, kupa, defter, çanta",
+   "tile_sort": 3
+  },
+  {
+   "icon": "ad",
+   "title": "Reklam hizmetleri",
+   "short": "Doğru kitleye, uygun bütçeyle ulaşan dijital reklam kampanyaları yönetiyoruz.",
+   "long": "Doğru kitleye, uygun bütçeyle ulaşan reklam kampanyaları kuruyor ve sonuçları ölçerek optimize ediyoruz.",
+   "items": [
+    "Meta (Instagram ve Facebook) reklamları",
+    "Google Ads arama ve görüntülü reklamlar",
+    "Hedef kitle ve rakip analizi",
+    "Reklam görselleri ve metinleri",
+    "Pixel ve GA4 kurulumu",
+    "Haftalık takip ve aylık rapor"
+   ],
+   "tags": [
+    "Meta",
+    "Google",
+    "TikTok"
+   ],
+   "duration": "Aylık",
+   "pkg_tab": 3,
+   "featured": true,
+   "tile_title": "Reklam yönetimi",
+   "tile_text": "Meta ve Google reklamları",
+   "tile_sort": 7
+  },
+  {
+   "icon": "mt",
+   "title": "Metin yazarlığı",
+   "short": "'Siz'i güçlü kılacak iddialı yazılarla sitenizi ve paylaşımlarınızı farklı kılıyoruz.",
+   "long": "'Siz'i güçlü kılacak, iddialı ve akılda kalıcı metinler yazıyoruz.",
+   "items": [
+    "Web sitesi metinleri",
+    "Sosyal medya gönderi metinleri",
+    "Slogan ve marka sesi",
+    "Katalog ve broşür metinleri",
+    "SEO uyumlu blog yazıları"
+   ],
+   "tags": [
+    "Web",
+    "Sosyal medya",
+    "Slogan"
+   ],
+   "duration": "Proje bazlı",
+   "pkg_tab": null,
+   "featured": false,
+   "tile_title": "",
+   "tile_text": "",
+   "tile_sort": 99
+  }
+ ],
+ "groups": [
+  {
+   "name": "Sosyal medya",
+   "service": "Sosyal medya yönetimi",
+   "packages": [
+    {
+     "name": "Başlangıç",
+     "audience": "Sosyal medyaya yeni başlayan işletmeler için",
+     "items": [
+      "2 platform yönetimi",
+      "Ayda 8 post tasarımı",
+      "Ayda 4 story",
+      "Aylık içerik takvimi",
+      "Aylık raporlama"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 3 ay"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Standart",
+     "audience": "Düzenli görünmek isteyen işletmeler için",
+     "items": [
+      "3 platform yönetimi",
+      "Ayda 12 post tasarımı",
+      "Ayda 8 story",
+      "Ayda 2 Reels",
+      "Yorum ve mesaj takibi",
+      "Aylık raporlama"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 3 ay"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Profesyonel",
+     "audience": "Büyümek isteyen markalar için",
+     "items": [
+      "3 platform yönetimi",
+      "Ayda 16 post tasarımı",
+      "Ayda 12 story",
+      "Ayda 4 Reels, çekim dahil",
+      "Ayda 1 ürün veya mekân çekimi",
+      "Meta reklam yönetimi",
+      "Aylık raporlama"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 3 ay"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Premium",
+     "audience": "Sektöründe öne çıkmak isteyen markalar için",
+     "items": [
+      "Tüm platformların yönetimi",
+      "Ayda 20 post tasarımı",
+      "Ayda 20 story",
+      "Ayda 8 Reels, çekim dahil",
+      "Aylık çekim günü ve drone çekimi",
+      "Meta ve Google reklam yönetimi",
+      "Aylık strateji toplantısı ve raporlama"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 6 ay"
+     ],
+     "premium": true
+    }
+   ]
+  },
+  {
+   "name": "Web tasarım",
+   "service": "Web site tasarımı ve SEO",
+   "packages": [
+    {
+     "name": "Tanıtım",
+     "audience": "Kişisel ve tanıtım siteleri için",
+     "items": [
+      "Tek sayfalık web sitesi",
+      "Mobil uyumlu tasarım",
+      "WhatsApp ve e-posta bağlantısı",
+      "1 yıl hosting ve alan adı"
+     ],
+     "tags": [
+      "5–7 iş günü",
+      "2 revize",
+      "Tek seferlik"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Kurumsal",
+     "audience": "Küçük ve orta ölçekli işletmeler için",
+     "items": [
+      "5 sayfaya kadar web sitesi",
+      "'Siz'e özel tasarım",
+      "Temel SEO kurulumu",
+      "Kurumsal e-posta",
+      "1 yıl hosting ve alan adı"
+     ],
+     "tags": [
+      "10–15 iş günü",
+      "3 revize",
+      "Tek seferlik"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Kurumsal Pro",
+     "audience": "Büyüyen markalar için",
+     "items": [
+      "8 sayfaya kadar özel tasarım",
+      "Metin yazarlığı dahil",
+      "Google hız ve SEO optimizasyonu",
+      "Google Analytics kurulumu",
+      "1 yıl hosting ve alan adı",
+      "Site yönetimi eğitimi"
+     ],
+     "tags": [
+      "15–20 iş günü",
+      "3 revize",
+      "Kurulum ve teknik destek"
+     ],
+     "premium": false
+    },
+    {
+     "name": "E-ticaret",
+     "audience": "Online satış yapacak firmalar için",
+     "items": [
+      "Özel tasarım e-ticaret sitesi",
+      "Ödeme ve kargo altyapısı",
+      "Ürün yükleme desteği",
+      "SEO ve hız optimizasyonu",
+      "1 yıl hosting ve alan adı",
+      "Aylık raporlama"
+     ],
+     "tags": [
+      "1 ay",
+      "5 revize",
+      "Yıllık destek"
+     ],
+     "premium": true
+    }
+   ]
+  },
+  {
+   "name": "Kurumsal kimlik",
+   "service": "Logo ve kurumsal kimlik",
+   "packages": [
+    {
+     "name": "Logo",
+     "audience": "Yeni kurulan markalar için",
+     "items": [
+      "3 farklı logo taslağı",
+      "Renk ve yazı tipi seçimi",
+      "Tüm formatlarda logo dosyaları"
+     ],
+     "tags": [
+      "5–7 iş günü",
+      "3 revize",
+      "Tek seferlik"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Kimlik",
+     "audience": "Kurumsal görünmek isteyen firmalar için",
+     "items": [
+      "Logo tasarımı",
+      "Kartvizit",
+      "Antetli kağıt ve zarf",
+      "E-posta imzası",
+      "Sosyal medya profil görselleri"
+     ],
+     "tags": [
+      "10 iş günü",
+      "3 revize",
+      "Tek seferlik"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Tam kimlik",
+     "audience": "Markasını baştan kuran firmalar için",
+     "items": [
+      "Logo ve kurumsal kimlik kılavuzu",
+      "Kartvizit, antetli kağıt, zarf",
+      "Sunum dosyası ve katalog tasarımı",
+      "Tabela ve araç giydirme tasarımı",
+      "Promosyon ürünleri tasarımı"
+     ],
+     "tags": [
+      "15–20 iş günü",
+      "5 revize",
+      "Tek seferlik"
+     ],
+     "premium": true
+    }
+   ]
+  },
+  {
+   "name": "Reklam yönetimi",
+   "service": "Reklam hizmetleri",
+   "packages": [
+    {
+     "name": "Standart",
+     "audience": "Reklama yeni başlayan işletmeler için",
+     "items": [
+      "Meta reklam kurulumu",
+      "Hedef kitle ve rakip analizi",
+      "Reklam görselleri tasarımı",
+      "Aylık optimizasyon ve rapor"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 3 ay"
+     ],
+     "premium": false
+    },
+    {
+     "name": "Pro",
+     "audience": "Satış ve müşteri odaklı markalar için",
+     "items": [
+      "Meta ve Google Ads yönetimi",
+      "Meta Pixel ve GA4 kurulumu",
+      "Yeniden pazarlama kampanyaları",
+      "Haftalık takip",
+      "Aylık detaylı performans raporu"
+     ],
+     "tags": [
+      "Aylık",
+      "En az 3 ay"
+     ],
+     "premium": true
+    }
+   ]
+  }
+ ],
+ "faq": [
+  {
+   "q": "Ücretsiz ön görüşme yapıyor musunuz?",
+   "a": "Evet. İlk görüşmede markanızı, hedeflerinizi ve bütçenizi konuşuyoruz; ofisimizde, işyerinizde ya da online olabilir."
+  },
+  {
+   "q": "Kendi paketimi oluşturabilir miyim?",
+   "a": "Evet. Paketler sayfasının altındaki paket oluşturucuda ihtiyacınız olan her şeyi adet adet seçebilir, oluşan paketi tek tıkla bize gönderebilirsiniz."
+  },
+  {
+   "q": "Sosyal medya yönetimi neleri kapsıyor?",
+   "a": "İçerik planı, post ve video tasarımı, paylaşımlar ve hedef kitlenize uygun strateji. Sosyal medya yönetimi sadece paylaşım yapmak değildir; doğru kitleye doğru içeriği ulaştırmaktır."
+  },
+  {
+   "q": "Web sitesi süreci nasıl ilerliyor?",
+   "a": "SWOT analizi, planlama, alan adı, tasarım, kodlama ve metin yazarlığı adımlarıyla ilerliyoruz. Tasarımı beğenmeden kodlamaya geçmiyoruz."
+  },
+  {
+   "q": "Tek seferlik iş de yapıyor musunuz?",
+   "a": "Evet. Logo, katalog, menü, tanıtım videosu, ambalaj veya web sitesi gibi tek seferlik projeler de alıyoruz."
+  }
+ ],
+ "refs": [
+  {
+   "name": "SR Grup",
+   "img": "/img/ref-sr.png"
+  },
+  {
+   "name": "Özdemir Çelik",
+   "img": "/img/ref-ozdemir.png"
+  },
+  {
+   "name": "Temizel",
+   "img": "/img/ref-temizel.png"
+  },
+  {
+   "name": "Şengöz",
+   "img": "/img/ref-sengoz.png"
+  },
+  {
+   "name": "BYK Sigorta",
+   "img": "/img/ref-byk.png"
+  }
+ ],
+ "slides": [
+  {
+   "img": "/img/banner1.jpg",
+   "title": "Kreatif fikirler",
+   "text": "Markanızı 'siz' yapan fikri birlikte buluyoruz."
+  },
+  {
+   "img": "/img/banner2.jpg",
+   "title": "Sosyal medya",
+   "text": "Algoritmaya göre içerik, hedef kitleye göre strateji."
+  },
+  {
+   "img": "/img/banner4.jpg",
+   "title": "Fotoğraf ve video",
+   "text": "Ürünlerinizi, mekânlarınızı ve hikâyenizi görüntülüyoruz."
+  }
+ ],
+ "icons": {
+  "sm": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/><circle cx=\"17\" cy=\"7\" r=\".6\"/>",
+  "vd": "<rect x=\"3\" y=\"6\" width=\"13\" height=\"12\" rx=\"2\"/><path d=\"M16 10l5-3v10l-5-3\"/>",
+  "dr": "<circle cx=\"6\" cy=\"6\" r=\"2.5\"/><circle cx=\"18\" cy=\"6\" r=\"2.5\"/><circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"18\" cy=\"18\" r=\"2.5\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1\"/>",
+  "wb": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M8 14l-2 2 2 2M16 14l2 2-2 2\"/>",
+  "lg": "<path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/>",
+  "pr": "<path d=\"M6 3h9l3 3v15H6z\"/><path d=\"M9 10h6M9 14h6M9 18h4\"/>",
+  "tb": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"10\" rx=\"1\"/><path d=\"M8 14v6M16 14v6\"/>",
+  "gy": "<path d=\"M3 16V9l3-4h9l3 4h3v7z\"/><circle cx=\"7.5\" cy=\"17\" r=\"2\"/><circle cx=\"16.5\" cy=\"17\" r=\"2\"/>",
+  "am": "<path d=\"M5 8h14l-1 13H6z\"/><path d=\"M9 8V6a3 3 0 0 1 6 0v2\"/>",
+  "pm": "<path d=\"M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z\"/>",
+  "ad": "<path d=\"M4 15V9l12-5v16L4 15z\"/><path d=\"M16 9a3 3 0 0 1 0 6\"/>",
+  "mt": "<path d=\"M4 20h4L20 8l-4-4L4 16z\"/><path d=\"M14 6l4 4\"/>"
+ }
+}
