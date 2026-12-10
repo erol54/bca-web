@@ -23,7 +23,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const clip = (s, n = 2000) => String(s ?? '').slice(0, n);
 const todayTR = (d = new Date()) => new Date(d.getTime() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye UTC+3
 const UNDERLINE = '<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6"/></svg>';
-const rich = v => esc(v).replace(/\[\[(.+?)\]\]/g, (_, t) => `<em>${t}${UNDERLINE}</em>`).replace(/\n/g, '<br>');
+const rich = v => esc(v).replace(/\[\[(.+?)\]\]/g, (_, t) => { const w = t.split('|').map(x => x.trim()).filter(Boolean); return w.length > 1 ? `<em class="rot" data-w="${w.join('|')}"><span>${w[0]}</span>${UNDERLINE}</em>` : `<em>${t}${UNDERLINE}</em>`; }).replace(/\n/g, '<br>');
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const randHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
@@ -100,7 +100,7 @@ async function publicData(env) {
     settings: s, icons: SEED.icons,
     services: services.map(({ visible, parent, sort, ...r }) => r),
     groups: groups.map(g => ({ id: g.id, name: g.name, service: g.service, packages: packages.filter(p => p.parent === g.id).map(({ visible, parent, sort, ...p }) => p) })).filter(g => g.packages.length),
-    refs: refs.map(r => ({ name: r.name, img: r.img })), slides: slides.map(r => ({ img: r.img, title: r.title, text: r.text })),
+    refs: refs.map(r => ({ name: r.name, img: r.img, img_color: r.img_color || '', note: r.note || '' })), slides: slides.map(r => ({ img: r.img, title: r.title, text: r.text })),
     faq: faq.map(r => ({ q: r.q, a: r.a })),
     instagram: ig.map(p => ({ id: p.id, url: p.permalink, img: p.type === 'VIDEO' ? (p.thumb || p.media_url) : p.media_url, caption: clip(p.caption, 140), video: p.type === 'VIDEO' })),
     youtube: yt.slice(0, 3)
@@ -125,6 +125,11 @@ async function renderPage(req, env, ctx, assetRes, path) {
       if (k === 'email' && s.email) { e.setInnerContent(s.email); e.setAttribute('href', 'mailto:' + s.email); }
       if (k === 'address' && s.address) e.setInnerContent(s.address);
       if (k === 'whatsapp' && s.whatsapp) e.setAttribute('href', 'https://wa.me/' + s.whatsapp.replace(/\D/g, ''));
+      if (k === 'phone-href' && s.phone) e.setAttribute('href', 'tel:' + s.phone.replace(/[^\d+]/g, '').replace(/^0/, '+90'));
+      if (k === 'phone-text' && s.phone) e.setInnerContent(s.phone);
+      if (k === 'email-href' && s.email) e.setAttribute('href', 'mailto:' + s.email);
+      if (k === 'email-text' && s.email) e.setInnerContent(s.email);
+      if (k === 'maps-href' && s.address) e.setAttribute('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address));
     } });
   if (meta.title) rw.on('title', { element(e) { e.setInnerContent(meta.title); } }).on('meta[property="og:title"]', { element(e) { e.setAttribute('content', meta.title); } });
   if (meta.description) rw.on('meta[name="description"]', { element(e) { e.setAttribute('content', meta.description); } }).on('meta[property="og:description"]', { element(e) { e.setAttribute('content', meta.description); } });
@@ -262,11 +267,11 @@ async function publicApi(req, env, ctx, path) {
   if (path === '/api/lead') {
     if (!name && !phone && !email) return bad('Lütfen adınızı ve telefonunuzu yazın.');
     if (!phone && !email) return bad('Size ulaşabilmemiz için telefon numaranızı yazın.');
-    const type = ['teklif', 'paket', 'hizli'].includes(b.type) ? b.type : 'teklif';
+    const type = ['teklif', 'paket', 'hizli', 'analiz'].includes(b.type) ? b.type : 'teklif';
     const summary = clip(b.summary, 4000);
     const r = await env.DB.prepare('INSERT INTO leads (created, type, name, phone, email, summary, data, status, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id')
       .bind(now(), type, name, phone, email, summary, JSON.stringify(b.data || {}).slice(0, 8000), 'yeni', now()).first();
-    const label = { teklif: 'Teklif talebi', paket: 'Paket talebi', hizli: 'Hızlı iletişim' }[type];
+    const label = { teklif: 'Teklif talebi', paket: 'Paket talebi', hizli: 'Hızlı iletişim', analiz: 'Ücretsiz marka analizi' }[type];
     ctx.waitUntil(notify(env, `Yeni ${label.toLowerCase()}: ${name || phone}`, [['Tür', label], ['Ad / firma', name], ['Telefon', phone], ['E-posta', email], ['Mesaj', summary]]).catch(e => console.log(e.message)));
     return json({ ok: true, id: r.id });
   }

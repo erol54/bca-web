@@ -572,23 +572,33 @@
  "refs": [
   {
    "name": "SR Grup",
-   "img": "/img/ref-sr.png"
+   "img": "/img/ref-sr.png",
+   "img_color": "/img/ref-sr-c.png",
+   "note": "Web sitesi ve drone çekimleri"
   },
   {
    "name": "Özdemir Çelik",
-   "img": "/img/ref-ozdemir.png"
+   "img": "/img/ref-ozdemir.png",
+   "img_color": "/img/ref-ozdemir-c.png",
+   "note": "Sosyal medya ve Reels"
   },
   {
    "name": "Temizel",
-   "img": "/img/ref-temizel.png"
+   "img": "/img/ref-temizel.png",
+   "img_color": "/img/ref-temizel-c.png",
+   "note": "Sosyal medya ve video içerik"
   },
   {
    "name": "Şengöz",
-   "img": "/img/ref-sengoz.png"
+   "img": "/img/ref-sengoz.png",
+   "img_color": "/img/ref-sengoz-c.jpg",
+   "note": "Video ve sosyal medya"
   },
   {
    "name": "BYK Sigorta",
-   "img": "/img/ref-byk.png"
+   "img": "/img/ref-byk.png",
+   "img_color": "/img/ref-byk-c.png",
+   "note": "Sosyal medya tasarımları"
   }
  ],
  "slides": [

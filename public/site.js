@@ -83,14 +83,14 @@ if(tr){const n=tr.children.length;let i=0,t;
  const stop=()=>clearInterval(t);
  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){t=setInterval(()=>to(i+1),5000);tr.addEventListener('pointerenter',stop)}}
 
-/* quick form */
+/* free brand analysis */
 const qq=$('qq');
-if(qq){$('qsv').innerHTML+=S.map(s=>`<option>${esc(s[1])}</option>`).join('');
- qq.addEventListener('submit',async e=>{e.preventDefault();const m=$('qmsg'),b=$('qsend');const a=$('qad').value.trim(),p=$('qtel').value.trim(),s=$('qsv').value;
-  if(!p){m.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('qtel').focus();return}
+if(qq)qq.addEventListener('submit',async e=>{e.preventDefault();const m=$('qmsg'),b=$('qsend');const acc=$('qacc').value.trim(),a=$('qad').value.trim(),p=$('qtel').value.trim();
+  if(!acc){m.textContent='İnceleyebilmemiz için Instagram hesabınızı ya da web sitenizi yazın.';$('qacc').focus();return}
+  if(!p){m.textContent='Sonucu iletebilmemiz için telefon numaranızı yazın.';$('qtel').focus();return}
   b.disabled=true;m.textContent='Gönderiliyor…';
-  try{await post('/api/lead',{type:'hizli',name:a,phone:p,summary:s?`İlgilendiği hizmet: ${s}`:'Hızlı iletişim formu',data:{service:s}});qq.reset();m.textContent='Teşekkürler! En kısa sürede sizi arayacağız.'}
-  catch(err){m.textContent=err.message}finally{b.disabled=false}})}
+  try{await post('/api/lead',{type:'analiz',name:a,phone:p,website:qq.website.value,summary:`İncelenecek hesap / site: ${acc}`,data:{account:acc}});qq.reset();m.textContent='Teşekkürler! Hesabınızı inceleyip size döneceğiz.'}
+  catch(err){m.textContent=err.message}finally{b.disabled=false}});
 
 /* packages */
 const P=[
@@ -139,76 +139,68 @@ const grp=(el,name,arr,type)=>el.innerHTML=arr.map(v=>`<label><input type="${typ
 /* contact form */
 const qf=$('qf');
 if(qf){let pkg='';
- grp($('o-sv'),'sv',S.map(s=>s[1]),'checkbox');
- grp($('o-sk'),'sk',['İnşaat ve emlak','Yeme içme','Sağlık ve güzellik','Sanayi','Perakende','Hizmet','Diğer'],'radio');
- grp($('o-zm'),'zm',['Hemen','Bu ay içinde','1–3 ay içinde','Sadece fikir alıyorum'],'radio');
- const val=n=>[...qf.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+ $('svc').innerHTML+=S.map(s=>`<option>${esc(s[1])}</option>`).join('');
+ if(BC&&BC.settings.appt_enabled==='1')$('rlink').hidden=false;
  const pick=()=>{const h=location.hash;let m;
-  if(m=h.match(/^#s(\d+)$/)){const s=S[+m[1]];if(s){const i=qf.querySelector(`input[name=sv][value="${s[1]}"]`);if(i)i.checked=true}}
-  if(m=h.match(/^#p-(\d)-(\d)$/)){const g=P[+m[1]],p=g&&g[2][+m[2]];if(p){pkg=`${g[0]} · ${p[0]}`;const i=qf.querySelector(`input[name=sv][value="${g[1]}"]`);if(i)i.checked=true;$('pkt').textContent=`Seçtiğiniz paket: ${pkg}`;$('pkt').hidden=false}}};
- const text=()=>{const ad=qf.ad.value.trim(),tel=qf.tel.value.trim(),nt=qf.not.value.trim(),sv=val('sv');
-  const L=['Merhaba Blue Creative,'];if(ad)L.push(`Ben ${ad}.`);if(pkg)L.push(`İlgilendiğim paket: ${pkg}.`);
-  if(sv.length)L.push(`İlgilendiğim hizmetler: ${sv.join(', ')}.`);if(val('sk')[0])L.push(`Sektör: ${val('sk')[0]}.`);
-  if(val('zm')[0])L.push(`Başlangıç: ${val('zm')[0]}.`);if(nt)L.push(nt);if(tel)L.push(`Telefonum: ${tel}`);return L.join('\n')};
- const upd=()=>{const t=text();$('sum').textContent=t.includes('\n')?t:'Seçim yaptıkça mesajınız burada oluşacak.';wire(text,$('wa'),$('msg'));
-  store.set('bc-draft',{ad:qf.ad.value,tel:qf.tel.value,nt:qf.not.value})};
- const d=store.get('bc-draft',{});qf.ad.value=d.ad||'';qf.tel.value=d.tel||'';qf.not.value=d.nt||'';
- qf.addEventListener('input',upd);
+  if(m=h.match(/^#s(\d+)$/)){const s=S[+m[1]];if(s)$('svc').value=s[1]}
+  if(m=h.match(/^#p-(\d)-(\d)$/)){const g=P[+m[1]],p=g&&g[2][+m[2]];if(p){pkg=`${g[0]} · ${p[0]}`;$('svc').value=g[1];$('pkt').innerHTML=`Seçtiğiniz paket: <b>${esc(pkg)}</b> <button type="button" id="pktx" aria-label="Paketi kaldır">×</button>`;$('pkt').hidden=false;$('pktx').onclick=()=>{pkg='';$('pkt').hidden=true}}}};
+ const d=store.get('bc-draft',{});$('ad').value=d.ad||'';$('tel').value=d.tel||'';$('mail').value=d.mail||'';$('not').value=d.nt||'';
+ qf.addEventListener('input',()=>store.set('bc-draft',{ad:$('ad').value,tel:$('tel').value,mail:$('mail').value,nt:$('not').value}));
  qf.addEventListener('submit',async e=>{e.preventDefault();const msg=$('msg'),b=$('send');
-  if(!qf.tel.value.trim()){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';qf.tel.focus();return}
+  const name=$('ad').value.trim(),tel=$('tel').value.trim(),mail=$('mail').value.trim(),svc=$('svc').value,nt=$('not').value.trim();
+  if(!tel){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('tel').focus();return}
+  const L=[];if(pkg)L.push(`Paket: ${pkg}`);if(svc)L.push(`Hizmet: ${svc}`);if(nt)L.push(nt);
   b.disabled=true;msg.textContent='Gönderiliyor…';
-  try{await post('/api/lead',{type:'teklif',name:qf.ad.value.trim(),phone:qf.tel.value.trim(),summary:text(),data:{services:val('sv'),sector:val('sk')[0]||'',start:val('zm')[0]||'',package:pkg,note:qf.not.value.trim()}});
-   msg.textContent='Teşekkürler! Talebiniz bize ulaştı, en kısa sürede dönüş yapacağız.';store.set('bc-draft',{})}
+  try{await post('/api/lead',{type:'teklif',name,phone:tel,email:mail,summary:L.join('\n')||'İletişim formu',data:{service:svc,package:pkg,note:nt},website:qf.website.value});
+   qf.reset();store.set('bc-draft',{});pkg='';$('pkt').hidden=true;msg.textContent='Teşekkürler! Mesajınız bize ulaştı, en kısa sürede dönüş yapacağız.'}
   catch(err){msg.textContent=err.message}finally{b.disabled=false}});
- pick();upd();window.addEventListener('hashchange',()=>{pick();upd()})}
+ pick();window.addEventListener('hashchange',pick)}
 
 /* package builder */
 const bb=$('bb');
 if(bb){
  const G=[
-  {id:'sm',t:'Sosyal medya',ic:'sm',p:'Hangi platformlarda, ayda ne kadar içerik istiyorsunuz?',
-   chips:[['plat','Platformlar',['Instagram','Facebook','TikTok','LinkedIn','YouTube','X']]],
-   n:[['post','Post','Haftada',14,1],['carousel','Kaydırmalı (carousel) post','Haftada',7,1],['story','Story','Haftada',21,1],['reels','Reels','Haftada, kurgu dahil',7,1]],
-   x:['Yorum ve mesaj takibi','Aylık içerik takvimi','Aylık raporlama','Strateji toplantısı']},
-  {id:'ic',t:'İçerik detayları',ic:'mt',p:'İçeriklerinizi size göre planlayabilmemiz için birkaç detay.',
-   chips:[['tur','Hangi tür içerikler paylaşalım?',['Ürün ve hizmet tanıtımı','Kampanya ve indirimler','Bilgilendirici içerikler','Kamera arkası','Müşteri yorumları','Özel gün kutlamaları','Ekip ve firma tanıtımı','Önce ve sonra']],['gun','Hangi günler paylaşım yapılsın?',['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar']]],
-   radios:[['ton','İçeriklerin tonu nasıl olsun?',['Kurumsal','Samimi','Eğlenceli','Lüks ve şık','Bilmiyorum, siz önerin']],['saat','Paylaşım saati',['Sabah','Öğle','Akşam','Siz belirleyin']],['gorsel','Görseller nereden gelsin?',['Biz çekelim','Kendi görsellerimiz var','İkisi birlikte']],['dil','Paylaşım dili',['Türkçe','İngilizce','Türkçe ve İngilizce']]],
-   txt:[['hedef','Hedef kitleniz kim?','Örn. 25–45 yaş, İzmit ve çevresi, ev sahipleri'],['ornek','Beğendiğiniz veya örnek aldığınız hesaplar','Örn. @hesapadi, rakip markalar']]},
-  {id:'ck',t:'Fotoğraf ve video çekimi',ic:'dr',p:'Profesyonel çekimlerle içeriklerinizi gerçek görüntülerle güçlendirin.',
-   n:[['cekim','Çekim günü','Ayda',8,1],['drone','Drone çekimi','Adet',10,1],['film','Tanıtım filmi','Adet',5,1]],
-   x:['Ürün fotoğrafı','Mekân fotoğrafı','Ekip ve portre çekimi']},
-  {id:'rk',t:'Reklam yönetimi',ic:'ad',p:'Reklamlarınızı hangi kanallarda yönetelim?',
-   chips:[['kanal','Kanallar',['Meta (Instagram ve Facebook)','Google Ads','TikTok Ads','LinkedIn Ads']]],
-   x:['Reklam görselleri tasarımı','Pixel ve GA4 kurulumu','Yeniden pazarlama','Haftalık takip']},
-  {id:'wb',t:'Web sitesi',ic:'wb',p:'Yeni bir site mi, yenileme mi? Türünü seçin, ekstraları ekleyin.',
-   radios:[['web','Site türü',['İstemiyorum','Tek sayfa','Kurumsal (5 sayfaya kadar)','Kurumsal Pro (8 sayfaya kadar)','E-ticaret']]],
-   x:['SEO çalışması','Kurumsal e-posta','Metin yazarlığı','Aylık bakım ve güncelleme','Alan adı ve hosting']},
-  {id:'ks',t:'Tasarım ve baskı',ic:'lg',p:'Kurumsal kimlikten tabelaya, tek seferlik tasarım işleri.',
-   x:['Logo','Kartvizit','Antetli kağıt ve zarf','E-posta imzası','Katalog veya broşür','Restoran menüsü','Ambalaj','Tabela','Araç giydirme','Cephe veya cam giydirme','Bayrak','Promosyon ürünleri']}];
- const blank=()=>({n:{},c:{},r:{web:'İstemiyorum'},t:{},x:[],sure:'',ad:'',tel:'',nt:''});
- let st=Object.assign(blank(),store.get('bc-build2',{}));
- const PRE={
-  'Başlangıç':{n:{post:2,story:1},c:{plat:['Instagram','Facebook']},x:['Aylık içerik takvimi','Aylık raporlama'],sure:'3 ay'},
-  'Standart':{n:{post:3,story:2,reels:1},c:{plat:['Instagram','Facebook','TikTok']},x:['Yorum ve mesaj takibi','Aylık içerik takvimi','Aylık raporlama'],sure:'3 ay'},
-  'Profesyonel':{n:{post:4,story:3,reels:1,cekim:1},c:{plat:['Instagram','Facebook','TikTok'],kanal:['Meta (Instagram ve Facebook)']},x:['Yorum ve mesaj takibi','Aylık içerik takvimi','Aylık raporlama','Ürün fotoğrafı'],sure:'3 ay'},
-  'Premium':{n:{post:5,story:5,reels:2,cekim:1,drone:1},c:{plat:['Instagram','Facebook','TikTok','LinkedIn','YouTube'],kanal:['Meta (Instagram ve Facebook)','Google Ads']},x:['Yorum ve mesaj takibi','Aylık içerik takvimi','Aylık raporlama','Strateji toplantısı','Reklam görselleri tasarımı'],sure:'6 ay'}};
- $('pre').innerHTML=Object.keys(PRE).map(k=>`<button type="button" data-p="${k}">${k} paketinden başla</button>`).join('');
+  {id:'sm',t:'Sosyal medya',ic:'sm',p:'Hangi platformlarda, haftada ne kadar içerik istiyorsunuz?',
+   chips:[['plat','Platformlar',['Instagram','Facebook','TikTok','LinkedIn','YouTube']]],
+   n:[['post','Post','Haftada',14,1],['story','Story','Haftada',21,1],['reels','Reels','Haftada, kurgu dahil',7,1]],
+   x:['Yorum ve mesaj takibi','Aylık raporlama']},
+  {id:'ck',t:'Fotoğraf ve video',ic:'dr',p:'Profesyonel çekimler.',
+   n:[['cekim','Çekim günü','Ayda',8,1],['drone','Drone çekimi','Adet',10,1],['film','Tanıtım filmi','Adet',5,1]]},
+  {id:'rk',t:'Reklam',ic:'ad',p:'Reklamlarınızı hangi kanallarda yönetelim?',
+   chips:[['kanal','Kanallar',['Meta (Instagram ve Facebook)','Google Ads','TikTok Ads']]]},
+  {id:'wb',t:'Web sitesi',ic:'wb',p:'Nasıl bir siteye ihtiyacınız var?',
+   radios:[['web','Site türü',['Tek sayfa','Kurumsal','E-ticaret']]],
+   x:['SEO çalışması','Kurumsal e-posta']},
+  {id:'ks',t:'Tasarım ve baskı',ic:'lg',p:'Hangi işlere ihtiyacınız var?',
+   x:['Logo','Kartvizit','Katalog veya broşür','Menü','Ambalaj','Tabela','Araç giydirme','Promosyon ürünleri']}];
+ const IC={id:'ic',t:'İçerik detayları',
+   chips:[['tur','Paylaşılacak içerikler',['Ürün ve hizmet tanıtımı','Kampanya ve indirimler','Bilgilendirici içerikler','Kamera arkası','Özel günler']]],
+   radios:[['ton','İçeriklerin tonu',['Kurumsal','Samimi','Eğlenceli','Siz önerin']],['gorsel','Görseller',['Biz çekelim','Kendi görsellerimiz var','İkisi birlikte']]],
+   txt:[['hedef','Hedef kitleniz','Örn. 25–45 yaş, İzmit ve çevresi']]};
+ const MONTHLY=['sm','ck','rk'];
+ const blank=()=>({on:[],n:{},c:{},r:{},t:{},x:[],sure:'',ad:'',tel:'',nt:''});
+ let st=Object.assign(blank(),store.get('bc-build3',{}));
  const chip=(name,v,on,type='checkbox')=>`<label><input type="${type}" name="${name}" value="${esc(v)}"${on?' checked':''}><span>${esc(v)}</span></label>`;
- const drawB=()=>{bb.innerHTML=G.map(g=>`<section class="grp" id="g-${g.id}"><h3><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</h3><p>${g.p}</p>
-  ${(g.chips||[]).map(([k,l,a])=>`<div class="lab">${l}</div><div class="ops">${a.map(v=>chip('c:'+k,v,(st.c[k]||[]).includes(v))).join('')}</div>`).join('')}
+ const body=g=>`${(g.chips||[]).map(([k,l,a])=>`<div class="lab">${l}</div><div class="ops">${a.map(v=>chip('c:'+k,v,(st.c[k]||[]).includes(v))).join('')}</div>`).join('')}
   ${(g.radios||[]).map(([k,l,a])=>`<div class="lab">${l}</div><div class="ops">${a.map(v=>chip('r:'+k,v,st.r[k]===v,'radio')).join('')}</div>`).join('')}
   ${(g.txt||[]).map(([k,l,ph])=>`<label class="lab" for="t-${k}" style="display:block">${l}</label><input class="tx" type="text" id="t-${k}" data-t="${k}" placeholder="${esc(ph)}" value="${esc(st.t[k]||'')}">`).join('')}
-  ${g.n?`<div class="lab">Adetler</div>`+g.n.map(([k,l,u,mx,s])=>`<div class="stp"><div>${l}<small>${u}</small></div><div class="ctr"><button type="button" data-k="${k}" data-d="-${s}" aria-label="${l} azalt">−</button><output id="o-${k}">${st.n[k]||0}</output><button type="button" data-k="${k}" data-d="${s}" data-m="${mx}" aria-label="${l} artır">+</button></div></div>`).join(''):''}
-  ${g.x?`<div class="lab">${g.n||g.chips||g.radios?'Ekstralar':'Seçin'}</div><div class="ops">${g.x.map(v=>chip('x',v,st.x.includes(v))).join('')}</div>`:''}
-  </section>`).join('')+`<section class="grp"><h3><i><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></i>Çalışma süresi</h3><p>Aylık hizmetler için ne kadar süreyle çalışmak istersiniz?</p><div class="ops">${['1 ay','3 ay','6 ay','12 ay','Tek seferlik iş'].map(v=>chip('sure',v,st.sure===v,'radio')).join('')}</div></section>`;
+  ${g.n?g.n.map(([k,l,u,mx,s])=>`<div class="stp"><div>${l}<small>${u}</small></div><div class="ctr"><button type="button" data-k="${k}" data-d="-${s}" aria-label="${l} azalt">−</button><output id="o-${k}">${st.n[k]||0}</output><button type="button" data-k="${k}" data-d="${s}" aria-label="${l} artır">+</button></div></div>`).join(''):''}
+  ${g.x?`<div class="ops" style="margin-top:12px">${g.x.map(v=>chip('x',v,st.x.includes(v))).join('')}</div>`:''}`;
+ const act=()=>G.filter(g=>st.on.includes(g.id));
+ const drawB=()=>{
+  $('bpick').innerHTML=`<p class="lab">Hangi hizmetlere ihtiyacınız var?</p><div class="bp">${G.map(g=>`<button type="button" data-g="${g.id}" aria-pressed="${st.on.includes(g.id)}"><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</button>`).join('')}</div>`;
+  const A=act();
+  bb.innerHTML=A.length?A.map(g=>`<section class="grp" id="g-${g.id}"><h3><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</h3><p>${g.p}</p>${body(g)}</section>${g.id==='sm'?`<details class="grp opt"${Object.keys(st.t).length||st.c.tur||st.r.ton||st.r.gorsel?' open':''}><summary>İçerik detayları <small>(isteğe bağlı)</small></summary>${body(IC)}</details>`:''}`).join('')
+   +(A.some(g=>MONTHLY.includes(g.id))?`<section class="grp"><h3>Ne kadar süre çalışalım?</h3><div class="ops">${['1 ay','3 ay','6 ay','12 ay'].map(v=>chip('sure',v,st.sure===v,'radio')).join('')}</div></section>`:'')
+   :'<p class="bempty">Yukarıdan bir ya da birkaç hizmet seçin; seçenekleri burada göreceksiniz.</p>';
   $('bad').value=st.ad;$('btel').value=st.tel;$('bnt').value=st.nt;cart()};
- const SH={tur:'İçerik türleri',gun:'Paylaşım günleri',ton:'İçerik tonu',saat:'Paylaşım saati',gorsel:'Görseller',dil:'Paylaşım dili',hedef:'Hedef kitle',ornek:'Örnek hesaplar'};
+ const SH={tur:'İçerik türleri',ton:'İçerik tonu',gorsel:'Görseller',hedef:'Hedef kitle',plat:'Platformlar',kanal:'Kanallar',web:'Site türü'};
  const lines=()=>{const L=[];
-  G.forEach(g=>{const it=[];
+  act().flatMap(g=>g.id==='sm'?[g,IC]:[g]).forEach(g=>{const it=[];
    (g.chips||[]).forEach(([k,l])=>{const a=st.c[k]||[];if(a.length)it.push([SH[k]||l,a.join(', ')])});
-   (g.radios||[]).forEach(([k,l])=>{const v=st.r[k];if(v&&v!=='İstemiyorum')it.push([SH[k]||l,v])});
+   (g.radios||[]).forEach(([k,l])=>{const v=st.r[k];if(v)it.push([SH[k]||l,v])});
    (g.txt||[]).forEach(([k,l])=>{const v=(st.t[k]||'').trim();if(v)it.push([SH[k]||l,v])});
-   (g.n||[]).forEach(([k,l,u])=>{const v=st.n[k]||0;if(v)it.push([l,u==='Adet'?`${v} adet`:u.startsWith('Haftada')?`${v} / hafta (≈${Math.round(v*4.3)} / ay)`:`${v} / ay`])});
+   (g.n||[]).forEach(([k,l,u])=>{const v=st.n[k]||0;if(v)it.push([l,u==='Adet'?`${v} adet`:u.startsWith('Haftada')?`${v} / hafta`:`${v} / ay`])});
    (g.x||[]).forEach(v=>{if(st.x.includes(v))it.push([v,'✓'])});
    if(it.length)L.push([g.t,it])});
   return L};
@@ -218,17 +210,19 @@ if(bb){
   if(st.ad)L.push('',`Ad / firma: ${st.ad}`);if(st.tel)L.push(`Telefon: ${st.tel}`);return L.join('\n')};
  const cart=()=>{const L=lines(),n=L.reduce((a,[,it])=>a+it.length,0);
   $('cnt').textContent=n?`${n} kalem seçildi`:'Henüz seçim yapmadınız';
-  $('cl').innerHTML=n?L.map(([t,it])=>`<li style="background:none;padding:6px 0 0;font-weight:600">${t}</li>`+it.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')).join(''):'<li class="empty">Soldan hizmet seçtikçe paketiniz burada oluşacak.</li>';
+  $('cl').innerHTML=n?L.map(([t,it])=>`<li class="cg">${esc(t)}</li>`+it.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')).join(''):'<li class="empty">Seçtikleriniz burada listelenecek.</li>';
   $('mt').innerHTML=st.sure?`<span>${esc(st.sure)}</span>`:'';
-  wire(text,$('bwa'),$('bmsg'));store.set('bc-build2',st)};
+  wire(text,$('bwa'),$('bmsg'));store.set('bc-build3',st)};
+ $('bpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const id=b.dataset.g;
+  st.on=st.on.includes(id)?st.on.filter(x=>x!==id):[...st.on,id];drawB();if(st.on.includes(id)){const s=$('g-'+id);s&&s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}});
  $('bsend').addEventListener('click',async()=>{const msg=$('bmsg'),b=$('bsend');
   if(!lines().length){msg.textContent='Önce paketinize en az bir hizmet ekleyin.';return}
   if(!st.tel.trim()){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('btel').focus();return}
   b.disabled=true;msg.textContent='Gönderiliyor…';
   try{await post('/api/lead',{type:'paket',name:st.ad.trim(),phone:st.tel.trim(),summary:text(),data:{lines:lines(),sure:st.sure,note:st.nt}});msg.textContent='Teşekkürler! Paketiniz bize ulaştı, size özel teklifimizi hazırlayıp döneceğiz.'}
   catch(err){msg.textContent=err.message}finally{b.disabled=false}});
- bb.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d,mx=+(b.dataset.m||1e9)||999;
-  const g=G.flatMap(g=>g.n||[]).find(x=>x[0]===k);const v=Math.max(0,Math.min(g[3],(st.n[k]||0)+d));st.n[k]=v;$('o-'+k).textContent=v;cart()});
+ bb.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;
+  const g=[...G,IC].flatMap(g=>g.n||[]).find(x=>x[0]===k);const v=Math.max(0,Math.min(g[3],(st.n[k]||0)+d));st.n[k]=v;$('o-'+k).textContent=v;cart()});
  bb.addEventListener('change',e=>{const i=e.target;if(!i.name)return;
   if(i.name.startsWith('c:')){const k=i.name.slice(2);st.c[k]=[...bb.querySelectorAll(`input[name="${i.name}"]:checked`)].map(x=>x.value)}
   else if(i.name.startsWith('r:'))st.r[i.name.slice(2)]=i.value;
@@ -236,14 +230,13 @@ if(bb){
   else if(i.name==='sure')st.sure=i.value;cart()});
  bb.addEventListener('input',e=>{const i=e.target;if(i.dataset.t){st.t[i.dataset.t]=i.value;cart()}});
  ['bad','btel','bnt'].forEach((id,j)=>$(id).addEventListener('input',e=>{st[['ad','tel','nt'][j]]=e.target.value;cart()}));
- $('pre').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=PRE[b.dataset.p];
-  st=Object.assign(blank(),{ad:st.ad,tel:st.tel,nt:st.nt},JSON.parse(JSON.stringify(p)));drawB();go($('bb'))});
  $('clr').addEventListener('click',()=>{st=Object.assign(blank(),{ad:st.ad,tel:st.tel,nt:st.nt});drawB()});
+ const pm=location.hash.match(/^#olustur-(\w+)$/);if(pm&&G.some(g=>g.id===pm[1])&&!st.on.includes(pm[1]))st.on.push(pm[1]);
  drawB()}
 
 /* references */
 const lg=$('logos');
-if(lg&&BC&&BC.refs&&BC.refs.length)lg.innerHTML=BC.refs.map(r=>`<div><img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy"></div>`).join('');
+if(lg&&BC&&BC.refs&&BC.refs.length)lg.innerHTML=BC.refs.map(r=>`<div><img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy">${r.img_color?`<img class="c" src="${esc(r.img_color)}" alt="" loading="lazy">`:''}${r.note?`<small>${esc(r.note)}</small>`:''}</div>`).join('');
 
 /* social links in footer */
 const SOC={instagram_url:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'],facebook_url:['Facebook','<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],linkedin_url:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'],tiktok_url:['TikTok','<path d="M14 3v11a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.5 4.5 5 4.5"/>'],youtube_url:['YouTube','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>']};
@@ -299,3 +292,24 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.closest('.md')){if(n.matches&&n.matches(SEL)){n.dataset.rv='';n.classList.add('in')}mark(n)}}))).observe(document.querySelector('main'),{childList:true,subtree:true});
 }
 }
+
+/* rotating highlighted word */
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ document.querySelectorAll('em.rot[data-w]').forEach(em=>{const w=em.dataset.w.split('|').map(x=>x.trim()).filter(Boolean),sp=em.querySelector('span');if(w.length<2||!sp)return;let i=0;
+  setInterval(()=>{if(document.hidden)return;em.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;sp.textContent=w[i];em.classList.remove('out');em.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>em.classList.remove('in')))},320)},2800)})})();
+
+/* logo arcs follow scroll */
+(()=>{const mk=[...document.querySelectorAll('.mk')];if(!mk.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let q=0;
+ const f=()=>{q=0;const v=Math.min(scrollY/innerHeight,1.6);mk.forEach(m=>m.style.setProperty('--p',v.toFixed(3)))};
+ addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()})();
+
+/* soft cursor ring (desktop only) */
+(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');document.body.append(c);
+ let x=-100,y=-100,cx=x,cy=y,on=0,raf=0;
+ const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;raf=Math.abs(x-cx)+Math.abs(y-cy)>.3?requestAnimationFrame(loop):0};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){on=1;cx=x;cy=y;c.classList.add('on')}
+  c.classList.toggle('big',!!e.target.closest('a,button,summary,label,select,[role=button],.logos div'));
+  const d=e.target.closest('.h2o,.ph-head,.lg-band,.qk>.wrap,.ft2');c.classList.toggle('lt',!!d);if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
+ document.addEventListener('pointerleave',()=>{on=0;c.classList.remove('on')});
+ addEventListener('pointerdown',()=>c.classList.add('pr'));addEventListener('pointerup',()=>c.classList.remove('pr'))})();

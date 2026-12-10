@@ -30,7 +30,7 @@ def to_value(el):
         elif c.name == 'br':
             out.append('\n')
         elif c.name in ('em', 'span'):
-            out.append('[[' + c.get_text() + ']]')
+            out.append('[[' + (c.get('data-w') or c.get_text()).replace('|', ' | ') + ']]')
     return re.sub(r'[ \t]+', ' ', ''.join(out)).strip()
 
 
@@ -44,6 +44,8 @@ def editable(el):
         return False
     if el.name in ('a', 'button') and 'btn' not in (el.get('class') or []):
         return False
+    if any(p.has_attr('data-k') for p in el.parents):
+        return False  # already edited as part of its parent
     if el.name == 'span' and el.parent and el.parent.name in TEXT_TAGS:
         return False  # emphasised part of a heading, edited with its heading
     return bool(el.get_text(strip=True))

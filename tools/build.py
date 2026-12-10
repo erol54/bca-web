@@ -61,7 +61,7 @@ SLIM='''<footer class="ct slim"><div class="wrap"><span>© 2026 Blue Creative Ag
 
 def head(small,h1,p,extra=''):
     h1=h1.replace('<span>','<em>').replace('</span>','<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6"/></svg></em>')
-    return f'<section class="band ph-head"><img class="phk" src="img/mark-w.png" alt="" width="522" height="700"><div class="wrap"><nav class="crumb" aria-label="Konum"><a href="index.html">Ana sayfa</a><span>/</span><b>{small}</b></nav><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'
+    return f'<section class="band ph-head"><div class="phk mk" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></div><div class="wrap"><nav class="crumb" aria-label="Konum"><a href="index.html">Ana sayfa</a><span>/</span><b>{small}</b></nav><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'
 
 ABOUT='''<section class="band ab wmk l"><div class="wrap">
   <div>
@@ -97,14 +97,15 @@ ICO={'sm':'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="
 TL=[('sm','Sosyal medya yönetimi','İçerik, Reels ve topluluk yönetimi'),('wb','Web site tasarımı','Kurumsal site, e-ticaret ve SEO'),('pr','Baskı işleri','Katalog, broşür, kartvizit, menü'),('pm','Promosyon ürünleri','Logolu giyim, kupa, defter, çanta'),('lg','Kurumsal kimlik','Logo ve marka kimliği'),('tb','Tabela ve giydirme','Tabela, araç, cephe ve cam'),('vd','Video ve drone çekimi','Tanıtım filmi, Reels, fotoğraf'),('ad','Reklam yönetimi','Meta ve Google reklamları')]
 DI={'Sosyal medya yönetimi': 0, 'Web site tasarımı': 3, 'Baskı işleri': 5, 'Promosyon ürünleri': 9, 'Kurumsal kimlik': 4, 'Tabela ve giydirme': 6, 'Video ve drone çekimi': 1, 'Reklam yönetimi': 10}
 TILES=''.join(f'    <a href="hizmetler.html#d{DI[t]}"><i><svg viewBox="0 0 24 24">{ICO[k]}</svg></i><b>{t}</b><span>{d}</span></a>\n' for k,t,d in TL)
+NOTE={'sr':'Web sitesi ve drone çekimleri','ozdemir':'Sosyal medya ve Reels','temizel':'Sosyal medya ve video içerik','sengoz':'Video ve sosyal medya','byk':'Sosyal medya tasarımları'}
 LOGOS=[('sr','SR Grup'),('ozdemir','Özdemir Çelik'),('temizel','Temizel'),('sengoz','Şengöz'),('byk','BYK Sigorta')]
 REFS=['İnceoğlu Bilişim','Haliloğlu İnşaat','SR Grup','Kartepe Vista','Özdemir Çelik','Yıldız Grup','Kocaeli Konaklama','Şengöz','TT Pilates','La Case de Mutfak','Temizel Group','Yıltem Telekom','Bebekler Tarım','İO Power','Mezen','Kocaeli FB Derneği']
 WORKS=[('tabela','İnceoğlu Bilişim','Mağaza tabelası'),('arac','Kocaeli Konaklama','Araç giydirme'),('sm2','Özdemir Çelik','Sosyal medya tasarımı'),('bayrak','Yıldız Grup','Kurumsal bayrak'),('mezen','Mezen','Cephe tabelası'),('defter','İnceoğlu Bilişim','Promosyon defter')]
 SLIDES=[('banner1','Kreatif fikirler','Markanızı \'siz\' yapan fikri birlikte buluyoruz.'),('banner2','Sosyal medya','Algoritmaya göre içerik, hedef kitleye göre strateji.'),('banner4','Fotoğraf ve video','Ürünlerinizi, mekânlarınızı ve hikâyenizi görüntülüyoruz.')]
 index=f'''<section class="h2o">
-  <img class="h2mk" src="img/mark-w.png" alt="" width="522" height="700">
+  <div class="h2mk mk" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
   <div class="h2in">
-    <h1>Aradığınız <em>'Siz'<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6" /></svg></em> burada!</h1>
+    <h1>Aradığınız <em class="rot" data-w="'Siz'|fikir|ses|ekip|hikâye"><span>'Siz'</span><svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6" /></svg></em> burada!</h1>
     <p>Markanızın yüzünü birlikte tasarlıyoruz. Kurumsal kimlikten sosyal medyaya, web sitesinden baskıya; 'siz'i sektörün öne çıkanlarından yapıyoruz.</p>
   </div>
   <a class="scroll" href="#hiz" aria-label="Aşağı kaydır"><span></span></a>
@@ -148,18 +149,19 @@ index=f'''<section class="h2o">
 </div></section>
 <section class="band lg-band wmk w l"><div class="wrap">
   <div class="sh2"><div><h2>Referanslarımız</h2><p class="lede">Farklı sektörlerden markalarla, markalarının yüzünü birlikte tasarlıyoruz.</p></div></div>
-  <div class="logos" id="logos">{''.join(f'<div><img src="img/ref-{f}.png" alt="{n}" loading="lazy"></div>' for f,n in LOGOS)}</div>
+  <div class="logos" id="logos">{''.join(f'<div><img src="img/ref-{f}.png" alt="{n}" loading="lazy"><img class="c" src="img/ref-{f}-c.{"jpg" if f=="sengoz" else "png"}" alt="" loading="lazy"><small>{NOTE[f]}</small></div>' for f,n in LOGOS)}</div>
 </div></section>
 <section class="band ctab"><div class="wrap">
   <div class="cta-strip" style="margin-top:0"><div><h3>Size özel bir paket mi istiyorsunuz?</h3><p>Haftalık post, Reels, çekim, reklam, web ve baskı işlerini seçin; paketinizi kendiniz oluşturun.</p></div><a class="btn" href="paketler.html#olustur">Kendi paketini oluştur</a></div>
 </div></section>
-<section class="band qk"><div class="wrap wmk w">
-  <div><h2>'Siz'in için en iyisini yapalım!</h2><p>Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Bilgilerinizi bırakın, size ulaşalım.</p></div>
+<section class="band qk" id="analiz"><div class="wrap wmk w">
+  <div><span class="free">Ücretsiz</span><h2>Markanızı birlikte inceleyelim</h2><p>Instagram hesabınızı ya da web sitenizi yazın. Ekibimiz inceleyip neyin iyi gittiğini, neyin daha iyi olabileceğini size kısa bir değerlendirmeyle anlatsın.</p></div>
   <form id="qq" class="qf" novalidate>
+    <input type="text" id="qacc" class="full" placeholder="Instagram hesabınız ya da web siteniz" autocomplete="url">
     <input type="text" id="qad" placeholder="Adınız ve firmanız" autocomplete="name">
     <input type="tel" id="qtel" placeholder="Telefon numaranız" autocomplete="tel">
-    <select id="qsv" aria-label="İlgilendiğiniz hizmet"><option value="">İlgilendiğiniz hizmet</option></select>
-    <button type="submit" class="btn" id="qsend">Gönder</button>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" class="btn full" id="qsend">Ücretsiz analiz iste</button>
     <p class="qmsg" id="qmsg" aria-live="polite"></p>
   </form>
 </div></section>'''
@@ -184,8 +186,11 @@ pak=head('Paketler',"'Siz'e uygun <span>paketi</span> seçin.",'İşinizin ölç
   <div class="pk" id="pk" role="tabpanel"></div>
   <p class="pkn">Paket içerikleri ihtiyacınıza göre özelleştirilebilir. Fiyat bilgisi için teklif alın; paket dışı ek çalışmalar ayrıca fiyatlandırılır.</p>
 </div></section>
-<section class="band bl" id="olustur"><div class="wrap bhd"><h2>Kendi paketinizi oluşturun</h2><p class="lede">Hazır paketler tam uymuyorsa ihtiyacınız olan hizmetleri seçin, haftalık adetleri belirleyin. Oluşan paketi tek tıkla bize gönderin, size özel teklifimizi hazırlayalım.</p><div class="pre" id="pre" aria-label="Hazır paketten başla"></div></div><div class="wrap">
-  <div id="bb"></div>
+<section class="band bl" id="olustur"><div class="wrap bhd"><h2>Kendi paketinizi oluşturun</h2><p class="lede">İhtiyacınız olan hizmetleri seçin, adetleri belirleyin ve gönderin. Size özel teklifimizi hazırlayıp dönelim.</p></div><div class="wrap">
+  <div>
+    <div class="bpick" id="bpick" aria-label="Hizmet seçin"></div>
+    <div id="bb"></div>
+  </div>
   <aside class="cart box" aria-label="Paket özeti">
     <h3>Paketiniz</h3>
     <p class="cnt" id="cnt"></p>
@@ -193,34 +198,34 @@ pak=head('Paketler',"'Siz'e uygun <span>paketi</span> seçin.",'İşinizin ölç
     <div class="mt" id="mt"></div>
     <div class="f2" style="margin-top:18px"><input type="text" id="bad" placeholder="Adınız ve firmanız" autocomplete="name"><input type="tel" id="btel" placeholder="Telefon numaranız" autocomplete="tel"></div>
     <textarea id="bnt" placeholder="Eklemek istedikleriniz (isteğe bağlı)"></textarea>
-    <div class="acts"><button type="button" class="btn" id="bsend">Paketi gönder</button><a class="btn ghost" id="bwa" href="#" target="_blank" rel="noopener">WhatsApp'tan gönder</a></div>
+    <button type="button" class="btn wide" id="bsend">Paketi gönder</button>
     <p class="msg" id="bmsg" aria-live="polite"></p>
-    <button type="button" class="clr" id="clr">Seçimleri temizle</button>
+    <div class="cart-ft"><a id="bwa" href="#" target="_blank" rel="noopener">WhatsApp'tan gönder</a><button type="button" class="clr" id="clr">Temizle</button></div>
   </aside>
 </div></section>'''
 
-ilet=head('İletişim',"<span>'Siz'</span>in için en iyisini yapalım!",'Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Neye ihtiyacınız olduğunu seçin, mesajınızı biz hazırlayalım.')+'''
-<section class="band qz"><div class="wrap">
-  <div>
-    <h2>Size ulaşalım</h2>
-    <p class="lede">Formu doldurun, talebiniz doğrudan bize ulaşsın. Dilerseniz aynı mesajı WhatsApp'tan da gönderebilirsiniz.</p>
-    <div class="info">
-      <div><b>Telefon ve WhatsApp</b><a href="tel:+905323991341" data-set="phone">0532 399 13 41</a></div>
-      <div><b>E-posta</b><a href="mailto:info@kiyireklamcilik.com" data-set="email">info@kiyireklamcilik.com</a></div>
-      <div><b>Adres</b><span data-set="address">Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli</span></div>
-    </div>
+ilet=head('İletişim',"Bize <span>ulaşın</span>",'Arayın, yazın ya da formu doldurun; size en kısa sürede dönüş yapalım.')+'''
+<section class="band ct3"><div class="wrap">
+  <div class="qa"><a class="qa1" href="tel:+905323991341" data-set="phone-href"><i><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><b>Bizi arayın</b><span data-set="phone-text">0532 399 13 41</span></a><a class="qa1" href="https://wa.me/905323991341" data-set="whatsapp" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7L4 20z"/><path d="M9 9.5c.5 2 2 3.5 4 4l1.2-1.2 2 .8v1.6c-4 .6-8.6-4-8-8H10l.8 2L9.5 9.5"/></svg></i><b>WhatsApp'tan yazın</b><span>Genellikle aynı gün yanıtlıyoruz</span></a><a class="qa1" href="mailto:info@kiyireklamcilik.com" data-set="email-href"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><b>E-posta gönderin</b><span data-set="email-text">info@kiyireklamcilik.com</span></a><a class="qa1" href="https://www.google.com/maps/search/?api=1&query=Nefise+Y%C4%B1ld%C4%B1z+%C4%B0%C5%9F+Merkezi+%C4%B0zmit" data-set="maps-href" target="_blank" rel="noopener"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></i><b>Ofisimize gelin</b><span data-set="address">Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli</span></a></div>
+  <div class="cgrid">
+    <form class="box cform" id="qf" novalidate>
+      <h2>Bize yazın</h2>
+      <p class="lede">Kısaca ihtiyacınızı yazın, en geç bir iş günü içinde dönüş yapalım.</p>
+      <p class="pkt" id="pkt" hidden></p>
+      <div class="f2"><label class="fl"><span>Adınız ve firmanız</span><input type="text" id="ad" autocomplete="name"></label><label class="fl"><span>Telefon</span><input type="tel" id="tel" autocomplete="tel" required></label></div>
+      <label class="fl"><span>E-posta <small>(isteğe bağlı)</small></span><input type="email" id="mail" autocomplete="email"></label>
+      <label class="fl"><span>İlgilendiğiniz hizmet</span><select id="svc"><option value="">Seçin (isteğe bağlı)</option></select></label>
+      <label class="fl"><span>Mesajınız</span><textarea id="not" rows="4"></textarea></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+      <button type="submit" class="btn wide" id="send">Gönder</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+    <aside class="cside">
+      <div class="box"><h3>Çalışma saatleri</h3><p>Hafta içi 09.00 – 18.00</p><p>Cumartesi randevuyla</p></div>
+      <a class="box rlink" href="#randevu" id="rlink" hidden><h3>Online görüşme ayarlayın</h3><p>Takvimden size uygun saati seçin, ücretsiz ön görüşmede konuşalım.</p><span>Randevu al →</span></a>
+      <a class="box rlink" href="paketler.html#olustur"><h3>Ne istediğinizi biliyor musunuz?</h3><p>Hizmetleri ve adetleri seçerek kendi paketinizi oluşturun.</p><span>Paket oluştur →</span></a>
+    </aside>
   </div>
-  <form class="box" id="qf" novalidate>
-    <p class="sum" id="pkt" hidden style="margin:0 0 20px;font-weight:600"></p>
-    <fieldset><legend>Hangi hizmetler ilginizi çekiyor?</legend><div class="ops" id="o-sv"></div></fieldset>
-    <fieldset><legend>Sektörünüz</legend><div class="ops" id="o-sk"></div></fieldset>
-    <fieldset><legend>Ne zaman başlamak istersiniz?</legend><div class="ops" id="o-zm"></div></fieldset>
-    <div class="f2"><input type="text" id="ad" placeholder="Adınız ve firmanız" autocomplete="name"><input type="tel" id="tel" placeholder="Telefon numaranız" autocomplete="tel"></div>
-    <textarea id="not" placeholder="Projenizden kısaca bahsedin (isteğe bağlı)"></textarea>
-    <div class="sum" id="sum">Seçim yaptıkça mesajınız burada oluşacak.</div>
-    <div class="acts"><button type="submit" class="btn" id="send">Gönder</button><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">WhatsApp'tan gönder</a></div>
-    <p class="msg" id="msg" aria-live="polite"></p>
-  </form>
 </div></section>
 <section class="band rdv" id="randevu" hidden><div class="wrap">
   <div class="sh2"><div><h2>Online görüşme randevusu</h2><p class="lede">Size uygun gün ve saati seçin; ücretsiz ön görüşmede markanızı ve hedeflerinizi konuşalım.</p></div></div>

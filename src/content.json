@@ -3,7 +3,7 @@
   "index.h11": {
    "p": "Ana sayfa",
    "l": "h1",
-   "v": "Aradığınız [['Siz']] burada!",
+   "v": "Aradığınız [['Siz' | fikir | ses | ekip | hikâye]] burada!",
    "rich": true
   },
   "index.p2": {
@@ -192,22 +192,28 @@
    "v": "Kendi paketini oluştur",
    "rich": false
   },
-  "index.h233": {
+  "index.span33": {
+   "p": "Ana sayfa",
+   "l": "span",
+   "v": "Ücretsiz",
+   "rich": false
+  },
+  "index.h234": {
    "p": "Ana sayfa",
    "l": "h2",
-   "v": "'Siz'in için en iyisini yapalım!",
+   "v": "Markanızı birlikte inceleyelim",
    "rich": false
   },
-  "index.p34": {
+  "index.p35": {
    "p": "Ana sayfa",
    "l": "p",
-   "v": "Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Bilgilerinizi bırakın, size ulaşalım.",
+   "v": "Instagram hesabınızı ya da web sitenizi yazın. Ekibimiz inceleyip neyin iyi gittiğini, neyin daha iyi olabileceğini size kısa bir değerlendirmeyle anlatsın.",
    "rich": false
   },
-  "index.button35": {
+  "index.button36": {
    "p": "Ana sayfa",
    "l": "button",
-   "v": "Gönder",
+   "v": "Ücretsiz analiz iste",
    "rich": false
   },
   "footer.p1": {
@@ -537,7 +543,7 @@
   "paketler.p5": {
    "p": "Paketler",
    "l": "p",
-   "v": "Hazır paketler tam uymuyorsa ihtiyacınız olan hizmetleri seçin, haftalık adetleri belirleyin. Oluşan paketi tek tıkla bize gönderin, size özel teklifimizi hazırlayalım.",
+   "v": "İhtiyacınız olan hizmetleri seçin, adetleri belirleyin ve gönderin. Size özel teklifimizi hazırlayıp dönelim.",
    "rich": false
   },
   "paketler.h36": {
@@ -552,97 +558,145 @@
    "v": "Paketi gönder",
    "rich": false
   },
-  "paketler.a8": {
-   "p": "Paketler",
-   "l": "a",
-   "v": "WhatsApp'tan gönder",
-   "rich": false
-  },
   "iletisim.h11": {
    "p": "İletişim",
    "l": "h1",
-   "v": "[['Siz']]in için en iyisini yapalım!",
+   "v": "Bize [[ulaşın]]",
    "rich": true
   },
   "iletisim.p2": {
    "p": "İletişim",
    "l": "p",
-   "v": "Uzmanlığımızı ve yeteneğimizi ürün ve hizmetlerinizle birleştirelim. Neye ihtiyacınız olduğunu seçin, mesajınızı biz hazırlayalım.",
+   "v": "Arayın, yazın ya da formu doldurun; size en kısa sürede dönüş yapalım.",
    "rich": false
   },
-  "iletisim.h23": {
+  "iletisim.b3": {
    "p": "İletişim",
-   "l": "h2",
-   "v": "Size ulaşalım",
+   "l": "b",
+   "v": "Bizi arayın",
    "rich": false
   },
-  "iletisim.p4": {
+  "iletisim.b4": {
    "p": "İletişim",
-   "l": "p",
-   "v": "Formu doldurun, talebiniz doğrudan bize ulaşsın. Dilerseniz aynı mesajı WhatsApp'tan da gönderebilirsiniz.",
+   "l": "b",
+   "v": "WhatsApp'tan yazın",
    "rich": false
   },
   "iletisim.b5": {
    "p": "İletişim",
    "l": "b",
-   "v": "Telefon ve WhatsApp",
+   "v": "E-posta gönderin",
    "rich": false
   },
   "iletisim.b6": {
    "p": "İletişim",
    "l": "b",
-   "v": "E-posta",
+   "v": "Ofisimize gelin",
    "rich": false
   },
-  "iletisim.b7": {
+  "iletisim.h27": {
    "p": "İletişim",
-   "l": "b",
-   "v": "Adres",
+   "l": "h2",
+   "v": "Bize yazın",
    "rich": false
   },
-  "iletisim.legend8": {
+  "iletisim.p8": {
    "p": "İletişim",
-   "l": "legend",
-   "v": "Hangi hizmetler ilginizi çekiyor?",
+   "l": "p",
+   "v": "Kısaca ihtiyacınızı yazın, en geç bir iş günü içinde dönüş yapalım.",
    "rich": false
   },
-  "iletisim.legend9": {
+  "iletisim.span9": {
    "p": "İletişim",
-   "l": "legend",
-   "v": "Sektörünüz",
+   "l": "span",
+   "v": "Adınız ve firmanız",
    "rich": false
   },
-  "iletisim.legend10": {
+  "iletisim.span10": {
    "p": "İletişim",
-   "l": "legend",
-   "v": "Ne zaman başlamak istersiniz?",
+   "l": "span",
+   "v": "Telefon",
    "rich": false
   },
-  "iletisim.button11": {
+  "iletisim.small11": {
+   "p": "İletişim",
+   "l": "small",
+   "v": "(isteğe bağlı)",
+   "rich": false
+  },
+  "iletisim.span12": {
+   "p": "İletişim",
+   "l": "span",
+   "v": "İlgilendiğiniz hizmet",
+   "rich": false
+  },
+  "iletisim.span13": {
+   "p": "İletişim",
+   "l": "span",
+   "v": "Mesajınız",
+   "rich": false
+  },
+  "iletisim.button14": {
    "p": "İletişim",
    "l": "button",
    "v": "Gönder",
    "rich": false
   },
-  "iletisim.a12": {
+  "iletisim.h315": {
    "p": "İletişim",
-   "l": "a",
-   "v": "WhatsApp'tan gönder",
+   "l": "h3",
+   "v": "Çalışma saatleri",
    "rich": false
   },
-  "iletisim.h213": {
+  "iletisim.p16": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Hafta içi 09.00 – 18.00",
+   "rich": false
+  },
+  "iletisim.p17": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Cumartesi randevuyla",
+   "rich": false
+  },
+  "iletisim.h318": {
+   "p": "İletişim",
+   "l": "h3",
+   "v": "Online görüşme ayarlayın",
+   "rich": false
+  },
+  "iletisim.p19": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Takvimden size uygun saati seçin, ücretsiz ön görüşmede konuşalım.",
+   "rich": false
+  },
+  "iletisim.h320": {
+   "p": "İletişim",
+   "l": "h3",
+   "v": "Ne istediğinizi biliyor musunuz?",
+   "rich": false
+  },
+  "iletisim.p21": {
+   "p": "İletişim",
+   "l": "p",
+   "v": "Hizmetleri ve adetleri seçerek kendi paketinizi oluşturun.",
+   "rich": false
+  },
+  "iletisim.h222": {
    "p": "İletişim",
    "l": "h2",
    "v": "Online görüşme randevusu",
    "rich": false
   },
-  "iletisim.p14": {
+  "iletisim.p23": {
    "p": "İletişim",
    "l": "p",
    "v": "Size uygun gün ve saati seçin; ücretsiz ön görüşmede markanızı ve hedeflerinizi konuşalım.",
    "rich": false
   },
-  "iletisim.h215": {
+  "iletisim.h224": {
    "p": "İletişim",
    "l": "h2",
    "v": "Sık sorulan sorular",
@@ -657,11 +711,6 @@
   },
   "index.img1": {
    "p": "Ana sayfa",
-   "l": "index.img1",
-   "v": "/img/mark-w.png"
-  },
-  "index.img2": {
-   "p": "Ana sayfa",
    "l": "Blue Creative'in markalar için hazırladığı Instagram paylaşımlarından örnekler",
    "v": "/img/sosyal-medya.jpg"
   },
@@ -669,26 +718,6 @@
    "p": "Tüm sayfalar",
    "l": "Blue Creative Agency",
    "v": "/img/logo-w.png"
-  },
-  "hakkimizda.img1": {
-   "p": "Biz kimiz",
-   "l": "hakkimizda.img1",
-   "v": "/img/mark-w.png"
-  },
-  "hizmetler.img1": {
-   "p": "Hizmetler",
-   "l": "hizmetler.img1",
-   "v": "/img/mark-w.png"
-  },
-  "paketler.img1": {
-   "p": "Paketler",
-   "l": "paketler.img1",
-   "v": "/img/mark-w.png"
-  },
-  "iletisim.img1": {
-   "p": "İletişim",
-   "l": "iletisim.img1",
-   "v": "/img/mark-w.png"
   }
  }
 }
