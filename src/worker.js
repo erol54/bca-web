@@ -23,7 +23,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const clip = (s, n = 2000) => String(s ?? '').slice(0, n);
 const todayTR = (d = new Date()) => new Date(d.getTime() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye UTC+3
 const UNDERLINE = '<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6"/></svg>';
-const rich = v => esc(v).replace(/\[\[(.+?)\]\]/g, (_, t) => { const w = t.split('|').map(x => x.trim()).filter(Boolean); return w.length > 1 ? `<em class="rot" data-w="${w.join('|')}"><span>${w[0]}</span>${UNDERLINE}</em>` : `<em>${t}${UNDERLINE}</em>`; }).replace(/\n/g, '<br>');
+const rich = v => esc(v).replace(/\[\[(.+?)\]\]/g, (_, t) => `<em>${t}${UNDERLINE}</em>`).replace(/\n/g, '<br>');
 const b64 = buf => btoa(String.fromCharCode(...new Uint8Array(buf)));
 const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
 const randHex = n => hex(crypto.getRandomValues(new Uint8Array(n)));
@@ -100,7 +100,7 @@ async function publicData(env) {
     settings: s, icons: SEED.icons,
     services: services.map(({ visible, parent, sort, ...r }) => r),
     groups: groups.map(g => ({ id: g.id, name: g.name, service: g.service, packages: packages.filter(p => p.parent === g.id).map(({ visible, parent, sort, ...p }) => p) })).filter(g => g.packages.length),
-    refs: refs.map(r => ({ name: r.name, img: r.img, img_color: r.img_color || '', note: r.note || '' })), slides: slides.map(r => ({ img: r.img, title: r.title, text: r.text })),
+    refs: refs.map(r => ({ name: r.name, img: r.img })), slides: slides.map(r => ({ img: r.img, title: r.title, text: r.text })),
     faq: faq.map(r => ({ q: r.q, a: r.a })),
     instagram: ig.map(p => ({ id: p.id, url: p.permalink, img: p.type === 'VIDEO' ? (p.thumb || p.media_url) : p.media_url, caption: clip(p.caption, 140), video: p.type === 'VIDEO' })),
     youtube: yt.slice(0, 3)

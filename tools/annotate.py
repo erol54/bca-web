@@ -30,7 +30,7 @@ def to_value(el):
         elif c.name == 'br':
             out.append('\n')
         elif c.name in ('em', 'span'):
-            out.append('[[' + (c.get('data-w') or c.get_text()).replace('|', ' | ') + ']]')
+            out.append('[[' + c.get_text() + ']]')
     return re.sub(r'[ \t]+', ' ', ''.join(out)).strip()
 
 

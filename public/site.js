@@ -236,7 +236,7 @@ if(bb){
 
 /* references */
 const lg=$('logos');
-if(lg&&BC&&BC.refs&&BC.refs.length)lg.innerHTML=BC.refs.map(r=>`<div><img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy">${r.img_color?`<img class="c" src="${esc(r.img_color)}" alt="" loading="lazy">`:''}${r.note?`<small>${esc(r.note)}</small>`:''}</div>`).join('');
+if(lg&&BC&&BC.refs&&BC.refs.length)lg.innerHTML=BC.refs.map(r=>`<div><img src="${esc(r.img)}" alt="${esc(r.name)}" loading="lazy"></div>`).join('');
 
 /* social links in footer */
 const SOC={instagram_url:['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>'],facebook_url:['Facebook','<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/>'],linkedin_url:['LinkedIn','<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/>'],tiktok_url:['TikTok','<path d="M14 3v11a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.5 2.5 4.5 5 4.5"/>'],youtube_url:['YouTube','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>']};
@@ -293,23 +293,3 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 }
 }
 
-/* rotating highlighted word */
-(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- document.querySelectorAll('em.rot[data-w]').forEach(em=>{const w=em.dataset.w.split('|').map(x=>x.trim()).filter(Boolean),sp=em.querySelector('span');if(w.length<2||!sp)return;let i=0;
-  setInterval(()=>{if(document.hidden)return;em.classList.add('out');setTimeout(()=>{i=(i+1)%w.length;sp.textContent=w[i];em.classList.remove('out');em.classList.add('in');requestAnimationFrame(()=>requestAnimationFrame(()=>em.classList.remove('in')))},320)},2800)})})();
-
-/* logo arcs follow scroll */
-(()=>{const mk=[...document.querySelectorAll('.mk')];if(!mk.length||matchMedia('(prefers-reduced-motion:reduce)').matches)return;let q=0;
- const f=()=>{q=0;const v=Math.min(scrollY/innerHeight,1.6);mk.forEach(m=>m.style.setProperty('--p',v.toFixed(3)))};
- addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(f)},{passive:true});f()})();
-
-/* soft cursor ring (desktop only) */
-(()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const c=document.createElement('div');c.className='cur';c.setAttribute('aria-hidden','true');document.body.append(c);
- let x=-100,y=-100,cx=x,cy=y,on=0,raf=0;
- const loop=()=>{cx+=(x-cx)*.2;cy+=(y-cy)*.2;c.style.transform=`translate(${cx}px,${cy}px)`;raf=Math.abs(x-cx)+Math.abs(y-cy)>.3?requestAnimationFrame(loop):0};
- addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;x=e.clientX;y=e.clientY;if(!on){on=1;cx=x;cy=y;c.classList.add('on')}
-  c.classList.toggle('big',!!e.target.closest('a,button,summary,label,select,[role=button],.logos div'));
-  const d=e.target.closest('.h2o,.ph-head,.lg-band,.qk>.wrap,.ft2');c.classList.toggle('lt',!!d);if(!raf)raf=requestAnimationFrame(loop)},{passive:true});
- document.addEventListener('pointerleave',()=>{on=0;c.classList.remove('on')});
- addEventListener('pointerdown',()=>c.classList.add('pr'));addEventListener('pointerup',()=>c.classList.remove('pr'))})();

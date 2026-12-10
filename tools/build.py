@@ -61,7 +61,7 @@ SLIM='''<footer class="ct slim"><div class="wrap"><span>© 2026 Blue Creative Ag
 
 def head(small,h1,p,extra=''):
     h1=h1.replace('<span>','<em>').replace('</span>','<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6"/></svg></em>')
-    return f'<section class="band ph-head"><div class="phk mk" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></div><div class="wrap"><nav class="crumb" aria-label="Konum"><a href="index.html">Ana sayfa</a><span>/</span><b>{small}</b></nav><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'
+    return f'<section class="band ph-head"><img class="phk" src="img/mark-w.png" alt="" width="522" height="700"><div class="wrap"><nav class="crumb" aria-label="Konum"><a href="index.html">Ana sayfa</a><span>/</span><b>{small}</b></nav><h1>{h1}</h1><p>{p}</p>{extra}</div></section>'
 
 ABOUT='''<section class="band ab wmk l"><div class="wrap">
   <div>
@@ -97,15 +97,14 @@ ICO={'sm':'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="
 TL=[('sm','Sosyal medya yönetimi','İçerik, Reels ve topluluk yönetimi'),('wb','Web site tasarımı','Kurumsal site, e-ticaret ve SEO'),('pr','Baskı işleri','Katalog, broşür, kartvizit, menü'),('pm','Promosyon ürünleri','Logolu giyim, kupa, defter, çanta'),('lg','Kurumsal kimlik','Logo ve marka kimliği'),('tb','Tabela ve giydirme','Tabela, araç, cephe ve cam'),('vd','Video ve drone çekimi','Tanıtım filmi, Reels, fotoğraf'),('ad','Reklam yönetimi','Meta ve Google reklamları')]
 DI={'Sosyal medya yönetimi': 0, 'Web site tasarımı': 3, 'Baskı işleri': 5, 'Promosyon ürünleri': 9, 'Kurumsal kimlik': 4, 'Tabela ve giydirme': 6, 'Video ve drone çekimi': 1, 'Reklam yönetimi': 10}
 TILES=''.join(f'    <a href="hizmetler.html#d{DI[t]}"><i><svg viewBox="0 0 24 24">{ICO[k]}</svg></i><b>{t}</b><span>{d}</span></a>\n' for k,t,d in TL)
-NOTE={'sr':'Web sitesi ve drone çekimleri','ozdemir':'Sosyal medya ve Reels','temizel':'Sosyal medya ve video içerik','sengoz':'Video ve sosyal medya','byk':'Sosyal medya tasarımları'}
 LOGOS=[('sr','SR Grup'),('ozdemir','Özdemir Çelik'),('temizel','Temizel'),('sengoz','Şengöz'),('byk','BYK Sigorta')]
 REFS=['İnceoğlu Bilişim','Haliloğlu İnşaat','SR Grup','Kartepe Vista','Özdemir Çelik','Yıldız Grup','Kocaeli Konaklama','Şengöz','TT Pilates','La Case de Mutfak','Temizel Group','Yıltem Telekom','Bebekler Tarım','İO Power','Mezen','Kocaeli FB Derneği']
 WORKS=[('tabela','İnceoğlu Bilişim','Mağaza tabelası'),('arac','Kocaeli Konaklama','Araç giydirme'),('sm2','Özdemir Çelik','Sosyal medya tasarımı'),('bayrak','Yıldız Grup','Kurumsal bayrak'),('mezen','Mezen','Cephe tabelası'),('defter','İnceoğlu Bilişim','Promosyon defter')]
 SLIDES=[('banner1','Kreatif fikirler','Markanızı \'siz\' yapan fikri birlikte buluyoruz.'),('banner2','Sosyal medya','Algoritmaya göre içerik, hedef kitleye göre strateji.'),('banner4','Fotoğraf ve video','Ürünlerinizi, mekânlarınızı ve hikâyenizi görüntülüyoruz.')]
 index=f'''<section class="h2o">
-  <div class="h2mk mk" aria-hidden="true"><i class="m0"></i><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
+  <img class="h2mk" src="img/mark-w.png" alt="" width="522" height="700">
   <div class="h2in">
-    <h1>Aradığınız <em class="rot" data-w="'Siz'|fikir|ses|ekip|hikâye"><span>'Siz'</span><svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6" /></svg></em> burada!</h1>
+    <h1>Aradığınız <em>'Siz'<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6" /></svg></em> burada!</h1>
     <p>Markanızın yüzünü birlikte tasarlıyoruz. Kurumsal kimlikten sosyal medyaya, web sitesinden baskıya; 'siz'i sektörün öne çıkanlarından yapıyoruz.</p>
   </div>
   <a class="scroll" href="#hiz" aria-label="Aşağı kaydır"><span></span></a>
@@ -149,7 +148,7 @@ index=f'''<section class="h2o">
 </div></section>
 <section class="band lg-band wmk w l"><div class="wrap">
   <div class="sh2"><div><h2>Referanslarımız</h2><p class="lede">Farklı sektörlerden markalarla, markalarının yüzünü birlikte tasarlıyoruz.</p></div></div>
-  <div class="logos" id="logos">{''.join(f'<div><img src="img/ref-{f}.png" alt="{n}" loading="lazy"><img class="c" src="img/ref-{f}-c.{"jpg" if f=="sengoz" else "png"}" alt="" loading="lazy"><small>{NOTE[f]}</small></div>' for f,n in LOGOS)}</div>
+  <div class="logos" id="logos">{''.join(f'<div><img src="img/ref-{f}.png" alt="{n}" loading="lazy"></div>' for f,n in LOGOS)}</div>
 </div></section>
 <section class="band ctab"><div class="wrap">
   <div class="cta-strip" style="margin-top:0"><div><h3>Size özel bir paket mi istiyorsunuz?</h3><p>Haftalık post, Reels, çekim, reklam, web ve baskı işlerini seçin; paketinizi kendiniz oluşturun.</p></div><a class="btn" href="paketler.html#olustur">Kendi paketini oluştur</a></div>

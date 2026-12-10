@@ -3,7 +3,7 @@
   "index.h11": {
    "p": "Ana sayfa",
    "l": "h1",
-   "v": "Aradığınız [['Siz' | fikir | ses | ekip | hikâye]] burada!",
+   "v": "Aradığınız [['Siz']] burada!",
    "rich": true
   },
   "index.p2": {
@@ -711,6 +711,11 @@
   },
   "index.img1": {
    "p": "Ana sayfa",
+   "l": "index.img1",
+   "v": "/img/mark-w.png"
+  },
+  "index.img2": {
+   "p": "Ana sayfa",
    "l": "Blue Creative'in markalar için hazırladığı Instagram paylaşımlarından örnekler",
    "v": "/img/sosyal-medya.jpg"
   },
@@ -718,6 +723,26 @@
    "p": "Tüm sayfalar",
    "l": "Blue Creative Agency",
    "v": "/img/logo-w.png"
+  },
+  "hakkimizda.img1": {
+   "p": "Biz kimiz",
+   "l": "hakkimizda.img1",
+   "v": "/img/mark-w.png"
+  },
+  "hizmetler.img1": {
+   "p": "Hizmetler",
+   "l": "hizmetler.img1",
+   "v": "/img/mark-w.png"
+  },
+  "paketler.img1": {
+   "p": "Paketler",
+   "l": "paketler.img1",
+   "v": "/img/mark-w.png"
+  },
+  "iletisim.img1": {
+   "p": "İletişim",
+   "l": "iletisim.img1",
+   "v": "/img/mark-w.png"
   }
  }
 }

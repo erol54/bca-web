@@ -362,8 +362,8 @@ const VIEWS = {
 
   async referanslar(m) {
     m.innerHTML = head('Referanslar ve slaytlar', 'Ana sayfadaki referans logoları ve “Biz kimiz” bölümündeki görsel slaytı.') + '<div id="rl"></div><div id="sl" style="margin-top:16px"></div>';
-    await itemList($('#rl'), { kind: 'refs', title: 'Referans logoları', sub: 'Lacivert zeminde beyaz logo görünür; üzerine gelince renkli logo ve kısa not çıkar.', addLabel: 'Logo ekle',
-      row: r => `<img class="th" src="${esc(r.img)}" alt=""><div class="tx"><b>${esc(r.name)}</b><span>${esc(r.note || '')}</span></div>`, fields: [['name', 'Firma adı'], ['img', 'Beyaz logo', 'image'], ['img_color', 'Renkli logo (üzerine gelince)', 'image'], ['note', 'Ne yaptık? (kısa not)']] });
+    await itemList($('#rl'), { kind: 'refs', title: 'Referans logoları', sub: 'Lacivert zeminde gösterildiği için beyaz logolar en iyi sonucu verir.', addLabel: 'Logo ekle',
+      row: r => `<img class="th" src="${esc(r.img)}" alt=""><div class="tx"><b>${esc(r.name)}</b></div>`, fields: [['name', 'Firma adı'], ['img', 'Logo', 'image']] });
     await itemList($('#sl'), { kind: 'slides', title: 'Biz kimiz slaytı', addLabel: 'Slayt ekle',
       row: r => `<img class="ph" src="${esc(r.img)}" alt=""><div class="tx"><b>${esc(r.title)}</b><span>${esc(r.text)}</span></div>`, fields: [['img', 'Görsel', 'image'], ['title', 'Başlık'], ['text', 'Açıklama']] });
   },
