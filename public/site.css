@@ -546,3 +546,12 @@ details.grp.opt small{font-weight:400;color:var(--mute)}
 .qf .full{grid-column:1/-1}
 .qk .free{display:inline-block;padding:5px 14px;border-radius:999px;background:#fff;color:var(--navy);font-size:13px;font-weight:700;letter-spacing:.02em;margin-bottom:14px}
 .qmsg{grid-column:1/-1;margin:0;color:#d5def6;font-size:14.5px;min-height:1em}
+
+/* v14: refined hero type */
+.h2o h1{font-size:clamp(42px,5.8vw,80px);font-weight:300;letter-spacing:-.035em;line-height:1.08}
+.h2o h1 em{font-weight:700;padding:0 .04em}
+.h2o h1 em svg{stroke-width:6;bottom:-.08em;height:.24em;opacity:.9}
+.h2o p{font-size:clamp(15.5px,1.3vw,17.5px);line-height:1.75;color:#c3cfee;max-width:50ch;margin-top:28px;font-weight:400}
+.ph-head h1{font-size:clamp(34px,4.4vw,58px)!important;font-weight:300!important;letter-spacing:-.03em}
+.ph-head h1 em{font-weight:700}
+.ph-head p{line-height:1.75;color:#c3cfee}
