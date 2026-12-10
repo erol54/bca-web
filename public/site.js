@@ -287,4 +287,15 @@ if(rv&&BC&&BC.settings.appt_enabled==='1'){
    try{await post('/api/appointment',{day,time,name:$('rname').value.trim(),phone:$('rtel').value.trim(),email:$('rmail').value.trim(),note:$('rnote').value.trim()});
     const [a,d,c]=fmt(day);rb.innerHTML=`<div class="rok"><b>Randevunuz alındı.</b><p>${d} ${c} ${a}, saat ${time} için görüşme talebiniz bize ulaştı. Onay için sizi arayacağız.</p></div>`}
    catch(err){m.textContent=err.message;b.disabled=false}})}).catch(()=>{})}
+
+/* reveal on scroll */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ document.documentElement.classList.add('rv-on');
+ const SEL='main section h2,main section .lede,main .sh2,.sv article,.hs a,.pk article,.how div,.st div,.logos div,.igg a,.ytg a,.smf,.duo>div,.ab .q,.ab .wrap>div,.cta-strip,.qk>.wrap,.box,.fq details,.tabs,.grp,.cart,.ft2 .fcols>div';
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+ const mark=root=>{const seen=new Map();root.querySelectorAll(SEL).forEach(el=>{if(el.dataset.rv!==undefined||el.closest('.h2o,.ph-head,.md'))return;
+  const p=el.parentElement,i=(seen.get(p)||0);seen.set(p,i+1);el.dataset.rv='';el.style.setProperty('--d',Math.min(i,6)*.07+'s');io.observe(el)})};
+ mark(document);
+ new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(n=>{if(n.nodeType===1&&!n.closest('.md')){if(n.matches&&n.matches(SEL)){n.dataset.rv='';n.classList.add('in')}mark(n)}}))).observe(document.querySelector('main'),{childList:true,subtree:true});
+}
 }
