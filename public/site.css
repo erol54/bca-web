@@ -565,3 +565,22 @@ details.grp.opt small{font-weight:400;color:var(--mute)}
  .h2o{padding-top:190px!important}
  .ph-head{padding-top:225px!important}
 }
+
+/* v16: builder contact info, bulk clear, package request modal */
+.cinfo{margin-top:18px;display:grid;gap:10px}.cinfo .lab{margin:0}
+.box input[type=email],.pf input,.pf textarea{width:100%;font:16px Poppins,sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.box input:focus,.box textarea:focus,.pf input:focus,.pf textarea:focus{outline:2px solid #0b1a44;outline-offset:1px;border-color:transparent}
+.bbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;padding:10px 10px 10px 18px;border-radius:14px;background:#fff;border:1px solid var(--line);font-size:14.5px;color:var(--mute)}
+.bbar[hidden]{display:none}
+.bbar button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid #0b1a44;background:#fff;color:#0b1a44;font:600 14px Poppins,sans-serif;cursor:pointer;transition:background .2s,color .2s}
+.bbar button:hover{background:#0b1a44;color:#fff}
+.bbar.u{background:#0b1a44;border-color:#0b1a44;color:#fff}.bbar.u button{background:#fff;border-color:#fff}
+.pfk{margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+#pft{font-size:26px;font-weight:700;color:#0b1a44;padding-right:44px}
+.pfs{color:var(--mute);margin:8px 0 20px}
+.pf{display:grid;gap:14px}
+.pf label{display:grid;gap:6px;font-size:14px;font-weight:600;color:#0b1a44}
+.pf label small{font-weight:400;color:var(--mute)}
+.pf .btn{margin-top:4px}
+.pfok{text-align:center;padding:16px 0 4px}.pfok p{color:var(--mute);margin:10px 0 22px}
+.cinfo .lab{font-weight:600;color:#0b1a44;font-size:15px}

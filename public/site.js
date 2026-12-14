@@ -117,7 +117,33 @@ if(pk){let tab=+(location.hash.match(/^#t(\d)$/)||[])[1]||0;if(!P[tab])tab=0;
  const drawP=()=>{tabs.innerHTML=P.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-i="${i}">${g[0]}</button>`).join('');
   const L=P[tab][2],n=L.length,cls=n===4?[0,2,3,4]:n===3?[1,3,4]:[2,4];
   pk.innerHTML=L.map(([t,f,li,tg],i)=>`<article class="t${cls[i]}">${i===n-1?'<span class="bd">Prestij paket</span>':''}<h3>${t}</h3><p class="for">${f}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tg">${tg.map(x=>`<span>${x}</span>`).join('')}</div><a class="btn" href="iletisim.html#p-${tab}-${i}">Teklif al</a></article>`).join('')};
- tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;drawP()});drawP()}
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;drawP()});drawP()
+ const pd=document.createElement('div');pd.className='md';pd.hidden=true;pd.innerHTML='<div class="mdb" data-x></div><div class="mdc" role="dialog" aria-modal="true" aria-labelledby="pft"><button class="mdx" type="button" data-x aria-label="Kapat">×</button><div id="pfi"></div></div>';document.body.appendChild(pd);
+ let lastP=null;const closeP=()=>{pd.hidden=true;document.body.style.overflow='';lastP&&lastP.focus()};
+ const ps=store.get('bc-contact',{});
+ pk.addEventListener('click',e=>{const a=e.target.closest('a.btn');if(!a)return;e.preventDefault();lastP=a;
+  const i=[...pk.children].indexOf(a.closest('article')),g=P[tab],p=g[2][i];
+  $('pfi').innerHTML=`<p class="pfk">${esc(g[0])}</p><h3 id="pft">${esc(p[0])} paket</h3><p class="pfs">Bilgilerinizi bırakın; bu paket için size özel teklifimizi hazırlayıp dönelim.</p>
+   <form id="pf" class="pf" novalidate><div class="f2"><label>Adınız ve firmanız<input type="text" name="ad" autocomplete="name" required></label><label>Telefon numaranız<input type="tel" name="tel" autocomplete="tel" required></label></div>
+   <label>E-posta adresiniz<input type="email" name="mail" autocomplete="email" required></label>
+   <label>Sosyal medya hesaplarınız<input type="text" name="soc" placeholder="örn. instagram.com/firmaniz, facebook.com/firmaniz"></label>
+   <label><span>Eklemek istedikleriniz <small>(isteğe bağlı)</small></span><textarea name="not" rows="3"></textarea></label>
+   <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+   <button class="btn wide" type="submit">Teklif iste</button><p class="msg" id="pfm" aria-live="polite"></p></form>`;
+  const f=$('pf');['ad','tel','mail','soc'].forEach(k=>{if(ps[k])f[k].value=ps[k]});
+  f.addEventListener('submit',async ev=>{ev.preventDefault();const m=$('pfm'),b=f.querySelector('button[type=submit]');const v=k=>f[k].value.trim();
+   if(!v('ad')){m.textContent='Lütfen adınızı ve firmanızı yazın.';f.ad.focus();return}
+   if(!v('tel')){m.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';f.tel.focus();return}
+   if(!/^\S+@\S+\.\S+$/.test(v('mail'))){m.textContent='Lütfen geçerli bir e-posta adresi yazın.';f.mail.focus();return}
+   ['ad','tel','mail','soc'].forEach(k=>ps[k]=v(k));store.set('bc-contact',ps);
+   b.disabled=true;m.textContent='Gönderiliyor…';
+   const sum=[`Hazır paket: ${g[0]} · ${p[0]}`,'',...p[2].map(x=>'- '+x),'',v('soc')?`Sosyal medya: ${v('soc')}`:'',v('not')].filter((x,j,a)=>x||a[j-1]).join('\n').trim();
+   try{await post('/api/lead',{type:'paket',name:v('ad'),phone:v('tel'),email:v('mail'),website:f.website.value,summary:sum,data:{package:`${g[0]} · ${p[0]}`,social:v('soc'),note:v('not')}});
+    $('pfi').innerHTML=`<div class="pfok"><h3 id="pft">Teşekkürler!</h3><p>${esc(p[0])} paket talebiniz bize ulaştı. En kısa sürede size dönüyoruz.</p><button class="btn" type="button" data-x>Tamam</button></div>`}
+   catch(err){m.textContent=err.message;b.disabled=false}});
+  pd.hidden=false;document.body.style.overflow='hidden';f.ad.focus()});
+ pd.addEventListener('click',e=>{if(e.target.closest('[data-x]'))closeP()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pd.hidden)closeP()})}
 
 /* FAQ */
 const F=[
@@ -178,7 +204,7 @@ if(bb){
    radios:[['ton','İçeriklerin tonu',['Kurumsal','Samimi','Eğlenceli','Siz önerin']],['gorsel','Görseller',['Biz çekelim','Kendi görsellerimiz var','İkisi birlikte']]],
    txt:[['hedef','Hedef kitleniz','Örn. 25–45 yaş, İzmit ve çevresi']]};
  const MONTHLY=['sm','ck','rk'];
- const blank=()=>({on:[],n:{},c:{},r:{},t:{},x:[],sure:'',ad:'',tel:'',nt:''});
+ const blank=()=>({on:[],n:{},c:{},r:{},t:{},x:[],sure:'',ad:'',tel:'',mail:'',soc:'',nt:''});
  let st=Object.assign(blank(),store.get('bc-build3',{}));
  const chip=(name,v,on,type='checkbox')=>`<label><input type="${type}" name="${name}" value="${esc(v)}"${on?' checked':''}><span>${esc(v)}</span></label>`;
  const body=g=>`${(g.chips||[]).map(([k,l,a])=>`<div class="lab">${l}</div><div class="ops">${a.map(v=>chip('c:'+k,v,(st.c[k]||[]).includes(v))).join('')}</div>`).join('')}
@@ -193,7 +219,7 @@ if(bb){
   bb.innerHTML=A.length?A.map(g=>`<section class="grp" id="g-${g.id}"><h3><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</h3><p>${g.p}</p>${body(g)}</section>${g.id==='sm'?`<details class="grp opt"${Object.keys(st.t).length||st.c.tur||st.r.ton||st.r.gorsel?' open':''}><summary>İçerik detayları <small>(isteğe bağlı)</small></summary>${body(IC)}</details>`:''}`).join('')
    +(A.some(g=>MONTHLY.includes(g.id))?`<section class="grp"><h3>Ne kadar süre çalışalım?</h3><div class="ops">${['1 ay','3 ay','6 ay','12 ay'].map(v=>chip('sure',v,st.sure===v,'radio')).join('')}</div></section>`:'')
    :'<p class="bempty">Yukarıdan bir ya da birkaç hizmet seçin; seçenekleri burada göreceksiniz.</p>';
-  $('bad').value=st.ad;$('btel').value=st.tel;$('bnt').value=st.nt;cart()};
+  $('bad').value=st.ad;$('btel').value=st.tel;$('bmail').value=st.mail||'';$('bsoc').value=st.soc||'';$('bnt').value=st.nt;cart()};
  const SH={tur:'İçerik türleri',ton:'İçerik tonu',gorsel:'Görseller',hedef:'Hedef kitle',plat:'Platformlar',kanal:'Kanallar',web:'Site türü'};
  const lines=()=>{const L=[];
   act().flatMap(g=>g.id==='sm'?[g,IC]:[g]).forEach(g=>{const it=[];
@@ -207,19 +233,23 @@ if(bb){
  const text=()=>{const L=['Merhaba Blue Creative, kendi paketimi oluşturdum:'];
   lines().forEach(([t,it])=>{L.push('',`${t}:`);it.forEach(([a,b])=>L.push(b==='✓'?`- ${a}`:`- ${a}: ${b}`))});
   if(st.sure)L.push('',`Çalışma süresi: ${st.sure}`);if(st.nt)L.push('',st.nt);
-  if(st.ad)L.push('',`Ad / firma: ${st.ad}`);if(st.tel)L.push(`Telefon: ${st.tel}`);return L.join('\n')};
+  if(st.ad)L.push('',`Ad / firma: ${st.ad}`);if(st.tel)L.push(`Telefon: ${st.tel}`);if(st.mail)L.push(`E-posta: ${st.mail}`);if(st.soc)L.push(`Sosyal medya: ${st.soc}`);return L.join('\n')};
  const cart=()=>{const L=lines(),n=L.reduce((a,[,it])=>a+it.length,0);
   $('cnt').textContent=n?`${n} kalem seçildi`:'Henüz seçim yapmadınız';
   $('cl').innerHTML=n?L.map(([t,it])=>`<li class="cg">${esc(t)}</li>`+it.map(([a,b])=>`<li><span>${esc(a)}</span><b>${esc(b)}</b></li>`).join('')).join(''):'<li class="empty">Seçtikleriniz burada listelenecek.</li>';
   $('mt').innerHTML=st.sure?`<span>${esc(st.sure)}</span>`:'';
+  const any=n||st.on.length;if(any)undo=null;$('clr').hidden=!any;$('bbar').hidden=!any&&!undo;$('bbar').classList.toggle('u',!any&&!!undo);
+  $('bbar').innerHTML=any?`<span>${n?`${n} kalem seçili`:`${st.on.length} hizmet seçili`}</span><button type="button" id="clr2">Tüm seçimleri temizle</button>`:undo?'<span>Tüm seçimler temizlendi.</span><button type="button" id="bun">Geri al</button>':'';
   wire(text,$('bwa'),$('bmsg'));store.set('bc-build3',st)};
  $('bpick').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const id=b.dataset.g;
   st.on=st.on.includes(id)?st.on.filter(x=>x!==id):[...st.on,id];drawB();if(st.on.includes(id)){const s=$('g-'+id);s&&s.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})}});
  $('bsend').addEventListener('click',async()=>{const msg=$('bmsg'),b=$('bsend');
   if(!lines().length){msg.textContent='Önce paketinize en az bir hizmet ekleyin.';return}
+  if(!st.ad.trim()){msg.textContent='Lütfen adınızı ve firmanızı yazın.';$('bad').focus();return}
   if(!st.tel.trim()){msg.textContent='Size ulaşabilmemiz için telefon numaranızı yazın.';$('btel').focus();return}
+  if(st.mail.trim()&&!/^\S+@\S+\.\S+$/.test(st.mail.trim())){msg.textContent='E-posta adresinizi kontrol edin.';$('bmail').focus();return}
   b.disabled=true;msg.textContent='Gönderiliyor…';
-  try{await post('/api/lead',{type:'paket',name:st.ad.trim(),phone:st.tel.trim(),summary:text(),data:{lines:lines(),sure:st.sure,note:st.nt}});msg.textContent='Teşekkürler! Paketiniz bize ulaştı, size özel teklifimizi hazırlayıp döneceğiz.'}
+  try{await post('/api/lead',{type:'paket',name:st.ad.trim(),phone:st.tel.trim(),email:st.mail.trim(),summary:text(),data:{lines:lines(),sure:st.sure,note:st.nt,social:st.soc.trim()}});msg.textContent='Teşekkürler! Paketiniz bize ulaştı, size özel teklifimizi hazırlayıp döneceğiz.'}
   catch(err){msg.textContent=err.message}finally{b.disabled=false}});
  bb.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,d=+b.dataset.d;
   const g=[...G,IC].flatMap(g=>g.n||[]).find(x=>x[0]===k);const v=Math.max(0,Math.min(g[3],(st.n[k]||0)+d));st.n[k]=v;$('o-'+k).textContent=v;cart()});
@@ -229,8 +259,11 @@ if(bb){
   else if(i.name==='x')st.x=[...bb.querySelectorAll('input[name=x]:checked')].map(x=>x.value);
   else if(i.name==='sure')st.sure=i.value;cart()});
  bb.addEventListener('input',e=>{const i=e.target;if(i.dataset.t){st.t[i.dataset.t]=i.value;cart()}});
- ['bad','btel','bnt'].forEach((id,j)=>$(id).addEventListener('input',e=>{st[['ad','tel','nt'][j]]=e.target.value;cart()}));
- $('clr').addEventListener('click',()=>{st=Object.assign(blank(),{ad:st.ad,tel:st.tel,nt:st.nt});drawB()});
+ ['bad','btel','bmail','bsoc','bnt'].forEach((id,j)=>$(id).addEventListener('input',e=>{st[['ad','tel','mail','soc','nt'][j]]=e.target.value;cart()}));
+ let undo=null;
+ const clearAll=()=>{undo=JSON.parse(JSON.stringify(st));st=Object.assign(blank(),{ad:st.ad,tel:st.tel,mail:st.mail,soc:st.soc,nt:st.nt});drawB();$('bpick').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'})};
+ $('clr').addEventListener('click',clearAll);
+ $('bbar').addEventListener('click',e=>{if(e.target.id==='clr2')clearAll();else if(e.target.id==='bun'&&undo){st=undo;undo=null;drawB()}});
  const pm=location.hash.match(/^#olustur-(\w+)$/);if(pm&&G.some(g=>g.id===pm[1])&&!st.on.includes(pm[1]))st.on.push(pm[1]);
  drawB()}
 

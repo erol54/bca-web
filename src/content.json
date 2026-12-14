@@ -552,7 +552,13 @@
    "v": "Paketiniz",
    "rich": false
   },
-  "paketler.button7": {
+  "paketler.p7": {
+   "p": "Paketler",
+   "l": "p",
+   "v": "İletişim bilgileriniz",
+   "rich": false
+  },
+  "paketler.button8": {
    "p": "Paketler",
    "l": "button",
    "v": "Paketi gönder",

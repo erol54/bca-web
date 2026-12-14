@@ -188,6 +188,7 @@ pak=head('Paketler',"'Siz'e uygun <span>paketi</span> seçin.",'İşinizin ölç
 <section class="band bl" id="olustur"><div class="wrap bhd"><h2>Kendi paketinizi oluşturun</h2><p class="lede">İhtiyacınız olan hizmetleri seçin, adetleri belirleyin ve gönderin. Size özel teklifimizi hazırlayıp dönelim.</p></div><div class="wrap">
   <div>
     <div class="bpick" id="bpick" aria-label="Hizmet seçin"></div>
+    <div class="bbar" id="bbar" hidden aria-live="polite"></div>
     <div id="bb"></div>
   </div>
   <aside class="cart box" aria-label="Paket özeti">
@@ -195,11 +196,11 @@ pak=head('Paketler',"'Siz'e uygun <span>paketi</span> seçin.",'İşinizin ölç
     <p class="cnt" id="cnt"></p>
     <ul id="cl"></ul>
     <div class="mt" id="mt"></div>
-    <div class="f2" style="margin-top:18px"><input type="text" id="bad" placeholder="Adınız ve firmanız" autocomplete="name"><input type="tel" id="btel" placeholder="Telefon numaranız" autocomplete="tel"></div>
+    <div class="cinfo"><p class="lab">İletişim bilgileriniz</p><div class="f2"><input type="text" id="bad" placeholder="Adınız ve firmanız" autocomplete="name"><input type="tel" id="btel" placeholder="Telefon numaranız" autocomplete="tel"></div><input type="email" id="bmail" placeholder="E-posta adresiniz" autocomplete="email"><input type="text" id="bsoc" placeholder="Sosyal medya hesaplarınız (Instagram vb.)"></div>
     <textarea id="bnt" placeholder="Eklemek istedikleriniz (isteğe bağlı)"></textarea>
     <button type="button" class="btn wide" id="bsend">Paketi gönder</button>
     <p class="msg" id="bmsg" aria-live="polite"></p>
-    <div class="cart-ft"><a id="bwa" href="#" target="_blank" rel="noopener">WhatsApp'tan gönder</a><button type="button" class="clr" id="clr">Temizle</button></div>
+    <div class="cart-ft"><a id="bwa" href="#" target="_blank" rel="noopener">WhatsApp'tan gönder</a><button type="button" class="clr" id="clr">Tüm seçimleri temizle</button></div>
   </aside>
 </div></section>'''
 
