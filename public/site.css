@@ -665,3 +665,15 @@ h1 em::before,h2 em::before{content:"";position:absolute;inset:-.06em -.06em -.0
 }
 @media(min-width:1001px){.panel .hs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1001px){.sv{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+/* v19: wider layout on large screens, hero spans the content width */
+.wrap{max-width:1400px}
+.nav .wrap,.nav.sh .wrap{max-width:1400px!important}
+@media(min-width:961px){
+ .h2o{--side:max(5vw,calc((100vw - 1400px)/2));padding-left:var(--side)!important;padding-right:var(--side)!important;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+ .h2o .h2in{justify-self:start;max-width:760px}
+ .h2o h1{font-size:clamp(52px,6.4vw,118px)}
+ .h2o p{max-width:54ch;font-size:clamp(16px,1.15vw,19px)}
+ .harch{justify-self:end;width:clamp(340px,30vw,500px);margin-right:4%}
+}
+@media(min-width:961px){.harch{width:clamp(340px,26vw,460px)}.h2o h1{font-size:clamp(52px,6vw,108px)}}
