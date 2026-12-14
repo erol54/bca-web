@@ -653,3 +653,13 @@ h1 em::before,h2 em::before{content:"";position:absolute;inset:-.06em -.06em -.0
 .lg-band .sh2 h2::before{background-image:url(img/mark-w.png)!important;opacity:.4}
 .ptop h2::before{vertical-align:-8px!important}
 .sh2 h2::before,.duo h2::before,.smh h2::before,.bhd h2::before{width:40px!important;height:54px!important;opacity:.45;margin-bottom:16px!important}
+
+/* v18: refined menu capsule (desktop) */
+@media(min-width:1081px){
+ .nav .wrap,.nav.sh .wrap{gap:18px}
+ .links{width:auto!important;border:1px solid #ffffff24!important;border-radius:999px;padding:5px!important;gap:2px!important;background:#ffffff0d;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+ .links a{font-size:12.5px!important;font-weight:600;letter-spacing:.14em!important;text-transform:uppercase;padding:10px 20px!important;border-radius:999px!important;color:#c9d4f0!important;transition:background .25s,color .25s}
+ .links a::after{display:none!important}
+ .links a:hover{background:#ffffff14!important;color:#fff!important}
+ .links a[aria-current=page]{background:#fff!important;color:#0b1a44!important;font-weight:700}
+}
