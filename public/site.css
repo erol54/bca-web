@@ -647,3 +647,9 @@ h1 em::before,h2 em::before{content:"";position:absolute;inset:-.06em -.06em -.0
 .qk h2::before{display:none}
 .h2o .h2mk{opacity:.045}
 @media(max-width:960px){.h2o .h2in{margin-top:0}.h2o{padding-top:132px!important}.harch{width:min(250px,64vw);margin-top:40px}}
+
+/* section mark: faded BC logo mark instead of the arc icon */
+.sh2 h2::before,.ptop h2::before,.duo h2::before,.smh h2::before,.bhd h2::before{width:33px!important;height:44px!important;background:url(img/mark-n.png) left center/contain no-repeat!important;opacity:.32}
+.lg-band .sh2 h2::before{background-image:url(img/mark-w.png)!important;opacity:.4}
+.ptop h2::before{vertical-align:-8px!important}
+.sh2 h2::before,.duo h2::before,.smh h2::before,.bhd h2::before{width:40px!important;height:54px!important;opacity:.45;margin-bottom:16px!important}
