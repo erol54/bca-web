@@ -449,16 +449,40 @@
    "img": "/img/ref-ozdemir.png"
   },
   {
-   "name": "Temizel",
+   "name": "Temizel İnşaat",
    "img": "/img/ref-temizel.png"
   },
   {
-   "name": "Şengöz",
+   "name": "Şengöz Siemens",
    "img": "/img/ref-sengoz.png"
+  },
+  {
+   "name": "Şengöz Ankastre",
+   "img": "/img/ref-sengoz-ankastre.png"
+  },
+  {
+   "name": "Şengöz İnşaat",
+   "img": "/img/ref-sengoz-insaat.png"
   },
   {
    "name": "BYK Sigorta",
    "img": "/img/ref-byk.png"
+  },
+  {
+   "name": "daha Online",
+   "img": "/img/ref-dahaonline.png"
+  },
+  {
+   "name": "Yıltem Telekom",
+   "img": "/img/ref-yiltem.png"
+  },
+  {
+   "name": "iyinet",
+   "img": "/img/ref-iyinet.png"
+  },
+  {
+   "name": "Bebekler Tarım Ürünleri",
+   "img": "/img/ref-bebekler.png"
   }
  ],
  "slides": [

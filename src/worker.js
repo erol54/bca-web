@@ -65,14 +65,21 @@ async function ensure(env) {
   ready = true;
 }
 // One-time content updates for sites that were set up with older default content.
-// 2: services reorganised into 6 groups (Aralık 2026).
-const CONTENT_VERSION = '2';
+// 2: services reorganised into 6 groups. 3: new reference logo list (Aralık 2026).
+const CONTENT_VERSION = '3';
 async function migrate(env) {
   const c = await env.DB.prepare("SELECT v FROM kv WHERE k='meta:content'").first();
   if (c && c.v === CONTENT_VERSION) return;
-  const st = [env.DB.prepare("DELETE FROM items WHERE kind='services'")];
-  SEED.services.forEach((sv, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('services', i, JSON.stringify(sv))));
-  for (const g of SEED.groups) st.push(env.DB.prepare("UPDATE items SET data = json_set(data, '$.service', ?) WHERE kind='groups' AND json_extract(data, '$.name') = ?").bind(g.service, g.name));
+  const was = +(c && c.v) || 0, st = [];
+  if (was < 2) {
+    st.push(env.DB.prepare("DELETE FROM items WHERE kind='services'"));
+    SEED.services.forEach((sv, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('services', i, JSON.stringify(sv))));
+    for (const g of SEED.groups) st.push(env.DB.prepare("UPDATE items SET data = json_set(data, '$.service', ?) WHERE kind='groups' AND json_extract(data, '$.name') = ?").bind(g.service, g.name));
+  }
+  if (was < 3) {
+    st.push(env.DB.prepare("DELETE FROM items WHERE kind='refs'"));
+    SEED.refs.forEach((r, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('refs', i, JSON.stringify(r))));
+  }
   st.push(env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('meta:content', ?)").bind(CONTENT_VERSION));
   await env.DB.batch(st);
 }
