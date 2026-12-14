@@ -3,14 +3,16 @@
   {
    "icon": "sm",
    "title": "Sosyal medya yönetimi",
-   "short": "Platformların algoritmasına göre içerik üretiyor, sizi hedef kitlenizin gözünde farklılaştırıyoruz.",
-   "long": "Sosyal medyada markanızın sesini biz oluşturuyoruz. Platformların algoritmasına uygun içerik planlıyor, tasarlıyor ve paylaşıyor; topluluğunuzu yönetiyoruz.",
+   "short": "Platformların algoritmasına uygun içerik, reklam ve topluluk yönetimiyle markanızın sesini oluşturuyoruz.",
+   "long": "Sosyal medyada markanızın sesini biz oluşturuyoruz. Platformların algoritmasına uygun içerik planlıyor, tasarlıyor ve paylaşıyor; ikna edici metinler yazıyor, reklam kampanyalarınızı ve topluluğunuzu yönetiyoruz.",
    "items": [
     "Aylık içerik takvimi ve strateji",
     "Post, carousel ve story tasarımları",
     "Reels kurgusu ve altyazı",
     "Yorum ve mesaj takibi",
     "Hashtag ve paylaşım saati planlaması",
+    "Paylaşım metinleri ve slogan yazarlığı",
+    "Meta ve Google reklam kampanyası yönetimi",
     "Aylık performans raporu"
    ],
    "tags": [
@@ -24,283 +26,151 @@
    "pkg_tab": 0,
    "featured": true,
    "tile_title": "Sosyal medya yönetimi",
-   "tile_text": "İçerik, Reels ve topluluk yönetimi",
+   "tile_text": "İçerik, Reels, reklam ve topluluk",
    "tile_sort": 0,
    "image": "/img/sosyal-medya.jpg"
   },
   {
    "icon": "vd",
-   "title": "Video oluşturma",
-   "short": "Reels, tanıtım filmleri ve görsel efektlerle markanızı rakiplerinizden ayrıştırıyoruz.",
-   "long": "Kısa ve etkili videolarla markanızı rakiplerinizden ayırıyoruz. Senaryodan çekime, kurgudan müziğe kadar tüm süreci üstleniyoruz.",
+   "title": "Video ve fotoğraf çekimi",
+   "short": "Mekânınızı, ürünlerinizi ve sahnelerinizi Reels'e ve tanıtım filmlerine dönüştürüyoruz.",
+   "long": "Mekânınızı, ürünlerinizi ve sahnelerinizi profesyonelce görüntülüyoruz. Çekimleri Reels'e, tanıtım filmine ve görsel efektli videolara dönüştürerek markanızı rakiplerinizden ayırıyoruz.",
    "items": [
-    "Reels ve TikTok videoları",
-    "Tanıtım ve lansman filmleri",
-    "Senaryo ve çekim planı",
-    "Kurgu, renk düzenleme ve müzik",
-    "Altyazı ve görsel efektler",
-    "Dikey ve yatay formatlarda teslim"
+    "Çekim öncesi senaryo ve planlama",
+    "Profesyonel ekipmanla video çekimi",
+    "Drone ile havadan çekim",
+    "Ürün ve mekân fotoğrafı",
+    "Kurgu, renk düzenleme ve görsel efekt",
+    "Müzik ve altyazı eklenmesi",
+    "Sosyal medya formatlarında teslim",
+    "Rötuşlu fotoğrafların teslimi"
    ],
    "tags": [
     "Reels",
     "Tanıtım filmi",
-    "Lansman"
+    "Drone",
+    "Ürün çekimi"
    ],
    "duration": "Proje bazlı",
    "pkg_tab": 0,
    "featured": true,
-   "tile_title": "Video ve drone çekimi",
-   "tile_text": "Tanıtım filmi, Reels, fotoğraf",
-   "tile_sort": 6
-  },
-  {
-   "icon": "dr",
-   "title": "Fotoğraf ve drone çekimi",
-   "short": "Mekânlarınızı, ürünlerinizi ve endüstriyel sahnelerinizi profesyonelce görüntülüyoruz.",
-   "long": "Ürünlerinizi, mekânlarınızı ve projelerinizi profesyonel ekipmanla görüntülüyoruz. Drone ile havadan çekim yaparak projelerinizi farklı bir açıdan gösteriyoruz.",
-   "items": [
-    "Ürün ve katalog fotoğrafı",
-    "Mekân ve iç mimari çekimi",
-    "Ekip ve portre çekimi",
-    "Drone ile havadan fotoğraf ve video",
-    "İnşaat ilerleme çekimleri",
-    "Rötuşlu teslim"
-   ],
-   "tags": [
-    "Ürün",
-    "Mekân",
-    "Drone",
-    "Endüstriyel"
-   ],
-   "duration": "Proje bazlı",
-   "pkg_tab": 0,
-   "featured": false,
-   "tile_title": "",
-   "tile_text": "",
-   "tile_sort": 99
+   "tile_title": "Video ve fotoğraf çekimi",
+   "tile_text": "Reels, tanıtım filmi ve drone",
+   "tile_sort": 1
   },
   {
    "icon": "wb",
    "title": "Web site tasarımı ve SEO",
-   "short": "Alan adından kodlamaya, 'siz'e özel web ve mobil siteler; Google'da öne çıkaran SEO.",
-   "long": "Alan adından kodlamaya, 'siz'e özel, hızlı ve mobil uyumlu web siteleri tasarlıyoruz. SEO çalışmasıyla sitenizin Google'da bulunmasını sağlıyoruz.",
+   "short": "Size özel web ve mobil siteler hazırlıyor, SEO ile Google'da öne çıkarıyoruz.",
+   "long": "Alan adından kodlamaya kadar size özel web ve mobil siteler hazırlıyoruz. SEO çalışmasıyla sitenizi Google'da öne çıkarıyoruz.",
    "items": [
-    "SWOT analizi ve site planı",
-    "Özel tasarım, mobil uyumlu arayüz",
-    "Kurumsal site veya e-ticaret altyapısı",
-    "Metin yazarlığı ve içerik girişi",
-    "SEO, hız optimizasyonu ve Google Analytics",
-    "Alan adı, hosting ve kurumsal e-posta"
+    "Alan adı ve hosting kurulumu",
+    "Size özel tasarım ve kodlama",
+    "Mobil ve tablet uyumluluğu",
+    "Hız ve güvenlik optimizasyonu",
+    "Anahtar kelime analizi ve SEO düzenlemesi",
+    "Google Analytics ve Search Console kurulumu",
+    "Yönetim paneli ve kullanım eğitimi",
+    "Yayın sonrası teknik destek"
    ],
    "tags": [
     "Kurumsal site",
     "E-ticaret",
-    "Landing page",
+    "Mobil uyumlu",
     "SEO"
    ],
-   "duration": "Tek seferlik + bakım",
+   "duration": "Proje bazlı",
    "pkg_tab": 1,
    "featured": true,
-   "tile_title": "Web site tasarımı",
+   "tile_title": "Web site tasarımı ve SEO",
    "tile_text": "Kurumsal site, e-ticaret ve SEO",
-   "tile_sort": 1
+   "tile_sort": 2
   },
   {
    "icon": "lg",
-   "title": "Logo ve kurumsal kimlik",
-   "short": "Logo, kartvizit, antetli kağıt ve sunum dosyasıyla markanızın kimliğini kuruyoruz.",
-   "long": "Markanızın kimliğini logodan başlayarak bütün temas noktalarına taşıyoruz. Tutarlı bir kurumsal kimlik, markanızı akılda kalıcı yapar.",
+   "title": "Kurumsal kimlik ve basılı tasarım",
+   "short": "Logodan menüye, kataloğdan ambalaja markanızın tüm basılı yüzlerini tasarlıyoruz.",
+   "long": "Logodan menüye, kataloğdan ambalaja kadar markanızın tüm basılı yüzlerini tutarlı ve etkileyici tasarlıyoruz.",
    "items": [
-    "Logo tasarımı (farklı taslaklarla)",
-    "Renk paleti ve yazı tipi seçimi",
+    "Logo tasarımı ve kullanım kılavuzu",
     "Kartvizit, antetli kağıt ve zarf",
-    "E-posta imzası",
-    "Sunum dosyası",
-    "Kurumsal kimlik kılavuzu"
+    "Sunum dosyası şablonu",
+    "Katalog ve broşür tasarımı",
+    "Restoran ve kafe menüsü",
+    "Ambalaj ve etiket tasarımı",
+    "Baskıya hazır dosya teslimi",
+    "Revizyon hakkı"
    ],
    "tags": [
     "Logo",
     "Kartvizit",
-    "Kurumsal kimlik"
-   ],
-   "duration": "Tek seferlik",
-   "pkg_tab": 2,
-   "featured": true,
-   "tile_title": "Kurumsal kimlik",
-   "tile_text": "Logo ve marka kimliği",
-   "tile_sort": 4
-  },
-  {
-   "icon": "pr",
-   "title": "Katalog, broşür ve menü",
-   "short": "Tanıtım kataloğu, broşür ve restoran menüleriyle markanızı vitrine taşıyoruz.",
-   "long": "Basılı materyallerinizi markanıza yakışır şekilde tasarlıyor, baskıya hazır teslim ediyoruz.",
-   "items": [
-    "Tanıtım kataloğu",
-    "Broşür ve el ilanı",
-    "Restoran ve kafe menüsü",
-    "Afiş ve poster",
-    "Davetiye ve etkinlik materyalleri",
-    "Baskı takibi"
-   ],
-   "tags": [
     "Katalog",
     "Broşür",
     "Menü",
-    "Afiş"
+    "Ambalaj"
    ],
    "duration": "Proje bazlı",
-   "pkg_tab": null,
+   "pkg_tab": 2,
    "featured": true,
-   "tile_title": "Baskı işleri",
-   "tile_text": "Katalog, broşür, kartvizit, menü",
-   "tile_sort": 2
+   "tile_title": "Kurumsal kimlik ve basılı tasarım",
+   "tile_text": "Logo, katalog, menü ve ambalaj",
+   "tile_sort": 3
   },
   {
    "icon": "tb",
-   "title": "Tabela ve afiş",
-   "short": "Modern, minimalist ya da özgün tabelalarla dış mekân görünürlüğünüzü artırıyoruz.",
-   "long": "Dış mekânda markanızı görünür kılan, modern ve okunaklı tabelalar tasarlıyoruz.",
+   "title": "Dış mekân ve tabela",
+   "short": "Tabela, afiş ve giydirmeyle dış mekânda markanızı görünür kılıyoruz.",
+   "long": "Modern, minimalist ya da özgün tabelalarla dış mekân görünürlüğünüzü artırıyoruz. Aracınızı gezen bir reklam panosuna, dükkânınızı davetkâr bir vitrine dönüştürüyoruz.",
    "items": [
-    "Işıklı ve ışıksız tabela tasarımı",
-    "Kutu harf ve cephe tabelası",
-    "Totem ve yönlendirme tabelaları",
-    "Billboard ve afiş tasarımı",
-    "Üretim ve montaj takibi"
+    "Mekâna özel tabela tasarımı",
+    "Işıklı, ışıksız ve kutu harf tabela",
+    "Afiş ve branda baskısı",
+    "Araç giydirme",
+    "Bina ve cephe giydirme",
+    "Yerinde ölçü ve keşif",
+    "Üretim ve montaj",
+    "Montaj sonrası garanti"
    ],
    "tags": [
     "Tabela",
-    "Billboard",
-    "Totem"
+    "Afiş",
+    "Araç giydirme",
+    "Cephe giydirme"
    ],
    "duration": "Proje bazlı",
    "pkg_tab": null,
    "featured": true,
-   "tile_title": "Tabela ve giydirme",
-   "tile_text": "Tabela, araç, cephe ve cam",
-   "tile_sort": 5
-  },
-  {
-   "icon": "gy",
-   "title": "Araç, bina ve cephe giydirme",
-   "short": "Aracınızı dolaşan bir reklam panosuna, dükkânınızı davetkâr bir vitrine dönüştürüyoruz.",
-   "long": "Aracınızı dolaşan bir reklam panosuna, mağazanızı davetkâr bir vitrine dönüştürüyoruz.",
-   "items": [
-    "Araç giydirme tasarımı",
-    "Cam ve vitrin giydirme",
-    "Cephe ve bina giydirme",
-    "İç mekân duvar grafikleri",
-    "Bayrak ve branda tasarımı",
-    "Uygulama takibi"
-   ],
-   "tags": [
-    "Araç",
-    "Cam",
-    "Cephe",
-    "İç mekân"
-   ],
-   "duration": "Proje bazlı",
-   "pkg_tab": null,
-   "featured": false,
-   "tile_title": "",
-   "tile_text": "",
-   "tile_sort": 99
-  },
-  {
-   "icon": "am",
-   "title": "Ambalaj tasarımı",
-   "short": "Ürününüzün ilk izlenimini güçlendiren, satışı artıran ambalajlar tasarlıyoruz.",
-   "long": "Ürününüzün rafta fark edilmesini sağlayan, markanızı yansıtan ambalajlar tasarlıyoruz.",
-   "items": [
-    "Kutu ve etiket tasarımı",
-    "Kağıt çanta ve poşet",
-    "Ürün etiketi ve sticker",
-    "Baskıya hazır dosya ve mockup"
-   ],
-   "tags": [
-    "Kutu",
-    "Etiket",
-    "Çanta"
-   ],
-   "duration": "Proje bazlı",
-   "pkg_tab": null,
-   "featured": false,
-   "tile_title": "",
-   "tile_text": "",
-   "tile_sort": 99
+   "tile_title": "Dış mekân ve tabela",
+   "tile_text": "Tabela, afiş, araç ve cephe",
+   "tile_sort": 4
   },
   {
    "icon": "pm",
    "title": "Promosyon ürünleri",
-   "short": "Logolu giyimden ofis malzemelerine, akılda kalıcı promosyon ürünleri hazırlıyoruz.",
-   "long": "Logolu ürünlerle markanızı müşterilerinizin günlük hayatına taşıyoruz.",
+   "short": "Logolu giyimden ofis malzemelerine, müşterinizin akılda tutacağı ürünler hazırlıyoruz.",
+   "long": "Logolu giyimden ofis malzemelerine kadar, müşterinizin akılda tutacağı promosyon ürünleri hazırlıyoruz.",
    "items": [
-    "Logolu tişört, polo ve şapka",
-    "Kupa, termos ve matara",
-    "Defter, kalem ve ajanda",
-    "Anahtarlık ve rozet",
-    "Bez çanta ve hediye setleri"
+    "Logolu tişört, şapka ve iş kıyafeti",
+    "Ajanda, defter, kalem ve kupa",
+    "Fuar ve etkinlik hediyeleri",
+    "Logo baskı ve nakış",
+    "Ürün seçimi için danışmanlık",
+    "Baskı öncesi örnek onayı",
+    "Toplu sipariş indirimi",
+    "Zamanında teslim"
    ],
    "tags": [
     "Giyim",
     "Ofis",
-    "Hediye"
+    "Hediyelik",
+    "Logo baskı"
    ],
-   "duration": "Proje bazlı",
+   "duration": "Toplu sipariş",
    "pkg_tab": null,
    "featured": true,
    "tile_title": "Promosyon ürünleri",
-   "tile_text": "Logolu giyim, kupa, defter, çanta",
-   "tile_sort": 3
-  },
-  {
-   "icon": "ad",
-   "title": "Reklam hizmetleri",
-   "short": "Doğru kitleye, uygun bütçeyle ulaşan dijital reklam kampanyaları yönetiyoruz.",
-   "long": "Doğru kitleye, uygun bütçeyle ulaşan reklam kampanyaları kuruyor ve sonuçları ölçerek optimize ediyoruz.",
-   "items": [
-    "Meta (Instagram ve Facebook) reklamları",
-    "Google Ads arama ve görüntülü reklamlar",
-    "Hedef kitle ve rakip analizi",
-    "Reklam görselleri ve metinleri",
-    "Pixel ve GA4 kurulumu",
-    "Haftalık takip ve aylık rapor"
-   ],
-   "tags": [
-    "Meta",
-    "Google",
-    "TikTok"
-   ],
-   "duration": "Aylık",
-   "pkg_tab": 3,
-   "featured": true,
-   "tile_title": "Reklam yönetimi",
-   "tile_text": "Meta ve Google reklamları",
-   "tile_sort": 7
-  },
-  {
-   "icon": "mt",
-   "title": "Metin yazarlığı",
-   "short": "'Siz'i güçlü kılacak iddialı yazılarla sitenizi ve paylaşımlarınızı farklı kılıyoruz.",
-   "long": "'Siz'i güçlü kılacak, iddialı ve akılda kalıcı metinler yazıyoruz.",
-   "items": [
-    "Web sitesi metinleri",
-    "Sosyal medya gönderi metinleri",
-    "Slogan ve marka sesi",
-    "Katalog ve broşür metinleri",
-    "SEO uyumlu blog yazıları"
-   ],
-   "tags": [
-    "Web",
-    "Sosyal medya",
-    "Slogan"
-   ],
-   "duration": "Proje bazlı",
-   "pkg_tab": null,
-   "featured": false,
-   "tile_title": "",
-   "tile_text": "",
-   "tile_sort": 99
+   "tile_text": "Logolu giyim, ofis ve hediyelik",
+   "tile_sort": 5
   }
  ],
  "groups": [
@@ -456,7 +326,7 @@
   },
   {
    "name": "Kurumsal kimlik",
-   "service": "Logo ve kurumsal kimlik",
+   "service": "Kurumsal kimlik ve basılı tasarım",
    "packages": [
     {
      "name": "Logo",
@@ -511,7 +381,7 @@
   },
   {
    "name": "Reklam yönetimi",
-   "service": "Reklam hizmetleri",
+   "service": "Sosyal medya yönetimi",
    "packages": [
     {
      "name": "Standart",

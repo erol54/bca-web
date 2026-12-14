@@ -663,3 +663,5 @@ h1 em::before,h2 em::before{content:"";position:absolute;inset:-.06em -.06em -.0
  .links a:hover{background:#ffffff14!important;color:#fff!important}
  .links a[aria-current=page]{background:#fff!important;color:#0b1a44!important;font-weight:700}
 }
+@media(min-width:1001px){.panel .hs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1001px){.sv{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
