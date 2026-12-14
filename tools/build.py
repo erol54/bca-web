@@ -1,4 +1,7 @@
 import os
+import hashlib as _h, pathlib as _p
+_PUB=_p.Path(__file__).resolve().parent.parent/'public'
+VER=_h.md5((_PUB/'site.css').read_bytes()+(_PUB/'site.js').read_bytes()).hexdigest()[:8]
 import os
 D=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','public')+'/'
 NAV=[('index.html','Ana sayfa'),('hakkimizda.html','Biz kimiz'),('hizmetler.html','Hizmetler'),('paketler.html','Paketler'),('iletisim.html','İletişim')]
@@ -25,7 +28,7 @@ def page(fn,title,body):
 <meta name="claude:search" content="{SEARCH}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site.css?v={VER}">
 </head>
 <body>
 <header class="nav"><div class="wrap">
@@ -38,7 +41,7 @@ def page(fn,title,body):
 </main>
 {FOOT}
 <a class="fab" data-set="whatsapp" href="https://wa.me/905323991341" target="_blank" rel="noopener" aria-label="WhatsApp ile yazın">{WA_SVG}</a>
-<script src="site.js"></script>
+<script src="site.js?v={VER}"></script>
 </body>
 </html>
 '''
