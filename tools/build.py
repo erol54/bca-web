@@ -107,6 +107,7 @@ index=f'''<section class="h2o">
     <h1>Aradığınız <em>'Siz'<svg viewBox="0 0 300 24" aria-hidden="true"><path d="M4 16c60-10 150-14 292-6" /></svg></em> burada!</h1>
     <p>Markanızın yüzünü birlikte tasarlıyoruz. Kurumsal kimlikten sosyal medyaya, web sitesinden baskıya; 'siz'i sektörün öne çıkanlarından yapıyoruz.</p>
   </div>
+  <figure class="harch"><svg class="rings" viewBox="0 0 600 600" aria-hidden="true"><circle cx="300" cy="300" r="292" stroke-dasharray="1 13"/><circle cx="300" cy="300" r="262" stroke-dasharray="56 22"/><circle cx="300" cy="300" r="236" stroke-dasharray="3 10"/></svg><img src="img/hero-arch.jpg" alt="Blue Creative kolaj çalışması" width="720" height="900"><span class="hdot" aria-hidden="true"></span></figure>
   <a class="scroll" href="#hiz" aria-label="Aşağı kaydır"><span></span></a>
 </section>
 <section class="band svp" id="hiz"><div class="wrap">

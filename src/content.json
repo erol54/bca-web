@@ -722,6 +722,11 @@
   },
   "index.img2": {
    "p": "Ana sayfa",
+   "l": "Blue Creative kolaj çalışması",
+   "v": "/img/hero-arch.jpg"
+  },
+  "index.img3": {
+   "p": "Ana sayfa",
    "l": "Blue Creative'in markalar için hazırladığı Instagram paylaşımlarından örnekler",
    "v": "/img/sosyal-medya.jpg"
   },
