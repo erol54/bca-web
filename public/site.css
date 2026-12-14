@@ -677,3 +677,8 @@ h1 em::before,h2 em::before{content:"";position:absolute;inset:-.06em -.06em -.0
  .harch{justify-self:end;width:clamp(340px,30vw,500px);margin-right:4%}
 }
 @media(min-width:961px){.harch{width:clamp(340px,26vw,460px)}.h2o h1{font-size:clamp(52px,6vw,108px)}}
+
+/* v20: light sections on a soft paper/marble texture */
+html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
+.soft,.band.soft,.svp,.smb,.duo,.how,.faq,.lg-light{background:transparent!important}
+.panel,.hs a,.how>div,#pk article,.grp,.cart,.cside,.qa a,.qa1,.box,.cta-strip,.q,.sv article,.mdc{background-color:#fff}
