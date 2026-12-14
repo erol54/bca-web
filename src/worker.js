@@ -41,7 +41,7 @@ let ready = false;
 async function ensure(env) {
   if (ready) return;
   const v = await env.DB.prepare("SELECT v FROM kv WHERE k='meta:schema'").first().catch(() => null);
-  if (v && v.v === SCHEMA_VERSION) { ready = true; return; }
+  if (v && v.v === SCHEMA_VERSION) { await migrate(env); ready = true; return; }
   const ddl = [
     'CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)',
     'CREATE TABLE IF NOT EXISTS users (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT UNIQUE NOT NULL, name TEXT, role TEXT NOT NULL, hash TEXT NOT NULL, salt TEXT NOT NULL, created INTEGER)',
@@ -61,7 +61,20 @@ async function ensure(env) {
   const has = await env.DB.prepare('SELECT COUNT(*) c FROM items').first();
   if (!has.c) await seed(env);
   await env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('meta:schema', ?)").bind(SCHEMA_VERSION).run();
+  await migrate(env);
   ready = true;
+}
+// One-time content updates for sites that were set up with older default content.
+// 2: services reorganised into 6 groups (Aralık 2026).
+const CONTENT_VERSION = '2';
+async function migrate(env) {
+  const c = await env.DB.prepare("SELECT v FROM kv WHERE k='meta:content'").first();
+  if (c && c.v === CONTENT_VERSION) return;
+  const st = [env.DB.prepare("DELETE FROM items WHERE kind='services'")];
+  SEED.services.forEach((sv, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('services', i, JSON.stringify(sv))));
+  for (const g of SEED.groups) st.push(env.DB.prepare("UPDATE items SET data = json_set(data, '$.service', ?) WHERE kind='groups' AND json_extract(data, '$.name') = ?").bind(g.service, g.name));
+  st.push(env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('meta:content', ?)").bind(CONTENT_VERSION));
+  await env.DB.batch(st);
 }
 async function seed(env) {
   const st = [];
