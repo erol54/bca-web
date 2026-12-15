@@ -225,31 +225,19 @@
   "footer.h32": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "h3",
-   "v": "Kurumsal",
+   "v": "Sayfalar",
    "rich": false
   },
   "footer.h33": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "h3",
-   "v": "Hizmetler",
-   "rich": false
-  },
-  "footer.h34": {
-   "p": "Alt bilgi (tüm sayfalar)",
-   "l": "h3",
    "v": "İletişim",
    "rich": false
   },
-  "footer.span5": {
+  "footer.span4": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "span",
    "v": "© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır",
-   "rich": false
-  },
-  "footer.span6": {
-   "p": "Alt bilgi (tüm sayfalar)",
-   "l": "span",
-   "v": "Aradığınız 'Siz' burada!",
    "rich": false
   },
   "hakkimizda.h11": {

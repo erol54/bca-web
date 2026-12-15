@@ -55,12 +55,11 @@ FULL='''<footer class="ft2 wmk w"><div class="wrap">
       <div class="soc" id="soc"></div>
       <p>Blue Creative Agency, 2022 yılında Kocaeli'de kurulmuş kreatif bir reklam ajansıdır. Kurumsal kimlikten sosyal medyaya, markanızın yüzünü birlikte tasarlıyoruz.</p>
     </div>
-    <div><h3>Kurumsal</h3><nav><a href="hakkimizda.html">Biz kimiz</a><a href="hizmetler.html">Hizmetler</a><a href="paketler.html">Paketler</a><a href="paketler.html#olustur">Kendi paketini oluştur</a><a href="iletisim.html">Teklif al</a></nav></div>
-    <div><h3>Hizmetler</h3><nav id="fsv"><a href="hizmetler.html#d0">Sosyal medya yönetimi</a><a href="hizmetler.html#d1">Video ve fotoğraf çekimi</a><a href="hizmetler.html#d2">Web site tasarımı ve SEO</a><a href="hizmetler.html#d3">Kurumsal kimlik ve basılı tasarım</a><a href="hizmetler.html#d4">Dış mekân ve tabela</a><a href="hizmetler.html#d5">Promosyon ürünleri</a></nav></div>
-    <div><h3>İletişim</h3><nav><a href="tel:+905323991341" data-set="phone">0532 399 13 41</a><a href="mailto:info@kiyireklamcilik.com" data-set="email">info@kiyireklamcilik.com</a><a href="iletisim.html">İletişim formu</a></nav></div>
+    <div><h3>Sayfalar</h3><nav><a href="hakkimizda.html">Biz kimiz</a><a href="hizmetler.html">Hizmetler</a><a href="paketler.html">Paketler</a><a href="iletisim.html">İletişim</a></nav></div>
+    
+    <div><h3>İletişim</h3><nav><a href="tel:+905323991341" data-set="phone">0532 399 13 41</a><a href="mailto:info@kiyireklamcilik.com" data-set="email">info@kiyireklamcilik.com</a><span class="fad" data-set="address">Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli</span></nav></div>
   </div>
-  <div class="fbar"><span data-set="address">Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli</span></div>
-  <div class="fbar"><span>© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır</span><span>Aradığınız 'Siz' burada!</span><a class="plink" href="/panel/" rel="nofollow">Panel girişi</a></div>
+  <div class="fbar"><span>© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır</span><a class="plink" href="/panel/" rel="nofollow">Panel girişi</a></div>
 </div></footer>'''
 SLIM='''<footer class="ct slim"><div class="wrap"><span>© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır</span><span>Körfez Mh. Salim Dervişoğlu Cd. No:25, İzmit · <a href="tel:+905323991341" data-set="phone">0532 399 13 41</a></span></div></footer>'''
 

@@ -785,3 +785,11 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
  .smh .btn{min-height:48px;padding:0 22px;font-size:15px}
  .smf img{border-radius:60px 18px 18px 18px!important}
 }
+
+/* v26: simpler footer */
+.fcols{grid-template-columns:1.6fr 1fr 1.2fr!important}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr!important}}
+@media(max-width:480px){.fcols{grid-template-columns:1fr!important}}
+.fad{display:block;color:#b9c6ea;font-size:14px;line-height:1.6;max-width:32ch}
+.fbar{justify-content:flex-start!important;align-items:center;gap:18px!important;padding-right:130px}
+@media(max-width:700px){.fbar{padding-right:90px}}
