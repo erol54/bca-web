@@ -804,3 +804,4 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
 }
 @media(min-width:701px){.smhint{display:none}}
 @keyframes nudge{50%{transform:translateX(5px)}}
+.links a::after,.links a[aria-current=page]::after{display:none!important}
