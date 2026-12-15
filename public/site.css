@@ -764,3 +764,14 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
 .pc:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 30px 60px #0b1a4440}
 .pc h3,.pc b{transition:color .4s}
 
+
+/* v24: WhatsApp button in BCA style — navy disc, white ring text, white centre */
+.fab{background:#0b1a44!important;border:1px solid #ffffff2e;box-shadow:0 16px 40px #0b1a4455!important}
+.fab .fring{fill:#fff!important}
+.fab .fring text{font:700 9.4px Syne,Poppins,sans-serif;letter-spacing:.12em}
+.fab .fring .fdot{fill:#ff6a3d;font-size:7px}
+.fab .fin{background:#fff!important;box-shadow:0 0 0 6px #ffffff14}
+.fab .fin svg{fill:#0b1a44!important}
+.fab:hover .fin{background:#25d366!important}.fab:hover .fin svg{fill:#fff!important}
+.fab .fin,.fab .fin svg{transition:background .35s,fill .35s}
+.fab{border:2px solid #ffffff59!important}
