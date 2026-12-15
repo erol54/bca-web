@@ -814,3 +814,13 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
 .ddm a.all{border-bottom:1px solid #ffffff1a;border-radius:12px 12px 0 0!important;margin-bottom:4px;color:#fff!important;font-weight:700}
 /* phone: two logos per row */
 @media(max-width:700px){.logos{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.logos div{min-height:96px!important;padding:16px!important}.logos img{max-height:44px!important}}
+
+/* v29: centred footer — larger logo, columns centred under it */
+.fcols{grid-template-columns:repeat(2,minmax(0,280px))!important;justify-content:center;text-align:center;column-gap:clamp(40px,8vw,140px)!important;row-gap:34px!important}
+.fcols .fb{grid-column:1/-1;display:flex;flex-direction:column;align-items:center}
+.fcols .fb img{width:clamp(200px,22vw,280px)!important;height:auto!important}
+.fcols nav{align-items:center}
+.fcols .fad{margin:0 auto}
+.fbar{justify-content:center!important;padding-right:0;padding-inline:100px;text-align:center}
+@media(max-width:480px){.fcols{grid-template-columns:1fr!important}.fbar{padding-inline:0 84px;justify-content:flex-start!important;text-align:left}}
+@media(max-width:480px){.fbar{justify-content:center!important;text-align:center!important;padding:16px 0 92px!important}}
