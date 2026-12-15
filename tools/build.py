@@ -42,7 +42,7 @@ def page(fn,title,body):
 {body}
 </main>
 {FOOT}
-<a class="fab" data-set="whatsapp" href="https://wa.me/905323991341" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geçin"><svg class="fring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="faC" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#faC" textLength="284" lengthAdjust="spacing">BLUE CREATIVE <tspan class="fdot">●</tspan> WHATSAPP'TAN YAZIN <tspan class="fdot">●</tspan></textPath></text></svg><span class="fin">{WA_SVG}</span></a>
+<a class="fab" data-set="whatsapp" href="https://wa.me/905323991341" target="_blank" rel="noopener" aria-label="WhatsApp ile iletişime geçin"><svg class="fring" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="faC" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#faC" textLength="284" lengthAdjust="spacing" data-set="wa-ring">BLUE CREATIVE <tspan class="fdot">●</tspan> WHATSAPP'TAN YAZIN <tspan class="fdot">●</tspan></textPath></text></svg><span class="fin">{WA_SVG}</span></a>
 <script src="site.js?v={VER}"></script>
 </body>
 </html>
@@ -56,7 +56,7 @@ FULL='''<footer class="ft2 wmk w"><div class="wrap">
       <p>Blue Creative Agency, 2022 yılında Kocaeli'de kurulmuş kreatif bir reklam ajansıdır. Kurumsal kimlikten sosyal medyaya, markanızın yüzünü birlikte tasarlıyoruz.</p>
     </div>
     <div><h3>Kurumsal</h3><nav><a href="hakkimizda.html">Biz kimiz</a><a href="hizmetler.html">Hizmetler</a><a href="paketler.html">Paketler</a><a href="paketler.html#olustur">Kendi paketini oluştur</a><a href="iletisim.html">Teklif al</a></nav></div>
-    <div><h3>Hizmetler</h3><nav><a href="hizmetler.html#d0">Sosyal medya yönetimi</a><a href="hizmetler.html#d1">Video ve fotoğraf çekimi</a><a href="hizmetler.html#d2">Web site tasarımı ve SEO</a><a href="hizmetler.html#d3">Kurumsal kimlik ve basılı tasarım</a><a href="hizmetler.html#d4">Dış mekân ve tabela</a><a href="hizmetler.html#d5">Promosyon ürünleri</a></nav></div>
+    <div><h3>Hizmetler</h3><nav id="fsv"><a href="hizmetler.html#d0">Sosyal medya yönetimi</a><a href="hizmetler.html#d1">Video ve fotoğraf çekimi</a><a href="hizmetler.html#d2">Web site tasarımı ve SEO</a><a href="hizmetler.html#d3">Kurumsal kimlik ve basılı tasarım</a><a href="hizmetler.html#d4">Dış mekân ve tabela</a><a href="hizmetler.html#d5">Promosyon ürünleri</a></nav></div>
     <div><h3>İletişim</h3><nav><a href="tel:+905323991341" data-set="phone">0532 399 13 41</a><a href="mailto:info@kiyireklamcilik.com" data-set="email">info@kiyireklamcilik.com</a><a href="iletisim.html">İletişim formu</a></nav></div>
   </div>
   <div class="fbar"><span data-set="address">Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli</span></div>

@@ -4,11 +4,14 @@ import SEED from './seed.json';
 
 const SCHEMA_VERSION = '1';
 const KINDS = ['services', 'groups', 'packages', 'refs', 'slides', 'faq'];
-const PUBLIC_SETTINGS = ['phone', 'email', 'address', 'whatsapp', 'instagram_url', 'facebook_url', 'linkedin_url', 'tiktok_url', 'youtube_url', 'appt_enabled'];
+const PUBLIC_SETTINGS = ['wa_ring', 'phone', 'email', 'address', 'whatsapp', 'instagram_url', 'facebook_url', 'linkedin_url', 'tiktok_url', 'youtube_url', 'appt_enabled'];
+const DEMO_EMAIL = 'demo@bluecreativeagency.com', DEMO_PW = 'demo1234';
+const DEMO_MSG = 'Bu bir demo hesabı: yapılan değişiklikler kaydedilmez. Gerçek düzenleme için yönetici hesabıyla giriş yapın.';
 const ADMIN_ONLY_SETTINGS = ['notify_email', 'resend_key', 'mail_from', 'ig_token', 'youtube_channel'];
 const DEFAULT_SETTINGS = {
   phone: '0532 399 13 41', email: 'info@kiyireklamcilik.com', whatsapp: '905323991341',
   address: 'Körfez Mh. Salim Dervişoğlu Cd. No:25, Nefise Yıldız İş Merkezi Kat:2 Daire:3, İzmit / Kocaeli',
+  demo_enabled: '1', wa_ring: "BLUE CREATIVE ● WHATSAPP'TAN YAZIN ●",
   appt_enabled: '1', appt_days: '1,2,3,4,5', appt_start: '10:00', appt_end: '17:00', appt_slot: '30', appt_horizon: '21', appt_closed: '',
   mail_from: 'Blue Creative <onboarding@resend.dev>'
 };
@@ -66,7 +69,7 @@ async function ensure(env) {
 }
 // One-time content updates for sites that were set up with older default content.
 // 2: services reorganised into 6 groups. 3: new reference logo list (Aralık 2026).
-const CONTENT_VERSION = '5';
+const CONTENT_VERSION = '6';
 async function migrate(env) {
   const c = await env.DB.prepare("SELECT v FROM kv WHERE k='meta:content'").first();
   if (c && c.v === CONTENT_VERSION) return;
@@ -83,6 +86,10 @@ async function migrate(env) {
   if (was < 3) {
     st.push(env.DB.prepare("DELETE FROM items WHERE kind='refs'"));
     SEED.refs.forEach((r, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('refs', i, JSON.stringify(r))));
+  }
+  if (was < 6) {
+    const salt = randHex(16);
+    st.push(env.DB.prepare("INSERT OR IGNORE INTO users (email, name, role, hash, salt, created) VALUES (?, ?, 'demo', ?, ?, ?)").bind(DEMO_EMAIL, 'Demo kullanıcı', await pbkdf2(DEMO_PW, salt), salt, now()));
   }
   st.push(env.DB.prepare("INSERT OR REPLACE INTO kv (k, v) VALUES ('meta:content', ?)").bind(CONTENT_VERSION));
   await env.DB.batch(st);
@@ -126,6 +133,7 @@ async function publicData(env) {
     groups: groups.map(g => ({ id: g.id, name: g.name, service: g.service, packages: packages.filter(p => p.parent === g.id).map(({ visible, parent, sort, ...p }) => p) })).filter(g => g.packages.length),
     refs: refs.map(r => ({ name: r.name, img: r.img })), slides: slides.map(r => ({ img: r.img, title: r.title, text: r.text })),
     faq: faq.map(r => ({ q: r.q, a: r.a })),
+    builder: (() => { try { return set.builder ? JSON.parse(set.builder) : SEED.builder; } catch (e) { return SEED.builder; } })(),
     instagram: ig.map(p => ({ id: p.id, url: p.permalink, img: p.type === 'VIDEO' ? (p.thumb || p.media_url) : p.media_url, caption: clip(p.caption, 140), video: p.type === 'VIDEO' })),
     youtube: yt.slice(0, 3)
   };
@@ -153,6 +161,7 @@ async function renderPage(req, env, ctx, assetRes, path) {
       if (k === 'phone-text' && s.phone) e.setInnerContent(s.phone);
       if (k === 'email-href' && s.email) e.setAttribute('href', 'mailto:' + s.email);
       if (k === 'email-text' && s.email) e.setInnerContent(s.email);
+      if (k === 'wa-ring' && s.wa_ring) e.setInnerContent(esc(s.wa_ring).replace(/●/g, '<tspan class="fdot">●</tspan>'), { html: true });
       if (k === 'maps-href' && s.address) e.setAttribute('href', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.address));
     } });
   if (meta.title) rw.on('title', { element(e) { e.setInnerContent(meta.title); } }).on('meta[property="og:title"]', { element(e) { e.setAttribute('content', meta.title); } });
@@ -315,13 +324,14 @@ async function publicApi(req, env, ctx, path) {
 
 async function authApi(req, env, path) {
   if (path === '/api/auth/state') {
-    const c = await env.DB.prepare('SELECT COUNT(*) c FROM users').first();
-    return json({ setup: c.c === 0, user: await currentUser(req, env) });
+    const c = await env.DB.prepare("SELECT COUNT(*) c FROM users WHERE role != 'demo'").first();
+    const demoOn = (await settings(env)).demo_enabled !== '0';
+    return json({ setup: c.c === 0, user: await currentUser(req, env), demo: demoOn ? { email: DEMO_EMAIL, password: DEMO_PW } : null });
   }
   if (req.method !== 'POST' || req.headers.get('x-bc') !== '1') return bad('Geçersiz istek', 403);
   const b = await body(req); const ip = req.headers.get('cf-connecting-ip') || 'local';
   if (path === '/api/auth/setup') {
-    const c = await env.DB.prepare('SELECT COUNT(*) c FROM users').first();
+    const c = await env.DB.prepare("SELECT COUNT(*) c FROM users WHERE role != 'demo'").first();
     if (c.c > 0) return bad('Kurulum zaten yapılmış.', 403);
     if (!validEmail(b.email) || !validPw(b.password)) return bad('Geçerli bir e-posta ve en az 8 karakterli bir şifre girin.');
     const salt = randHex(16);
@@ -331,8 +341,9 @@ async function authApi(req, env, path) {
   if (path === '/api/auth/login') {
     const email = String(b.email || '').toLowerCase();
     if (await limited(env, 'login:' + ip, 10, 900)) return bad('Çok fazla hatalı deneme. 15 dakika sonra tekrar deneyin.', 429);
-    const u = await env.DB.prepare('SELECT id, hash, salt FROM users WHERE email = ?').bind(email).first();
+    const u = await env.DB.prepare('SELECT id, hash, salt, role FROM users WHERE email = ?').bind(email).first();
     if (!u || !safeEq(await pbkdf2(String(b.password || ''), u.salt), u.hash)) return bad('E-posta ya da şifre hatalı.', 401);
+    if (u.role === 'demo' && (await settings(env)).demo_enabled === '0') return bad('Demo hesabı kapalı.', 403);
     await env.DB.prepare('DELETE FROM limits WHERE k = ?').bind('login:' + ip).run();
     return json({ ok: true }, 200, { 'set-cookie': await startSession(env, u.id) });
   }
@@ -342,6 +353,7 @@ async function authApi(req, env, path) {
   }
   if (path === '/api/auth/password') {
     const me = await currentUser(req, env); if (!me) return bad('Oturum yok', 401);
+    if (me.role === 'demo') return bad(DEMO_MSG, 403);
     const u = await env.DB.prepare('SELECT hash, salt FROM users WHERE id = ?').bind(me.id).first();
     if (!safeEq(await pbkdf2(String(b.current || ''), u.salt), u.hash)) return bad('Mevcut şifre hatalı.');
     if (!validPw(b.password)) return bad('Yeni şifre en az 8 karakter olmalı.');
@@ -352,12 +364,31 @@ async function authApi(req, env, path) {
   return bad('Bulunamadı', 404);
 }
 
+// Example records shown to the demo account instead of real customer data.
+function demoData() {
+  const t = now(), day = n => { const d = new Date(todayTR() + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
+  const L = (i, h, type, name, status, summary) => ({ id: 900000 + i, created: t - h * 3600, type, name, phone: '0500 000 00 0' + i, email: 'ornek' + i + '@example.com', summary, data: '{}', status, notes: '', updated: t });
+  return {
+    leads: [L(1, 2, 'paket', 'Örnek Kafe (demo)', 'yeni', 'Hazır paket: Sosyal medya · Standart'), L(2, 20, 'analiz', 'Örnek Mobilya (demo)', 'yeni', 'İncelenecek hesap / site: @ornekmobilya'), L(3, 50, 'teklif', 'Örnek İnşaat (demo)', 'arandi', 'Web site tasarımı ve SEO için teklif'), L(4, 120, 'hizli', 'Örnek Klinik (demo)', 'teklif', 'Tabela ve araç giydirme'), L(5, 300, 'paket', 'Örnek Market (demo)', 'anlasildi', 'Kendi paketi: Post 12, Reels 4, 3 ay')],
+    appts: [{ id: 900101, created: t, day: day(1), time: '11:00', name: 'Örnek Kafe (demo)', phone: '0500 000 00 01', email: 'ornek1@example.com', note: 'Sosyal medya paketi görüşmesi', status: 'onaylandi', lead_id: null }, { id: 900102, created: t, day: day(3), time: '14:30', name: 'Örnek İnşaat (demo)', phone: '0500 000 00 03', email: 'ornek3@example.com', note: 'Web sitesi', status: 'bekliyor', lead_id: null }]
+  };
+}
+
 async function adminApi(req, env, ctx, path, me) {
   const m = req.method, isAdmin = me.role === 'admin';
   if (m !== 'GET' && req.headers.get('x-bc') !== '1') return bad('Geçersiz istek', 403);
   const seg = path.replace('/api/admin/', '').split('/');
   const id = Number(seg[1]);
   const url = new URL(req.url);
+  if (me.role === 'demo') {
+    if (m !== 'GET') return bad(DEMO_MSG, 403);
+    const d = demoData();
+    if (seg[0] === 'leads') return json({ leads: d.leads, counts: d.leads.reduce((o, l) => (o[l.status] = (o[l.status] || 0) + 1, o), {}) });
+    if (seg[0] === 'appts') return json({ appts: d.appts, today: todayTR() });
+    if (seg[0] === 'users') return json({ users: [{ id: me.id, email: DEMO_EMAIL, name: 'Demo kullanıcı', role: 'demo', created: now() }] });
+    if (seg[0] === 'summary') return json({ newLeads: d.leads.filter(l => l.status === 'yeni').length, upcoming: d.appts.filter(a => a.status !== 'iptal'), visitors7: 0, lastLeads: d.leads });
+    if (seg[0] === 'ig' || seg[0] === 'test-mail') return json({ posts: [], items: [] });
+  }
 
   if (seg[0] === 'bootstrap') {
     const [kv, set] = await Promise.all([env.DB.prepare("SELECT k, v FROM kv WHERE k LIKE 'txt:%' OR k LIKE 'img:%' OR k LIKE 'seo:%'").all(), settings(env)]);
@@ -365,7 +396,7 @@ async function adminApi(req, env, ctx, path, me) {
     const s = { ...set }; if (!isAdmin) for (const k of ADMIN_ONLY_SETTINGS) delete s[k];
     if (s.resend_key) s.resend_key = '••••' + s.resend_key.slice(-4);
     if (s.ig_token) s.ig_token = '••••' + s.ig_token.slice(-4);
-    return json({ me, content: CONTENT, kv: o, settings: s, icons: SEED.icons });
+    return json({ me, content: CONTENT, kv: o, settings: s, icons: SEED.icons, builderDefault: SEED.builder });
   }
   if (seg[0] === 'kv' && m === 'PUT') {
     const b = await body(req); const st = [];
@@ -463,6 +494,8 @@ async function adminApi(req, env, ctx, path, me) {
       catch { return bad('Bu e-posta ile bir kullanıcı zaten var.'); }
       return json({ ok: true });
     }
+    const tu = id ? await env.DB.prepare('SELECT role FROM users WHERE id = ?').bind(id).first() : null;
+    if (tu && tu.role === 'demo' && m !== 'GET') return bad('Demo hesabını Site ayarları > Demo hesabı bölümünden açıp kapatabilirsiniz.');
     if (m === 'PUT' && id) {
       if (id === me.id && b.role && b.role !== 'admin') return bad('Kendi yönetici yetkinizi kaldıramazsınız.');
       if (b.password) { if (!validPw(b.password)) return bad('Şifre en az 8 karakter olmalı.'); const salt = randHex(16); await env.DB.prepare('UPDATE users SET hash = ?, salt = ? WHERE id = ?').bind(await pbkdf2(b.password, salt), salt, id).run(); await env.DB.prepare('DELETE FROM sessions WHERE user_id = ?').bind(id).run(); }

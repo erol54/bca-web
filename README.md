@@ -44,3 +44,13 @@ Ardından http://localhost:8787 ve http://localhost:8787/panel/ adreslerini aç�
 - Sayfa metinleri panelde anahtarlarıyla saklanır. `tools/build.py` ile sayfa yapısı değiştirilirse bazı metin anahtarları kayabilir; panelden kontrol edin.
 - Panelden yüklenen görseller veritabanında tutulur (görsel başına en fazla 1,9 MB; panel görselleri otomatik küçültür).
 - Instagram ve YouTube içerikleri 6 saatte bir otomatik yenilenir.
+
+
+## Demo hesabı
+
+Panel giriş ekranında bir **Demo hesabıyla giriş yap** düğmesi vardır.
+
+- E-posta: `demo@bluecreativeagency.com`
+- Şifre: `demo1234`
+
+Demo hesabıyla panelin tamamı gezilebilir ama hiçbir değişiklik kaydedilmez. Gerçek talepler, randevular ve kullanıcılar yerine örnek veriler gösterilir. Yönetici, **Site ayarları > Demo hesabı** bölümünden demoyu kapatabilir.

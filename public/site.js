@@ -41,6 +41,8 @@ const DT=[
  ["Logolu giyimden ofis malzemelerine kadar, müşterinizin akılda tutacağı promosyon ürünleri hazırlıyoruz.", ["Logolu tişört, şapka ve iş kıyafeti", "Ajanda, defter, kalem ve kupa", "Fuar ve etkinlik hediyeleri", "Logo baskı ve nakış", "Ürün seçimi için danışmanlık", "Baskı öncesi örnek onayı", "Toplu sipariş indirimi", "Zamanında teslim"], ["Giyim", "Ofis", "Hediyelik", "Logo baskı"], "Toplu sipariş", "", "/img/hz-promosyon.webp"]];
 if(BC&&BC.services&&BC.services.length){Object.assign(ico,BC.icons||{});S.length=0;DT.length=0;BC.services.forEach(s=>{S.push([s.icon,s.title,s.short||'']);DT.push([s.long||'',s.items||[],s.tags||[],s.duration||'',s.pkg_tab==null||s.pkg_tab===''?'':String(s.pkg_tab),s.image||''])})}
 const imx=(u,w,h)=>u&&u.includes('images.unsplash.com')?`${u}&w=${w}&h=${h}&fit=crop`:u;
+/* service lists in the menu and footer follow the panel */
+if(BC&&BC.services&&BC.services.length){const h=BC.services.map((s,i)=>`<a href="hizmetler.html#d${i}">${esc(s.title)}</a>`).join('');document.querySelectorAll('.ddm,#fsv').forEach(e=>e.innerHTML=h)}
 /* home tiles from services */
 const tl=$('tiles');
 if(tl&&BC&&BC.services){const L=BC.services.map((s,i)=>({s,i})).filter(x=>x.s.featured).sort((a,b)=>(a.s.tile_sort??99)-(b.s.tile_sort??99));
@@ -195,6 +197,8 @@ if(bb){
    chips:[['tur','Paylaşılacak içerikler',['Ürün ve hizmet tanıtımı','Kampanya ve indirimler','Bilgilendirici içerikler','Kamera arkası','Özel günler']]],
    radios:[['ton','İçeriklerin tonu',['Kurumsal','Samimi','Eğlenceli','Siz önerin']],['gorsel','Görseller',['Biz çekelim','Kendi görsellerimiz var','İkisi birlikte']]],
    txt:[['hedef','Hedef kitleniz','Örn. 25–45 yaş, İzmit ve çevresi']]};
+ let SURE=['1 ay','3 ay','6 ay','12 ay'];
+ if(BC&&BC.builder){try{const b=BC.builder;(b.groups||[]).forEach(x=>{const g=G.find(y=>y.id===x.id);if(g){for(const k of ['chips','radios','n','x','txt'])delete g[k];Object.assign(g,x)}});if(b.ic){for(const k of ['chips','radios','txt'])delete IC[k];Object.assign(IC,b.ic)}if(Array.isArray(b.sure)&&b.sure.length)SURE=b.sure}catch(e){}}
  const MONTHLY=['sm','ck','rk'];
  const blank=()=>({on:[],n:{},c:{},r:{},t:{},x:[],sure:'',ad:'',tel:'',mail:'',soc:'',nt:''});
  let st=Object.assign(blank(),store.get('bc-build3',{}));
@@ -209,7 +213,7 @@ if(bb){
   $('bpick').innerHTML=`<p class="lab">Hangi hizmetlere ihtiyacınız var?</p><div class="bp">${G.map(g=>`<button type="button" data-g="${g.id}" aria-pressed="${st.on.includes(g.id)}"><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</button>`).join('')}</div>`;
   const A=act();
   bb.innerHTML=A.length?A.map(g=>`<section class="grp" id="g-${g.id}"><h3><i><svg viewBox="0 0 24 24">${ico[g.ic]}</svg></i>${g.t}</h3><p>${g.p}</p>${body(g)}</section>${g.id==='sm'?`<details class="grp opt"${Object.keys(st.t).length||st.c.tur||st.r.ton||st.r.gorsel?' open':''}><summary>İçerik detayları <small>(isteğe bağlı)</small></summary>${body(IC)}</details>`:''}`).join('')
-   +(A.some(g=>MONTHLY.includes(g.id))?`<section class="grp"><h3>Ne kadar süre çalışalım?</h3><div class="ops">${['1 ay','3 ay','6 ay','12 ay'].map(v=>chip('sure',v,st.sure===v,'radio')).join('')}</div></section>`:'')
+   +(A.some(g=>MONTHLY.includes(g.id))?`<section class="grp"><h3>Ne kadar süre çalışalım?</h3><div class="ops">${SURE.map(v=>chip('sure',v,st.sure===v,'radio')).join('')}</div></section>`:'')
    :'<p class="bempty">Yukarıdan bir ya da birkaç hizmet seçin; seçenekleri burada göreceksiniz.</p>';
   $('bad').value=st.ad;$('btel').value=st.tel;$('bmail').value=st.mail||'';$('bsoc').value=st.soc||'';$('bnt').value=st.nt;cart()};
  const SH={tur:'İçerik türleri',ton:'İçerik tonu',gorsel:'Görseller',hedef:'Hedef kitle',plat:'Platformlar',kanal:'Kanallar',web:'Site türü'};

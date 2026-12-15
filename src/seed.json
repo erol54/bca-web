@@ -520,5 +520,183 @@
   "pm": "<path d=\"M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z\"/>",
   "ad": "<path d=\"M4 15V9l12-5v16L4 15z\"/><path d=\"M16 9a3 3 0 0 1 0 6\"/>",
   "mt": "<path d=\"M4 20h4L20 8l-4-4L4 16z\"/><path d=\"M14 6l4 4\"/>"
+ },
+ "builder": {
+  "groups": [
+   {
+    "id": "sm",
+    "t": "Sosyal medya",
+    "p": "Hangi platformlarda, haftada ne kadar içerik istiyorsunuz?",
+    "chips": [
+     [
+      "plat",
+      "Platformlar",
+      [
+       "Instagram",
+       "Facebook",
+       "TikTok",
+       "LinkedIn",
+       "YouTube"
+      ]
+     ]
+    ],
+    "n": [
+     [
+      "post",
+      "Post",
+      "Haftada",
+      14,
+      1
+     ],
+     [
+      "story",
+      "Story",
+      "Haftada",
+      21,
+      1
+     ],
+     [
+      "reels",
+      "Reels",
+      "Haftada, kurgu dahil",
+      7,
+      1
+     ]
+    ],
+    "x": [
+     "Yorum ve mesaj takibi",
+     "Aylık raporlama"
+    ]
+   },
+   {
+    "id": "ck",
+    "t": "Fotoğraf ve video",
+    "p": "Profesyonel çekimler.",
+    "n": [
+     [
+      "cekim",
+      "Çekim günü",
+      "Ayda",
+      8,
+      1
+     ],
+     [
+      "drone",
+      "Drone çekimi",
+      "Adet",
+      10,
+      1
+     ],
+     [
+      "film",
+      "Tanıtım filmi",
+      "Adet",
+      5,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "rk",
+    "t": "Reklam",
+    "p": "Reklamlarınızı hangi kanallarda yönetelim?",
+    "chips": [
+     [
+      "kanal",
+      "Kanallar",
+      [
+       "Meta (Instagram ve Facebook)",
+       "Google Ads",
+       "TikTok Ads"
+      ]
+     ]
+    ]
+   },
+   {
+    "id": "wb",
+    "t": "Web sitesi",
+    "p": "Nasıl bir siteye ihtiyacınız var?",
+    "radios": [
+     [
+      "web",
+      "Site türü",
+      [
+       "Tek sayfa",
+       "Kurumsal",
+       "E-ticaret"
+      ]
+     ]
+    ],
+    "x": [
+     "SEO çalışması",
+     "Kurumsal e-posta"
+    ]
+   },
+   {
+    "id": "ks",
+    "t": "Tasarım ve baskı",
+    "p": "Hangi işlere ihtiyacınız var?",
+    "x": [
+     "Logo",
+     "Kartvizit",
+     "Katalog veya broşür",
+     "Menü",
+     "Ambalaj",
+     "Tabela",
+     "Araç giydirme",
+     "Promosyon ürünleri"
+    ]
+   }
+  ],
+  "ic": {
+   "t": "İçerik detayları",
+   "chips": [
+    [
+     "tur",
+     "Paylaşılacak içerikler",
+     [
+      "Ürün ve hizmet tanıtımı",
+      "Kampanya ve indirimler",
+      "Bilgilendirici içerikler",
+      "Kamera arkası",
+      "Özel günler"
+     ]
+    ]
+   ],
+   "radios": [
+    [
+     "ton",
+     "İçeriklerin tonu",
+     [
+      "Kurumsal",
+      "Samimi",
+      "Eğlenceli",
+      "Siz önerin"
+     ]
+    ],
+    [
+     "gorsel",
+     "Görseller",
+     [
+      "Biz çekelim",
+      "Kendi görsellerimiz var",
+      "İkisi birlikte"
+     ]
+    ]
+   ],
+   "txt": [
+    [
+     "hedef",
+     "Hedef kitleniz",
+     "Örn. 25–45 yaş, İzmit ve çevresi"
+    ]
+   ]
+  },
+  "sure": [
+   "1 ay",
+   "3 ay",
+   "6 ay",
+   "12 ay"
+  ]
  }
 }

@@ -5,7 +5,8 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 let B = null; // bootstrap: me, content, kv, settings, icons
-const isAdmin = () => B && B.me.role === 'admin';
+const isDemo = () => B && B.me.role === 'demo';
+const isAdmin = () => B && (B.me.role === 'admin' || B.me.role === 'demo');
 
 /* ---------- api ---------- */
 async function api(path, opt = {}) {
@@ -32,11 +33,12 @@ const telLink = p => 'tel:' + String(p).replace(/[^\d+]/g, '').replace(/^0/, '+9
 const waLink = p => 'https://wa.me/' + String(p).replace(/\D/g, '').replace(/^0/, '90');
 
 /* ---------- auth ---------- */
+let DEMO = null;
 async function start() {
   const s = await fetch('/api/auth/state', { credentials: 'same-origin' }).then(r => r.json()).catch(() => null);
   if (!s) { app.innerHTML = '<div class="auth"><form><h1>Bağlanılamadı</h1><p>Sunucuya ulaşılamadı. Sayfayı yenileyin.</p></form></div>'; return; }
-  if (s.setup) return authForm(true);
-  if (!s.user) return authForm(false);
+  DEMO = s.demo;
+  if (!s.user) return authForm(!!s.setup);
   B = await api('/api/admin/bootstrap');
   shell();
 }
@@ -50,7 +52,9 @@ function authForm(setup) {
     <label class="f"><span>Şifre</span><input type="password" name="password" autocomplete="${setup ? 'new-password' : 'current-password'}" required>${setup ? '<small>En az 8 karakter.</small>' : ''}</label>
     <button class="btn" type="submit">${setup ? 'Hesabı oluştur' : 'Giriş yap'}</button>
     <p class="muted sm" id="ae" aria-live="polite"></p>
+    ${DEMO ? `<div class="demo-box"><b>Paneli incelemek mi istiyorsunuz?</b><span>Demo hesabı: <code>${esc(DEMO.email)}</code> · şifre <code>${esc(DEMO.password)}</code><br>Demoda her şeyi gezebilirsiniz; değişiklikler kaydedilmez.</span><button class="btn g" type="button" id="dl">Demo hesabıyla giriş yap</button></div>` : ''}
     <a href="/" class="sm">← Siteye dön</a></form></div>`;
+  if ($('#dl')) $('#dl').onclick = async e => { e.target.disabled = true; try { await post('/api/auth/login', { email: DEMO.email, password: DEMO.password }); start(); } catch (err) { $('#ae').textContent = err.message; e.target.disabled = false; } };
   $('#af').addEventListener('submit', async e => {
     e.preventDefault(); const f = e.target, b = $('button', f);
     b.disabled = true; $('#ae').textContent = '';
@@ -62,17 +66,17 @@ function authForm(setup) {
 /* ---------- shell & routing ---------- */
 const NAV = [
   ['Genel', [['pano', 'Gösterge'], ['talepler', 'Talepler'], ['randevular', 'Randevular'], ['istatistik', 'Ziyaretçiler']]],
-  ['İçerik', [['metinler', 'Sayfa metinleri ve görseller'], ['hizmetler', 'Hizmetler'], ['paketler', 'Paketler'], ['referanslar', 'Referanslar ve slaytlar'], ['sss', 'Sık sorulan sorular'], ['medya', 'Medya kütüphanesi']]],
+  ['İçerik', [['metinler', 'Sayfa metinleri ve görseller'], ['hizmetler', 'Hizmetler'], ['paketler', 'Paketler'], ['referanslar', 'Referanslar ve slaytlar'], ['sss', 'Sık sorulan sorular'], ['olusturucu', 'Paket oluşturucu', 1], ['medya', 'Medya kütüphanesi']]],
   ['Pazarlama', [['sosyal', 'Instagram ve sosyal medya'], ['seo', 'SEO']]],
   ['Yönetim', [['ayarlar', 'Site ayarları', 1], ['kullanicilar', 'Kullanıcılar', 1], ['hesap', 'Hesabım']]]
 ];
 let newCount = 0;
 function shell() {
-  app.innerHTML = `<div class="mtop"><button type="button" id="mo" aria-label="Menü">☰</button><img src="/img/logo-w.png" alt="Blue Creative"></div>
+  app.innerHTML = `${isDemo() ? '<div class="demo-bar"><b>PANEL DEMOSU</b> · Her şeyi gezebilirsiniz; yaptığınız değişiklikler kaydedilmez. Talepler ve randevular örnek verilerdir.</div>' : ''}<div class="mtop"><button type="button" id="mo" aria-label="Menü">☰</button><img src="/img/logo-w.png" alt="Blue Creative"></div>
   <div class="shell" id="sh"><aside class="side"><div class="lg"><img src="/img/logo-w.png" alt="Blue Creative"></div>
   ${NAV.map(([g, items]) => `<div class="grp">${g}</div>` + items.filter(i => !i[2] || isAdmin()).map(([k, t]) => `<a href="#${k}" data-r="${k}">${t}${k === 'talepler' ? '<span class="n" id="nc" hidden></span>' : ''}</a>`).join('')).join('')}
   <a href="/" target="_blank" rel="noopener">Siteyi görüntüle ↗</a>
-  <div class="me"><b>${esc(B.me.name || B.me.email)}</b>${B.me.role === 'admin' ? 'Yönetici' : 'Editör'}<br><button type="button" id="lo">Çıkış yap</button></div></aside>
+  <div class="me"><b>${esc(B.me.name || B.me.email)}</b>${B.me.role === 'admin' ? 'Yönetici' : B.me.role === 'demo' ? 'Demo hesabı' : 'Editör'}<br><button type="button" id="lo">Çıkış yap</button></div></aside>
   <main class="main" id="main"></main></div>`;
   $('#lo').onclick = async () => { await post('/api/auth/logout').catch(() => {}); B = null; start(); };
   $('#mo').onclick = () => $('#sh').classList.toggle('open');
@@ -373,6 +377,40 @@ const VIEWS = {
     await itemList($('#fl'), { kind: 'faq', addLabel: 'Soru ekle', row: f => `<div class="tx"><b>${esc(f.q)}</b><span>${esc(f.a)}</span></div>`, fields: [['q', 'Soru'], ['a', 'Cevap', 'textarea', { rows: 4 }]] });
   },
 
+  async olusturucu(m) {
+    let cfg; try { cfg = B.settings.builder ? JSON.parse(B.settings.builder) : null; } catch { cfg = null; }
+    cfg = JSON.parse(JSON.stringify(cfg || B.builderDefault));
+    const slug = t => (t || '').toLocaleLowerCase('tr').replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u').replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c').replace(/[^a-z0-9]+/g, '').slice(0, 16) || 'k' + Math.random().toString(36).slice(2, 6);
+    const ta = (name, label, lines, hint, rows = 4) => `<label class="f"><span>${label}</span><textarea name="${name}" rows="${rows}">${esc(lines.join('\n'))}</textarea>${hint ? `<small>${hint}</small>` : ''}</label>`;
+    const sets = (g, gi, kind, title) => (g[kind] || []).map((c, ci) => `<div class="grid g2"><label class="f"><span>${title} başlığı</span><input name="${gi}.${kind}.${ci}.l" value="${esc(c[1])}"></label>${ta(`${gi}.${kind}.${ci}.o`, 'Seçenekler', c[2], 'Her satıra bir seçenek.', 3)}</div>`).join('');
+    const block = (g, gi, title) => `<div class="card form"><h2 style="margin:0">${esc(title)}</h2>
+      <div class="grid g2"><label class="f"><span>Başlık</span><input name="${gi}.t" value="${esc(g.t)}"></label>${g.p !== undefined ? `<label class="f"><span>Açıklama / soru</span><input name="${gi}.p" value="${esc(g.p)}"></label>` : ''}</div>
+      ${sets(g, gi, 'chips', 'Çoklu seçim')}${sets(g, gi, 'radios', 'Tek seçim')}
+      ${g.n ? ta(`${gi}.n`, 'Adet seçilen kalemler', g.n.map(x => `${x[1]} | ${x[2]} | ${x[3]}`), 'Her satır: Ad | Açıklama | En fazla adet. Örnek: Post | Haftada | 14', 3) : ''}
+      ${g.x ? ta(`${gi}.x`, 'Ek seçenekler (işaretlenebilir)', g.x, 'Her satıra bir seçenek.', 3) : ''}
+      ${g.txt ? ta(`${gi}.txt`, 'Yazı alanları', g.txt.map(x => `${x[1]} | ${x[2]}`), 'Her satır: Başlık | Örnek yazı', 2) : ''}</div>`;
+    m.innerHTML = head('Paket oluşturucu', 'Paketler sayfasının altındaki "Kendi paketinizi oluşturun" bölümündeki hizmetler, seçenekler ve adetler.') +
+      `<form id="bf">${cfg.groups.map((g, i) => block(g, 'g' + i, g.t)).join('')}${block(cfg.ic, 'ic', 'Sosyal medya · içerik detayları')}
+      <div class="card form">${ta('sure', 'Çalışma süresi seçenekleri', cfg.sure || [], 'Aylık hizmetlerde gösterilir. Her satıra bir seçenek.', 3)}
+      <div class="row"><button class="btn" type="submit">Kaydet</button><button class="btn g" type="button" id="brs">Varsayılana dön</button></div></div></form>`;
+    const lines = v => v.split('\n').map(x => x.trim()).filter(Boolean);
+    $('#bf').onsubmit = e => {
+      e.preventDefault(); const f = e.target, val = n => f.elements[n] ? f.elements[n].value : undefined;
+      const read = (g, gi) => {
+        if (val(gi + '.t') !== undefined) g.t = val(gi + '.t').trim();
+        if (val(gi + '.p') !== undefined) g.p = val(gi + '.p').trim();
+        for (const kind of ['chips', 'radios']) (g[kind] || []).forEach((c, ci) => { c[1] = val(`${gi}.${kind}.${ci}.l`).trim(); c[2] = lines(val(`${gi}.${kind}.${ci}.o`)); });
+        if (g.n) g.n = lines(val(gi + '.n')).map((l, i) => { const [a, b = '', c = '10'] = l.split('|').map(x => x.trim()); const old = g.n.find(x => x[1] === a) || g.n[i]; return [old && old[1] === a ? old[0] : (old ? old[0] : slug(a)), a, b, Math.max(1, Math.min(999, parseInt(c) || 10)), 1]; });
+        if (g.x) g.x = lines(val(gi + '.x'));
+        if (g.txt) g.txt = lines(val(gi + '.txt')).map((l, i) => { const [a, b = ''] = l.split('|').map(x => x.trim()); return [(g.txt[i] || [slug(a)])[0], a, b]; });
+      };
+      cfg.groups.forEach((g, i) => read(g, 'g' + i)); read(cfg.ic, 'ic'); cfg.sure = lines(val('sure'));
+      const v = JSON.stringify(cfg);
+      busy($('[type=submit]', f), async () => { await put('/api/admin/kv', { entries: { 'set:builder': v } }); B.settings.builder = v; toast('Kaydedildi. Sitede güncellendi.'); });
+    };
+    $('#brs').onclick = e => { if (confirm('Paket oluşturucu varsayılan seçeneklere dönsün mü?')) busy(e.target, async () => { await put('/api/admin/kv', { entries: { 'set:builder': '' } }); B.settings.builder = ''; route(); toast('Varsayılana dönüldü'); }); };
+  },
+
   async medya(m) {
     m.innerHTML = head('Medya kütüphanesi', 'Panelden yüklediğiniz görseller. Yüklenen görseller en fazla 1800 piksele küçültülür.') + '<div class="card"><div class="drop" id="md">Görsel yüklemek için tıklayın ya da sürükleyip bırakın</div><div class="mgrid" id="mg" style="margin-top:16px"></div></div>';
     const load = async () => { const { media } = await api('/api/admin/media'); $('#mg').innerHTML = media.length ? media.map(x => `<figure><img src="/media/${esc(x.id)}" alt="" loading="lazy"><figcaption><span>${esc(x.name || x.id)} · ${Math.round(x.size / 1024)} KB</span><div class="row"><button class="btn g s" type="button" data-copy="/media/${esc(x.id)}">Adresi kopyala</button><button class="btn r s" type="button" data-del="${esc(x.id)}">Sil</button></div></figcaption></figure>`).join('') : '<div class="empty">Henüz görsel yüklenmedi.</div>'; };
@@ -424,7 +462,11 @@ const VIEWS = {
         <p class="muted sm" style="margin:0">Yeni talep ve randevu geldiğinde e-posta almak için ücretsiz bir <b>Resend</b> hesabı kullanılır (resend.com, ayda 3.000 e-postaya kadar ücretsiz). Resend panelinde bir API anahtarı oluşturup buraya yapıştırın. Kendi alan adınızdan göndermek için alan adınızı Resend'de doğrulayın; doğrulamadan önce yalnızca Resend hesabını açtığınız adrese gönderim yapılabilir.</p>
         <div class="grid g2">${fieldHtml(['notify_email', 'Bildirimlerin gideceği adres(ler)', 'text', { hint: 'Birden fazla adresi virgülle ayırın.' }], S.notify_email)}${fieldHtml(['mail_from', 'Gönderen', 'text', { hint: 'Örnek: Blue Creative <bildirim@bluecreativeagency.com>' }], S.mail_from)}</div>
         ${fieldHtml(['resend_key', 'Resend API anahtarı', 'password', { ph: S.resend_key ? 'Kayıtlı ' + S.resend_key + ' (değiştirmek için yenisini yapıştırın)' : 're_…' }], '')}
-        <div class="row"><button class="btn" type="submit">Kaydet</button><button class="btn g" type="button" id="tm">Deneme e-postası gönder</button></div></form>`;
+        <div class="row"><button class="btn" type="submit">Kaydet</button><button class="btn g" type="button" id="tm">Deneme e-postası gönder</button></div></form>
+      <form class="card form" id="gf"><h2 style="margin:0">Görünüm</h2>${fieldHtml(['wa_ring', 'WhatsApp butonunun etrafında dönen yazı', 'text', { hint: '● işaretleri mercan renkli nokta olarak görünür.' }], S.wa_ring)}<div><button class="btn" type="submit">Kaydet</button></div></form>
+      ${B.me.role === 'admin' ? `<form class="card form" id="df"><h2 style="margin:0">Demo hesabı</h2><p class="muted sm" style="margin:0">Açıkken giriş ekranında bir demo butonu görünür. Demo hesabıyla panelin tamamı gezilebilir ama hiçbir değişiklik kaydedilmez; talepler, randevular ve kullanıcılar yerine örnek veriler gösterilir.</p><label class="chk"><input type="checkbox" name="demo_enabled"${S.demo_enabled !== '0' ? ' checked' : ''}> Demo hesabı açık</label><div><button class="btn" type="submit">Kaydet</button></div></form>` : ''}`;
+    $('#gf').onsubmit = e => { e.preventDefault(); const entries = { 'set:wa_ring': e.target.wa_ring.value.trim() }; busy($('[type=submit]', e.target), async () => { await put('/api/admin/kv', { entries }); B.settings.wa_ring = entries['set:wa_ring']; toast('Kaydedildi. Sitede güncellendi.'); }); };
+    if ($('#df')) $('#df').onsubmit = e => { e.preventDefault(); const entries = { 'set:demo_enabled': e.target.demo_enabled.checked ? '1' : '0' }; busy($('[type=submit]', e.target), async () => { await put('/api/admin/kv', { entries }); B.settings.demo_enabled = entries['set:demo_enabled']; toast('Kaydedildi'); }); };
     $('#cf').onsubmit = e => { e.preventDefault(); const f = e.target, entries = {}; for (const k of ['phone', 'whatsapp', 'email', 'address']) entries['set:' + k] = f[k].value.trim(); busy($('[type=submit]', f), async () => { await put('/api/admin/kv', { entries }); for (const [k, v] of Object.entries(entries)) B.settings[k.slice(4)] = v; toast('Kaydedildi. Sitede güncellendi.'); }); };
     $('#nf').onsubmit = e => { e.preventDefault(); const f = e.target, entries = { 'set:notify_email': f.notify_email.value.trim(), 'set:mail_from': f.mail_from.value.trim() }; if (f.resend_key.value.trim()) entries['set:resend_key'] = f.resend_key.value.trim(); busy($('[type=submit]', f), async () => { await put('/api/admin/kv', { entries }); B = await api('/api/admin/bootstrap'); toast('Kaydedildi'); route(); }); };
     $('#tm').onclick = e => busy(e.target, async () => { await post('/api/admin/test-mail'); toast('Deneme e-postası gönderildi'); });
@@ -433,7 +475,7 @@ const VIEWS = {
   async kullanicilar(m) {
     const { users } = await api('/api/admin/users');
     m.innerHTML = head('Kullanıcılar', 'Panele giriş yapabilen kişiler. Editörler içerik, talep ve randevuları yönetebilir; site ayarları ve kullanıcılar yalnızca yöneticilere açıktır.', '<button class="btn" type="button" id="nu">Kullanıcı ekle</button>') +
-      `<div class="card"><div class="list">${users.map(u => `<div class="li" data-id="${u.id}"><div class="tx"><b>${esc(u.name || u.email)}${u.id === B.me.id ? ' (siz)' : ''}</b><span>${esc(u.email)}</span></div><span class="tag">${u.role === 'admin' ? 'Yönetici' : 'Editör'}</span><button class="btn g s" type="button" data-e>Düzenle</button></div>`).join('')}</div></div>`;
+      `<div class="card"><div class="list">${users.map(u => `<div class="li" data-id="${u.id}"><div class="tx"><b>${esc(u.name || u.email)}${u.id === B.me.id ? ' (siz)' : ''}</b><span>${esc(u.email)}${u.role === 'demo' ? ' · Demo hesabı (Site ayarları’ndan açılıp kapatılır)' : ''}</span></div><span class="tag">${u.role === 'admin' ? 'Yönetici' : 'Editör'}</span><button class="btn g s" type="button" data-e>Düzenle</button></div>`).join('')}</div></div>`;
     const F = [['name', 'Ad soyad'], ['email', 'E-posta', 'email'], ['role', 'Yetki', 'select', { options: [['editor', 'Editör'], ['admin', 'Yönetici']] }], ['password', 'Şifre', 'password', { hint: 'En az 8 karakter. Kişiye güvenli bir yoldan iletin.' }]];
     $('#nu').onclick = () => editForm('Kullanıcı ekle', F, { role: 'editor' }, async d => { await post('/api/admin/users', d); route(); });
     m.onclick = e => { const b = e.target.closest('[data-e]'); if (!b) return; const u = users.find(x => x.id === Number(b.closest('[data-id]').dataset.id));
