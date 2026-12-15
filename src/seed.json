@@ -28,7 +28,7 @@
    "tile_title": "Sosyal medya yönetimi",
    "tile_text": "İçerik, Reels, reklam ve topluluk",
    "tile_sort": 0,
-   "image": "/img/sosyal-medya.jpg"
+   "image": "https://images.unsplash.com/photo-1724862936518-ae7fcfc052c1?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   },
   {
    "icon": "vd",
@@ -56,7 +56,8 @@
    "featured": true,
    "tile_title": "Video ve fotoğraf çekimi",
    "tile_text": "Reels, tanıtım filmi ve drone",
-   "tile_sort": 1
+   "tile_sort": 1,
+   "image": "https://images.unsplash.com/photo-1587050265310-1a2d98ccce5f?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   },
   {
    "icon": "wb",
@@ -84,7 +85,8 @@
    "featured": true,
    "tile_title": "Web site tasarımı ve SEO",
    "tile_text": "Kurumsal site, e-ticaret ve SEO",
-   "tile_sort": 2
+   "tile_sort": 2,
+   "image": "https://images.unsplash.com/photo-1542837336-d14bdf342f9b?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   },
   {
    "icon": "lg",
@@ -114,7 +116,8 @@
    "featured": true,
    "tile_title": "Kurumsal kimlik ve basılı tasarım",
    "tile_text": "Logo, katalog, menü ve ambalaj",
-   "tile_sort": 3
+   "tile_sort": 3,
+   "image": "https://images.unsplash.com/photo-1590102425828-07f1fa2ed1f6?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   },
   {
    "icon": "tb",
@@ -142,7 +145,8 @@
    "featured": true,
    "tile_title": "Dış mekân ve tabela",
    "tile_text": "Tabela, afiş, araç ve cephe",
-   "tile_sort": 4
+   "tile_sort": 4,
+   "image": "https://images.unsplash.com/photo-1775386582070-198ce36e7960?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   },
   {
    "icon": "pm",
@@ -170,7 +174,8 @@
    "featured": true,
    "tile_title": "Promosyon ürünleri",
    "tile_text": "Logolu giyim, ofis ve hediyelik",
-   "tile_sort": 5
+   "tile_sort": 5,
+   "image": "https://images.unsplash.com/photo-1772890753143-bf12df009a51?ixlib=rb-4.1.0&crop=entropy&cs=srgb&fm=jpg&q=75"
   }
  ],
  "groups": [

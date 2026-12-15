@@ -66,7 +66,7 @@ async function ensure(env) {
 }
 // One-time content updates for sites that were set up with older default content.
 // 2: services reorganised into 6 groups. 3: new reference logo list (Aralık 2026).
-const CONTENT_VERSION = '3';
+const CONTENT_VERSION = '4';
 async function migrate(env) {
   const c = await env.DB.prepare("SELECT v FROM kv WHERE k='meta:content'").first();
   if (c && c.v === CONTENT_VERSION) return;
@@ -75,6 +75,10 @@ async function migrate(env) {
     st.push(env.DB.prepare("DELETE FROM items WHERE kind='services'"));
     SEED.services.forEach((sv, i) => st.push(env.DB.prepare('INSERT INTO items (kind, sort, visible, data) VALUES (?, ?, 1, ?)').bind('services', i, JSON.stringify(sv))));
     for (const g of SEED.groups) st.push(env.DB.prepare("UPDATE items SET data = json_set(data, '$.service', ?) WHERE kind='groups' AND json_extract(data, '$.name') = ?").bind(g.service, g.name));
+  }
+  if (was >= 2 && was < 4) {
+    // keep any panel edits, only add the new photos to services that have none
+    for (const sv of SEED.services) st.push(env.DB.prepare("UPDATE items SET data = json_set(data, '$.image', ?) WHERE kind='services' AND json_extract(data, '$.title') = ? AND COALESCE(json_extract(data, '$.image'), '') IN ('', '/img/sosyal-medya.jpg')").bind(sv.image, sv.title));
   }
   if (was < 3) {
     st.push(env.DB.prepare("DELETE FROM items WHERE kind='refs'"));
