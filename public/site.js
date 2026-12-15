@@ -105,12 +105,15 @@ const P=[
  ['Reklam yönetimi','Sosyal medya yönetimi',[
   ['Standart','Reklama yeni başlayan işletmeler için',['Meta reklam kurulumu','Hedef kitle ve rakip analizi','Reklam görselleri tasarımı','Aylık optimizasyon ve rapor'],['Aylık','En az 3 ay']],
   ['Pro','Satış ve müşteri odaklı markalar için',['Meta ve Google Ads yönetimi','Meta Pixel ve GA4 kurulumu','Yeniden pazarlama kampanyaları','Haftalık takip','Aylık detaylı performans raporu'],['Aylık','En az 3 ay']]]]];
-if(BC&&BC.groups&&BC.groups.length){P.length=0;BC.groups.forEach(g=>P.push([g.name,g.service,g.packages.map(p=>[p.name,p.audience||'',p.items||[],p.tags||[]])]))}
+if(BC&&BC.groups&&BC.groups.length){P.length=0;BC.groups.forEach(g=>P.push([g.name,g.service,g.packages.map(p=>[p.name,p.audience||'',p.items||[],p.tags||[],p.price||'',!!p.featured])]))}
 const tabs=$('tabs'),pk=$('pk');
 if(pk){let tab=+(location.hash.match(/^#t(\d)$/)||[])[1]||0;if(!P[tab])tab=0;
  const drawP=()=>{tabs.innerHTML=P.map((g,i)=>`<button type="button" role="tab" aria-selected="${i===tab}" data-i="${i}">${g[0]}</button>`).join('');
   const L=P[tab][2],n=L.length,cls=n===4?[0,2,3,4]:n===3?[1,3,4]:[2,4];
-  pk.innerHTML=L.map(([t,f,li,tg],i)=>`<article class="t${cls[i]}">${i===n-1?'<span class="bd">Prestij paket</span>':''}<h3>${t}</h3><p class="for">${f}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tg">${tg.map(x=>`<span>${x}</span>`).join('')}</div><a class="btn" href="iletisim.html#p-${tab}-${i}">Teklif al</a></article>`).join('')};
+  const anyF=L.some(x=>x[5]),gn=P[tab][0].toLocaleLowerCase('tr');
+  pk.innerHTML=L.map(([t,f,li,tg,pr,ft],i)=>{const dark=anyF?ft:i===n-1;return `<article class="t${cls[i]} pk2${dark?' dark':''}"><p class="pkk">${dark?(anyF?'Öne çıkan paket':'En kapsamlı paket'):esc(P[tab][0])+' paketi'}</p><h3>${t}</h3><p class="for">${f}</p>
+   <div class="pr">${pr?`<b>${esc(pr)}</b><span>başlangıç fiyatı</span>`:`<b class="ask">Size özel fiyat</b><span>ihtiyacınıza göre teklif</span>`}</div>
+   <p class="pkl">Paket kapsamı</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul>${tg.length?`<div class="tg">${tg.map(x=>`<span>${x}</span>`).join('')}</div>`:''}<a class="btn" href="iletisim.html#p-${tab}-${i}">Teklif al <span aria-hidden="true">↗</span></a></article>`}).join('')};
  tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tab=+b.dataset.i;drawP()});drawP()
  const pd=document.createElement('div');pd.className='md';pd.hidden=true;pd.innerHTML='<div class="mdb" data-x></div><div class="mdc" role="dialog" aria-modal="true" aria-labelledby="pft"><button class="mdx" type="button" data-x aria-label="Kapat">×</button><div id="pfi"></div></div>';document.body.appendChild(pd);
  let lastP=null;const closeP=()=>{pd.hidden=true;document.body.style.overflow='';lastP&&lastP.focus()};

@@ -356,8 +356,8 @@ const VIEWS = {
         const el = $(`[data-g="${g.id}"]`);
         $('[data-ge]', el).onclick = () => editForm('Sekmeyi düzenle', [['name', 'Sekme adı'], ['service', 'Bağlı hizmet adı', 'text', { hint: 'İletişim formunda işaretlenecek hizmetin adı.' }], ['visible', 'Sitede göster', 'check']], g, async d => { const { visible, ...data } = d; await put('/api/admin/items/' + g.id, { data, visible }); load(); }, async () => { await del('/api/admin/items/' + g.id); load(); });
         await itemList($('[data-pl]', el), { kind: 'packages', parent: g.id, addLabel: 'Paket ekle', defaults: { items: [], tags: [] },
-          row: p => `<div class="tx"><b>${esc(p.name)}</b><span>${esc(p.audience || '')} · ${(p.items || []).length} madde</span></div>`,
-          fields: [['name', 'Paket adı'], ['audience', 'Kime yönelik'], ['items', 'Paket içeriği', 'lines', { rows: 7 }], ['tags', 'Etiketler', 'tags', { hint: 'Örnek: Aylık, En az 3 ay' }]] });
+          row: p => `<div class="tx"><b>${esc(p.name)}${p.price ? ' · ' + esc(p.price) : ''}</b><span>${esc(p.audience || '')} · ${(p.items || []).length} madde</span></div>`,
+          fields: [['name', 'Paket adı'], ['audience', 'Kime yönelik'], ['price', 'Başlangıç fiyatı', 'text', { hint: 'Örnek: 4.000 TL veya 7.500 TL / ay. Boş bırakılırsa "Fiyat için teklif alın" yazar.' }], ['items', 'Paket içeriği', 'lines', { rows: 7 }], ['tags', 'Etiketler', 'tags', { hint: 'Örnek: Aylık, En az 3 ay' }], ['featured', 'Öne çıkan paket (koyu renkli kart)', 'check']] });
       }
     };
     $('#ng').onclick = () => editForm('Yeni sekme', [['name', 'Sekme adı'], ['service', 'Bağlı hizmet adı']], {}, async d => { await post('/api/admin/items', { kind: 'groups', data: d }); load(); });
