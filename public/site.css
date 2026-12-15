@@ -804,4 +804,13 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
 }
 @media(min-width:701px){.smhint{display:none}}
 @keyframes nudge{50%{transform:translateX(5px)}}
-.links a::after,.links a[aria-current=page]::after{display:none!important}
+.links a:not(.ddt)::after{display:none!important}
+
+/* v28: Hizmetler menu opens on click, not hover */
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:0;visibility:hidden;transform:translate(-50%,8px)}
+.dd.open .ddm{opacity:1!important;visibility:visible!important;transform:translate(-50%,0)!important}
+.dd>a::after{content:"";display:inline-block!important;position:static!important;width:7px!important;height:7px!important;margin-left:8px;border:solid currentColor;border-width:0 1.6px 1.6px 0;background:none!important;transform:translateY(-3px) rotate(45deg);transition:transform .3s;opacity:.8}
+.dd.open>a::after{transform:translateY(0) rotate(225deg)}
+.ddm a.all{border-bottom:1px solid #ffffff1a;border-radius:12px 12px 0 0!important;margin-bottom:4px;color:#fff!important;font-weight:700}
+/* phone: two logos per row */
+@media(max-width:700px){.logos{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important}.logos div{min-height:96px!important;padding:16px!important}.logos img{max-height:44px!important}}
