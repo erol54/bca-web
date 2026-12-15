@@ -322,3 +322,10 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
 }
 }
 
+
+/* phone: start the social media showcase centred on the phone mock-up, and hint that it scrolls */
+(()=>{const f=document.querySelector('.smf');if(!f)return;
+ const h=document.createElement('p');h.className='smhint';h.innerHTML='Kaydırarak inceleyin <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';f.after(h);
+ const c=()=>{if(f.scrollWidth>f.clientWidth){f.style.scrollBehavior='auto';f.scrollLeft=(f.scrollWidth-f.clientWidth)/2;f.style.scrollBehavior=''}};
+ const im=f.querySelector('img');if(im&&!im.complete)im.addEventListener('load',c,{once:true});c();
+ f.addEventListener('scroll',()=>h.style.opacity='.4',{once:true,passive:true})})();
