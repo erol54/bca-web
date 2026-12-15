@@ -216,25 +216,19 @@
    "v": "Ücretsiz analiz iste",
    "rich": false
   },
-  "footer.p1": {
-   "p": "Alt bilgi (tüm sayfalar)",
-   "l": "p",
-   "v": "Blue Creative Agency, 2022 yılında Kocaeli'de kurulmuş kreatif bir reklam ajansıdır. Kurumsal kimlikten sosyal medyaya, markanızın yüzünü birlikte tasarlıyoruz.",
-   "rich": false
-  },
-  "footer.h32": {
+  "footer.h31": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "h3",
    "v": "Sayfalar",
    "rich": false
   },
-  "footer.h33": {
+  "footer.h32": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "h3",
    "v": "İletişim",
    "rich": false
   },
-  "footer.span4": {
+  "footer.span3": {
    "p": "Alt bilgi (tüm sayfalar)",
    "l": "span",
    "v": "© 2026 Blue Creative Agency · Kıyı Reklamcılık markasıdır",

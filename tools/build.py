@@ -53,7 +53,6 @@ FULL='''<footer class="ft2 wmk w"><div class="wrap">
     <div class="fb">
       <a href="index.html"><img src="img/logo-w.png" alt="Blue Creative Agency" width="360" height="174"></a>
       <div class="soc" id="soc"></div>
-      <p>Blue Creative Agency, 2022 yılında Kocaeli'de kurulmuş kreatif bir reklam ajansıdır. Kurumsal kimlikten sosyal medyaya, markanızın yüzünü birlikte tasarlıyoruz.</p>
     </div>
     <div><h3>Sayfalar</h3><nav><a href="hakkimizda.html">Biz kimiz</a><a href="hizmetler.html">Hizmetler</a><a href="paketler.html">Paketler</a><a href="iletisim.html">İletişim</a></nav></div>
     
