@@ -685,3 +685,16 @@ html,body{background:#f1f2f4 url(img/doku.webp) 0 0/512px 512px repeat}
 .logos img[src*="temizel"],.logos img[src*="bebekler"]{max-height:80px}
 @media(min-width:900px){.logos{display:flex;flex-wrap:wrap;justify-content:center}.logos div{flex:0 0 calc((100% - 5*14px)/6)}}
 @media(min-width:900px){.lg-band .logos,.logos{display:flex!important;flex-wrap:wrap;justify-content:center}}
+
+/* v21: fluid width on large screens — content spreads, type scales a little */
+@media(min-width:1500px){
+ .wrap,.nav .wrap,.nav.sh .wrap{max-width:1760px!important}
+ .h2o{--side:max(5vw,calc((100vw - 1760px)/2))}
+ body{font-size:17px}
+ .lede{font-size:18.5px;max-width:68ch}
+ .hs a{padding:26px 28px}.hs a b{font-size:19px}.hs a span{font-size:15.5px}
+ .sv article,#pk article,.how>div{padding:clamp(26px,1.8vw,36px)}
+ .smh h2,.sh2 h2,.duo h2,.bhd h2{font-size:clamp(40px,3vw,60px)}
+}
+@media(min-width:1800px){body{font-size:18px}.lede{font-size:19.5px}}
+@media(min-width:1500px){.smf img{max-width:min(1760px,calc(100% - 2*max(5vw,16px)))!important}}
