@@ -42,7 +42,7 @@ const DT=[
 if(BC&&BC.services&&BC.services.length){Object.assign(ico,BC.icons||{});S.length=0;DT.length=0;BC.services.forEach(s=>{S.push([s.icon,s.title,s.short||'']);DT.push([s.long||'',s.items||[],s.tags||[],s.duration||'',s.pkg_tab==null||s.pkg_tab===''?'':String(s.pkg_tab),s.image||''])})}
 const imx=(u,w,h)=>u&&u.includes('images.unsplash.com')?`${u}&w=${w}&h=${h}&fit=crop`:u;
 /* service lists in the menu and footer follow the panel */
-if(BC&&BC.services&&BC.services.length){const h=BC.services.map((s,i)=>`<a href="hizmetler.html#d${i}">${esc(s.title)}</a>`).join('');document.querySelectorAll('.ddm').forEach(e=>e.innerHTML='<a class="all" href="hizmetler.html">Tüm hizmetler</a>'+h)}
+if(BC&&BC.services&&BC.services.length){const h=BC.services.map((s,i)=>`<a href="hizmetler.html#d${i}">${esc(s.title)}</a>`).join('');}
 /* home tiles from services */
 const tl=$('tiles');
 if(tl&&BC&&BC.services){const L=BC.services.map((s,i)=>({s,i})).filter(x=>x.s.featured).sort((a,b)=>(a.s.tile_sort??99)-(b.s.tile_sort??99));
@@ -333,10 +333,3 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce
  const im=f.querySelector('img');if(im&&!im.complete)im.addEventListener('load',c,{once:true});c();
  f.addEventListener('scroll',()=>h.style.opacity='.4',{once:true,passive:true})})();
 
-/* Hizmetler dropdown: open on click */
-(()=>{const dd=document.querySelector('.dd');if(!dd)return;const t=dd.querySelector('.ddt');
- const set=o=>{dd.classList.toggle('open',o);t.setAttribute('aria-expanded',o)};
- t.addEventListener('click',e=>{if(matchMedia('(max-width:1080px)').matches)return;e.preventDefault();set(!dd.classList.contains('open'))});
- document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&dd.classList.contains('open')){set(false);t.focus()}});
- dd.querySelector('.ddm').addEventListener('click',e=>{if(e.target.closest('a'))set(false)})})();

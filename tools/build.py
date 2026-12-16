@@ -14,8 +14,6 @@ DESC={'index.html':"Blue Creative Agency: sosyal medya yönetimi, web tasarım, 
 def page(fn,title,body):
     FOOT=FULL
     links=''.join(f'<a href="{h}"{" aria-current=\"page\"" if h==fn else ""}{" class=\"new\"" if h=="paket-olustur.html" and h!=fn else ""}>{t}</a>' for h,t in NAV)
-    _sub='<a class="all" href="hizmetler.html">Tüm hizmetler</a>'+''.join(f'<a href="hizmetler.html#d{i}">{t}</a>' for t,i in sorted(DI.items(),key=lambda x:x[1]))
-    links=links.replace('>Hizmetler</a>','>Hizmetler</a><span class="ddm" role="group" aria-label="Hizmetlerimiz">'+_sub+'</span>',1).replace('<a href="hizmetler.html"','<span class="dd"><a class="ddt" aria-expanded="false" aria-haspopup="true" href="hizmetler.html"',1).replace('</span><a','</span></span><a',1) if 'Hizmetler</a>' in links else links
     return f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
